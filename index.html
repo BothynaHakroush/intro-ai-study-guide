@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23d6127e%22/%3E%3Cpath%20d%3D%22M8%2050%20C20%2040%2026%2056%2036%2046%20S50%2038%2056%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fbfbf2%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2244%22%20r%3D%225%22%20fill%3D%22%23fbfbf2%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2228%22%20fill%3D%22%23fbfbf2%22%3EAI%3C/text%3E%3C/svg%3E">
 <title>Intro to AI Study Guide</title>
-<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and eight hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, a Bayes rule dot grid, a full-joint inference table and a naive Bayes spam filter. An exam-preparation section gives the exam format and grading, the official practice set with solutions, the in-scope sample-exam questions, and a 20-question, 75-minute exam simulator. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
+<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and fifteen hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, N-queens hill climbing with restarts and min-conflicts, simulated annealing vs. hill climbing, a genetic algorithm, TSP tours with nearest neighbour and 2-opt, tic-tac-toe against minimax, step-by-step alpha-beta pruning, a truth-table entailment checker, forward chaining on Horn clauses, a blocks-world STRIPS planner, a Bayes rule dot grid, a full-joint inference table, a naive Bayes spam filter and a Monty Hall simulator. An exam-preparation section gives the exam format and grading, the official practice set with solutions, the in-scope sample-exam questions, and a 20-question, 75-minute exam simulator. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -246,13 +246,58 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 .exam .badge{background:var(--ink);color:var(--bg);font-size:15px}
 .exam th,.exam td{border-color:var(--sea2)}
 .exam .quiz{margin-top:24px}
+/* second-wave labs */
+.qb{--n:8;display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,460px);aspect-ratio:1;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0}
+.qb.sm{width:160px;border-width:1.5px;flex:none}
+.qb .sq{border:0;padding:0;margin:0;background:var(--bg);color:var(--soft);display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;cursor:pointer;line-height:1;min-width:0;min-height:0;overflow:hidden}
+.qb span.sq{cursor:default;font-size:15px}
+.qb .sq.dk{background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.qb .sq.q{color:var(--ink);font-weight:400}
+.qb .sq.q.hit{color:var(--mag)}
+.qb .sq.bestm{background:color-mix(in srgb,var(--mag) 22%,var(--bg));color:var(--ink);font-weight:800}
+.qb .sq:hover{outline:2px solid var(--mag);outline-offset:-2px}
+.garow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+.gapop{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gapop span{border:1px solid var(--rule);border-radius:8px;padding:3px 8px;font-size:13.5px}
+.ga{background:color-mix(in srgb,var(--mag) 18%,transparent);border-radius:3px;padding:0 1px}
+.gb{background:var(--sea);border-radius:3px;padding:0 1px}
+.gm{text-decoration:underline 2px var(--brown);font-weight:800}
+.ttt{display:grid;grid-template-columns:repeat(3,92px);grid-template-rows:repeat(3,92px);gap:6px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);width:max-content;margin:8px 0}
+.tc{border:0;border-radius:10px;background:var(--bg);font-size:44px;font-weight:800;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+.tc.X{color:var(--mag)}.tc.O{color:var(--ink)}
+.tc[disabled]{cursor:default}
+.tc .h{position:absolute;inset:auto 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tc .h.win{color:var(--mag)}.tc .h.draw{color:var(--soft)}.tc .h.lose{color:var(--brown)}
+.fclog{margin:8px 0 0;padding-left:22px;font-size:14.5px}
+.fclog li{margin:3px 0}
+.fclog li.dn{opacity:.55}
+.bwrow{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.bw{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;position:relative;padding-bottom:10px;min-height:190px;min-width:220px}
+.bw.small{min-height:150px;transform-origin:bottom left}
+.bw .tbl{position:absolute;left:-6px;right:-6px;bottom:0;height:8px;border-radius:4px;background:var(--brown)}
+.stk{display:flex;flex-direction:column-reverse;gap:3px}
+.blk{width:48px;height:42px;border-radius:8px;border:2px solid var(--ink);background:var(--sea);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;transition:background .3s}
+.bw.small .blk{width:36px;height:32px;font-size:16px}
+.blk.mv{background:var(--mag);border-color:var(--mag);color:#fff}
+.lab select{font:inherit;font-size:14px;padding:5px 8px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.door{width:78px;height:112px;border-radius:10px 10px 4px 4px;border:2px solid var(--brown);background:color-mix(in srgb,var(--brown) 22%,var(--bg));font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.door:not([disabled]):hover{transform:translateY(-3px)}
+.door.open{background:var(--bg);border-style:dashed;font-size:38px}
+.door.pick{outline:3px solid var(--mag);outline-offset:3px}
+.door[disabled]{cursor:default}
+.mbar{display:grid;grid-template-columns:80px minmax(120px,320px) 48px auto;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.mbar small{color:var(--soft)}
+@media (max-width:520px){.ttt{grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,76px)}.door{width:62px;height:92px}}
+.bw.small{min-height:190px}
+.lab input[type=text]{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px 10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="band top"><div class="wrap">
 <h1>Intro to AI study guide</h1>
-<p class="lede">All eight lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and eight labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
+<p class="lede">All eight lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and fifteen labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
 <p class="meta">Follows Russell &amp; Norvig. Tutorials run about a week behind the lectures: Tutorial 4 practises Lecture 5's game trees, and Tutorial 7 (probability) comes before Lecture 8 covers it. Brown boxes mark places where the slides look wrong or where an answer was reconstructed.</p>
 <div class="fig" id="map" role="img" aria-label="Route map of the course: lectures 1 to 4 on search, lecture 5 on games, lectures 6 and 7 on logic and planning, lecture 8 on uncertainty, with tutorials below lectures 1 to 7"><svg id="ms"></svg></div>
 </div></div>
@@ -2385,6 +2430,224 @@ function labNB(){
   out.innerHTML='<table class="num"><thead><tr><th>Class</th><th>prior × likelihoods</th><th>Score</th><th>Posterior</th></tr></thead><tbody>'+rows.map(([c,s,f])=>'<tr><td><b>'+(c==='spam'?'Spam':'Legitimate')+'</b></td><td class="mono">'+f.join(' × ')+'</td><td>'+s.toPrecision(3)+'</td><td><b>'+(Z?(s/Z*100).toFixed(2)+'%':'undefined')+'</b></td></tr>').join('')+'</tbody></table>'+
    '<p style="margin:8px 0 0">'+(Z===0?'Both scores are 0, so the posterior is undefined: a zero count can kill a whole class. Turn smoothing on.':!smooth&&rows.some(r=>r[1]===0)?'One class scores exactly <b>0</b> because a word never appeared in its training emails. Unsmoothed MLE treats “never seen” as “impossible”.':'Prediction: <b>'+(rows[0][1]>=rows[1][1]?'Spam':'Legitimate')+'</b>. '+(x.includes(null)?'Not-observed words are summed out, so they add no factor. That is different from “absent”, which multiplies in 1 − θ.':'Every vocabulary word contributes a factor, including the absent ones.'))+'</p>'}
  box.append(ctl,out);render();return box}
+
+/* ================= second wave of labs ================= */
+LABS.length=0;LABS.push(['lab-search','Search race'],['lab-8p','8-puzzle and A*'],['lab-queens','N-queens'],['lab-sa','Simulated annealing'],['lab-ga','Genetic algorithm'],['lab-tsp','TSP tours'],['lab-ttt','Tic-tac-toe vs. minimax'],['lab-ab','α-β pruning'],['lab-logic','Truth tables'],['lab-fc','Forward chaining'],['lab-plan','Blocks-world planner'],['lab-bayes','Bayes’ rule'],['lab-joint','Full-joint inference'],['lab-nb','Naive Bayes spam'],['lab-monty','Monty Hall']);
+const once=(k,n,why)=>{once.s=once.s||new Set;if(once.s.has(k))return;once.s.add(k);gain(n,why)};
+const pick=a=>a[Math.random()*a.length|0];
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const btn=(t,f,cls='btn')=>el('button',{type:'button',class:cls,text:t,onclick:f});
+
+/* ---------- N-queens ---------- */
+function labQueens(){
+ const box=labBox('lab-queens','N-queens: hill climbing, restarts and min-conflicts','One queen per column, h = number of attacking pairs. On small boards each square shows the h you would get by moving that column’s queen there; the best squares are highlighted. Click a square to move a queen yourself, or let an algorithm do it.');
+ let N=8,q=[],steps=0,restarts=0,run=0,note='';
+ const conf=(a,c,r)=>{let k=0;for(let j=0;j<a.length;j++)if(j!==c&&(a[j]===r||Math.abs(a[j]-r)===Math.abs(j-c)))k++;return k};
+ const H=a=>{let h=0;for(let c=0;c<a.length;c++)h+=conf(a,c,a[c]);return h/2};
+ const rnd=n=>Array.from({length:n},()=>Math.random()*n|0);
+ function best(a){const h0=H(a);let b=Infinity,mv=[];for(let c=0;c<a.length;c++){const base=h0-conf(a,c,a[c]);for(let r=0;r<a.length;r++){if(r===a[c])continue;const v=base+conf(a,c,r);if(v<b){b=v;mv=[[c,r]]}else if(v===b)mv.push([c,r])}}return[b,pick(mv)]}
+ function mcStep(a){const bad=[];for(let c=0;c<a.length;c++)if(conf(a,c,a[c]))bad.push(c);if(!bad.length)return 0;const c=pick(bad);let b=Infinity,rs=[];for(let r=0;r<a.length;r++){const v=conf(a,c,r);if(v<b){b=v;rs=[r]}else if(v===b)rs.push(r)}a[c]=pick(rs);return 1}
+ function hc(a,side){let s=0,sw=0;for(;;){const h=H(a);if(!h)return{ok:1,s};const[b,m]=best(a);if(b>h||(b===h&&sw>=side))return{ok:0,s};sw=b===h?sw+1:0;a[m[0]]=m[1];s++}}
+ const bd=el('div',{class:'qb',role:'grid','aria-label':'Chess board'}),out=el('p',{class:'out'}),stats=el('div',{class:'out'});
+ function draw(){bd.style.setProperty('--n',N);bd.textContent='';const h0=H(q),show=N<=10;let mins=Infinity;const hv=[];
+  if(show)for(let c=0;c<N;c++){const base=h0-conf(q,c,q[c]);for(let r=0;r<N;r++){const v=r===q[c]?h0:base+conf(q,c,r);hv[r*N+c]=v;if(r!==q[c])mins=Math.min(mins,v)}}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const Q=q[c]===r,hit=Q&&conf(q,c,r)>0;
+   bd.append(el('button',{type:'button',class:'sq'+((r+c)%2?' dk':'')+(Q?' q':'')+(hit?' hit':'')+(show&&!Q&&h0&&hv[r*N+c]===mins&&mins<h0?' bestm':''),'aria-label':'Column '+(c+1)+', row '+(r+1)+(Q?', queen':''),text:Q?'♛':show?String(hv[r*N+c]):'',style:'font-size:'+(Q?Math.max(10,300/N):Math.max(9,110/N))+'px',onclick:()=>{if(run)return;q[c]=r;steps++;note='';draw()}}))}
+  out.innerHTML='h = <b>'+h0+'</b> attacking pairs · steps: <b>'+steps+'</b>'+(restarts?' · restarts: <b>'+restarts+'</b>':'')+(h0?'':' · <b>Solved!</b>')+(note?'<br>'+note:'');
+  if(!h0&&steps)once('queens'+N,10,N+'-queens solved')}
+ const stop=()=>{run++};
+ async function loop(kind){const my=++run;note='';
+  for(let k=0;k<5000&&my===run;k++){const h=H(q);if(!h)break;
+   if(kind==='mc'){mcStep(q);steps++}
+   else{const[b,m]=best(q);if(b>=h){if(kind==='hc'){note='Stuck: no neighbour has lower h. That is a <b>local minimum</b>'+(b===h?' or a plateau':'')+'.';break}restarts++;q=rnd(N)}else{q[m[0]]=m[1];steps++}}
+   draw();await sleep(N>20?20:110)}
+  if(my===run){run++;draw()}}
+ const reset=()=>{stop();q=rnd(N);steps=0;restarts=0;note='';draw()};
+ async function batch(){stop();stats.innerHTML='Running 1,000 random 8-queens boards…';await sleep(30);const T=1000,R={sa:[0,0,0],sw:[0,0,0],mc:[0,0,0]};
+  for(let t=0;t<T;t++){const a=rnd(8);let r=hc(a.slice(),0);R.sa[0]+=r.ok;R.sa[r.ok?1:2]+=r.s;r=hc(a.slice(),100);R.sw[0]+=r.ok;R.sw[r.ok?1:2]+=r.s;const b=a.slice();let s=0;while(s<1000&&mcStep(b))s++;const ok=!H(b);R.mc[0]+=ok;R.mc[ok?1:2]+=s}
+  const row=(n,[k,s1,s2],ref)=>'<tr><td>'+n+'</td><td><b>'+(k/T*100).toFixed(1)+'%</b></td><td>'+(k?(s1/k).toFixed(1):'–')+'</td><td>'+(T-k?(s2/(T-k)).toFixed(1):'–')+'</td><td>'+ref+'</td></tr>';
+  stats.innerHTML='<div class="scroll"><table class="num"><thead><tr><th>Method (1,000 boards)</th><th>Solved</th><th>Avg steps when solved</th><th>Avg steps when stuck</th><th>Textbook</th></tr></thead><tbody>'+row('Steepest-ascent hill climbing',R.sa,'14%, 4 / 3 steps')+row('+ up to 100 sideways moves',R.sw,'94%, 21 / 64 steps')+row('Min-conflicts (1,000-step cap)',R.mc,'1,000,000 queens in ~50 steps')+'</tbody></table></div><p style="margin:6px 0 0">Random restarts turn the 14% into a near-certain win: expect about 1/0.14 ≈ 7 tries.</p>';once('qbatch',5,'ran the queens experiment')}
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Board size'}),seg([[8,'8×8'],[12,'12×12'],[20,'20×20'],[50,'50×50']],8,v=>{N=v;reset()}),btn('New random board',reset,'btn sm')),
+  el('div',{class:'ctl'},btn('One step',()=>{stop();const h=H(q);if(!h)return;const[b,m]=best(q);if(b>=h){note='No neighbour is better: stuck.';draw();return}q[m[0]]=m[1];steps++;note='';draw()}),btn('Hill climb',()=>loop('hc'),'btn pri'),btn('With random restarts',()=>loop('rr')),btn('Min-conflicts',()=>loop('mc')),btn('Stop',stop,'btn sm')),
+  bd,out,el('div',{class:'ctl'},btn('Run the 1,000-board experiment',batch),el('span',{class:'out',style:'margin:0;color:var(--soft)',text:'Reproduces the lecture’s 14% / 86% numbers.'})),stats);
+ reset();return box}
+
+/* ---------- Genetic algorithm ---------- */
+function labGA(){
+ const box=labBox('lab-ga','Genetic algorithm: selection, crossover, mutation','Watch a population evolve. Selection is fitness-proportional (roulette wheel), crossover cuts both parents at one random point, and each gene mutates with a small probability. Try the lecture’s 31p − p² example, then 8-queens.');
+ const PB={q:{L:8,A:8,max:28,fit:g=>{let k=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(g[i]!==g[j]&&Math.abs(g[i]-g[j])!==j-i)k++;return k},show:g=>g.map(x=>x+1).join(''),name:'non-attacking pairs (max 28)'},
+  p:{L:5,A:2,max:240,fit:g=>{const p=parseInt(g.join(''),2);return 31*p-p*p},show:g=>g.join('')+' (p = '+parseInt(g.join(''),2)+')',name:'31p − p² (max 240 at p = 15 or 16)'}};
+ let pb='p',P=[],gen=0,hist=[],run=0,popN=20,mut=.05,elite=true,lastX='';
+ const cv=el('canvas',{role:'img','aria-label':'Best and average fitness per generation'}),out=el('p',{class:'out'}),xo=el('p',{class:'out mono'}),list=el('div',{class:'gapop'}),mini=el('div',{class:'qb sm'});
+ const F=()=>PB[pb];
+ function init(){run++;const f=F();P=Array.from({length:popN},()=>Array.from({length:f.L},()=>Math.random()*f.A|0));gen=0;hist=[];lastX='';rec();draw()}
+ function rec(){const fs=P.map(F().fit);hist.push([Math.max(...fs),fs.reduce((a,b)=>a+b,0)/fs.length])}
+ function step(){const f=F(),fs=P.map(f.fit),tot=fs.reduce((a,b)=>a+b+.001,0);const sel=()=>{let r=Math.random()*tot;for(let i=0;i<P.length;i++){r-=fs[i]+.001;if(r<=0)return P[i]}return P[P.length-1]};
+  const nx=[];if(elite)nx.push(P[fs.indexOf(Math.max(...fs))].slice());
+  while(nx.length<P.length){const a=sel(),b=sel(),c=1+Math.random()*(f.L-1)|0;const ch=a.slice(0,c).concat(b.slice(c));const mu=[];ch.forEach((v,i)=>{if(Math.random()<mut){let w;do w=Math.random()*f.A|0;while(w===v&&f.A>1);ch[i]=w;mu.push(i)}});
+   if(nx.length===P.length-1||!lastX)lastX=[a,b,c,ch,mu];nx.push(ch)}
+  P=nx;gen++;rec()}
+ function draw(){const f=F(),W=Math.max(280,cv.parentNode?cv.parentNode.clientWidth:600),Hh=200,c=fitCanvas(cv,W,Hh),ink=col('--ink'),mag=col('--mag'),soft=col('--soft'),rule=col('--rule');
+  const n=Math.max(30,hist.length),px=i=>36+i/(n-1)*(W-48),py=v=>10+(1-v/f.max)*(Hh-34);
+  c.strokeStyle=rule;c.lineWidth=1;[0,.5,1].forEach(t=>{c.beginPath();c.moveTo(36,py(t*f.max));c.lineTo(W-12,py(t*f.max));c.stroke()});
+  c.fillStyle=soft;c.font='12px Overpass,system-ui';c.textAlign='right';[0,.5,1].forEach(t=>c.fillText(Math.round(t*f.max),30,py(t*f.max)+4));c.textAlign='center';c.fillText('generation',W/2,Hh-4);
+  [[1,soft,1.5],[0,mag,2.5]].forEach(([k,cl,w])=>{c.strokeStyle=cl;c.lineWidth=w;c.beginPath();hist.forEach((h,i)=>i?c.lineTo(px(i),py(h[k])):c.moveTo(px(i),py(h[k])));c.stroke();const l=hist[hist.length-1];if(l){c.fillStyle=cl;c.beginPath();c.arc(px(hist.length-1),py(l[k]),4,0,7);c.fill()}});
+  c.textAlign='left';c.fillStyle=mag;c.fillText('best',40,Hh-4);c.fillStyle=soft;c.fillText('average',80,Hh-4);
+  const fs=P.map(f.fit),bi=fs.indexOf(Math.max(...fs)),b=P[bi];
+  out.innerHTML='Generation <b>'+gen+'</b> · best fitness <b>'+fs[bi]+'</b> / '+f.max+' · average <b>'+(fs.reduce((a,b)=>a+b,0)/fs.length).toFixed(1)+'</b> · best individual <b class="mono">'+f.show(b)+'</b>'+(fs[bi]===f.max?' · <b>Optimum found!</b>':'');
+  if(lastX){const[a,bb,cut,ch,mu]=lastX,s=g=>pb==='q'?g.map(x=>x+1):g;const sh=(g,cl)=>s(g).map((x,i)=>'<span class="'+cl(i)+'">'+x+'</span>').join('');
+   xo.innerHTML='<span class="kicker">Last crossover (cut after gene '+cut+')</span><br>'+sh(a,i=>i<cut?'ga':'')+'  ×  '+sh(bb,i=>i>=cut?'gb':'')+'  →  '+sh(ch,i=>(i<cut?'ga':'gb')+(mu.includes(i)?' gm':''))+(mu.length?'  <small>(underlined = mutated)</small>':'')}else xo.textContent='';
+  list.textContent='';P.slice().map(g=>[f.fit(g),g]).sort((x,y)=>y[0]-x[0]).slice(0,12).forEach(([v,g])=>list.append(el('span',{class:'mono',text:f.show(g).split(' ')[0]+' · '+v})));
+  mini.style.display=pb==='q'?'':'none';if(pb==='q'){mini.style.setProperty('--n',8);mini.textContent='';for(let r=0;r<8;r++)for(let c2=0;c2<8;c2++)mini.append(el('span',{class:'sq'+((r+c2)%2?' dk':'')+(b[c2]===r?' q':''),text:b[c2]===r?'♛':''}))}
+  if(fs[bi]===f.max&&gen)once('ga'+pb,10,'GA found the optimum')}
+ async function go(){const my=++run;for(let k=0;k<2000&&my===run;k++){const f=F();if(Math.max(...P.map(f.fit))===f.max)break;step();draw();await sleep(pb==='q'?30:220)}if(my===run)run++}
+ const ps=el('input',{type:'range',min:6,max:200,step:2,value:20,'aria-label':'Population size'}),pl=el('b',{text:'20'});ps.oninput=()=>{popN=+ps.value;pl.textContent=popN;init()};
+ const ms=el('input',{type:'range',min:0,max:.3,step:.01,value:.05,'aria-label':'Mutation rate'}),ml=el('b',{text:'0.05'});ms.oninput=()=>{mut=+ms.value;ml.textContent=mut.toFixed(2)};
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Problem'}),seg([['p','31p − p², 5 bits'],['q','8-queens']],'p',v=>{pb=v;popN=v==='q'?100:20;ps.value=popN;pl.textContent=popN;init()})),
+  el('div',{class:'ctl'},el('label',{class:'inl'},'Population',ps,pl),el('label',{class:'inl'},'Mutation rate',ms,ml),el('label',{class:'inl'},el('input',{type:'checkbox',checked:true,onchange:e=>elite=e.target.checked}),'Keep the best (elitism)')),
+  el('div',{class:'ctl'},btn('One generation',()=>{run++;step();draw()}),btn('Evolve',go,'btn pri'),btn('Stop',()=>run++,'btn sm'),btn('New population',init,'btn sm')),
+  cv,out,xo,el('div',{class:'garow'},mini,el('div',{},el('span',{class:'kicker',text:'Fittest individuals now'}),list)),
+  el('p',{class:'out',style:'color:var(--soft)',text:'Things to try: set mutation to 0 and watch diversity collapse; turn elitism off and watch the best fitness drop back; shrink the population to 6.'}));
+ new ResizeObserver(()=>draw()).observe(box);init();return box}
+
+/* ---------- TSP ---------- */
+function labTSP(){
+ const box=labBox('lab-tsp','Travelling salesperson: construction vs. 2-opt hill climbing','Click to add cities. Build a tour with nearest neighbour (a construction heuristic), then improve it with 2-opt: remove two edges, reconnect the other way, keep the change if the tour gets shorter. 2-opt stops at a local optimum.');
+ let C=[],T=[],run=0,flash=null,log='';
+ const cv=el('canvas',{role:'img','aria-label':'Cities and the current tour. Click to add a city.'}),out=el('p',{class:'out'});
+ const d=(a,b)=>Math.hypot(C[a][0]-C[b][0],C[a][1]-C[b][1]);const len=t=>t.reduce((s,v,i)=>s+d(v,t[(i+1)%t.length]),0);
+ let W=600;const Hh=320;
+ function draw(){W=Math.max(280,cv.parentNode?cv.parentNode.clientWidth:600);const c=fitCanvas(cv,W,Hh),ink=col('--ink'),mag=col('--mag'),soft=col('--soft'),br=col('--brown');
+  c.fillStyle=alpha(col('--ink'),.04);c.fillRect(0,0,W,Hh);const X=p=>p[0]*W,Y=p=>p[1]*Hh;
+  if(T.length>1){c.strokeStyle=mag;c.lineWidth=2.5;c.beginPath();T.forEach((v,i)=>i?c.lineTo(X(C[v]),Y(C[v])):c.moveTo(X(C[v]),Y(C[v])));if(T.length===C.length)c.closePath();c.stroke()}
+  if(flash){c.strokeStyle=br;c.lineWidth=4;c.setLineDash([6,5]);flash.forEach(([a,b])=>{c.beginPath();c.moveTo(X(C[a]),Y(C[a]));c.lineTo(X(C[b]),Y(C[b]));c.stroke()});c.setLineDash([])}
+  C.forEach((p,i)=>{c.fillStyle=i===T[0]?br:ink;c.beginPath();c.arc(X(p),Y(p),i===T[0]?7:5,0,7);c.fill()});
+  out.innerHTML=C.length+' cities'+(T.length===C.length&&C.length>2?' · tour length <b>'+(len(T)*100).toFixed(0)+'</b>':'')+(log?' · '+log:'')}
+ cv.addEventListener('pointerdown',e=>{run++;const r=cv.getBoundingClientRect();C.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/Hh]);T=[];flash=null;log='';draw()});
+ const rand=n=>{run++;C=Array.from({length:n},()=>[.04+Math.random()*.92,.06+Math.random()*.88]);T=[];flash=null;log='';draw()};
+ async function nn(){if(C.length<3)return;const my=++run;flash=null;const left=new Set(C.keys());T=[0];left.delete(0);
+  while(left.size&&my===run){const u=T[T.length-1];let b=-1,bd=Infinity;for(const v of left)if(d(u,v)<bd){bd=d(u,v);b=v}T.push(b);left.delete(b);log='nearest neighbour: picking the closest unvisited city';draw();await sleep(90)}
+  if(my===run){log='nearest-neighbour tour built';draw()}}
+ async function opt2(){if(C.length<4)return;if(T.length!==C.length){T=[...C.keys()].sort(()=>Math.random()-.5)}const my=++run;let k=0;
+  for(;my===run;){const n=T.length;let bg=1e-9,bi=-1,bj=-1;for(let i=0;i<n-1;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;const a=T[i],b=T[i+1],c=T[j],e=T[(j+1)%n];const g=d(a,b)+d(c,e)-d(a,c)-d(b,e);if(g>bg){bg=g;bi=i;bj=j}}
+   if(bi<0){flash=null;log='<b>2-opt local optimum</b> after '+k+' improvements: no single swap helps';draw();if(k)once('tsp',8,'2-opt converged');break}
+   flash=[[T[bi],T[bi+1]],[T[bj],T[(bj+1)%n]]];log='removing the two dashed edges saves '+(bg*100).toFixed(1);draw();await sleep(260);if(my!==run)break;
+   T=T.slice(0,bi+1).concat(T.slice(bi+1,bj+1).reverse(),T.slice(bj+1));k++;flash=null;draw();await sleep(120)}}
+ box.append(el('div',{class:'ctl'},btn('12 random cities',()=>rand(12),'btn sm'),btn('30 random cities',()=>rand(30),'btn sm'),btn('Clear',()=>{run++;C=[];T=[];log='';draw()},'btn sm')),
+  el('div',{class:'ctl'},btn('Random tour',()=>{run++;flash=null;T=[...C.keys()].sort(()=>Math.random()-.5);log='random tour';draw()}),btn('Nearest neighbour',nn),btn('Improve with 2-opt',opt2,'btn pri')),
+  cv,out,el('p',{class:'out',style:'color:var(--soft)',text:'Try 2-opt starting from a random tour and from a nearest-neighbour tour: a good construction usually ends at a better local optimum, and in fewer steps.'}));
+ new ResizeObserver(()=>draw()).observe(box);rand(12);return box}
+
+/* ---------- Tic-tac-toe ---------- */
+function labTTT(){
+ const box=labBox('lab-ttt','Tic-tac-toe against minimax','You are X. The computer plays O with full minimax and α-β pruning, so the best you can do is a draw. Turn on hints to see each square’s minimax value, and compare how many nodes α-β saves.');
+ const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=b=>{for(const[a,c,e]of L)if(b[a]&&b[a]===b[c]&&b[a]===b[e])return b[a];return b.includes('')?null:'D'};
+ let b=Array(9).fill(''),hints=false,ai='full',score={X:0,O:0,D:0},msg='',stat='',over=false,nodes=0;
+ function mm(s,p,depth,A,B,prune){nodes++;const w=win(s);if(w)return w==='X'?10-depth:w==='O'?depth-10:0;
+  let v=p==='X'?-99:99;for(let i=0;i<9;i++)if(!s[i]){s[i]=p;const r=mm(s,p==='X'?'O':'X',depth+1,A,B,prune);s[i]='';
+   if(p==='X'){v=Math.max(v,r);A=Math.max(A,v)}else{v=Math.min(v,r);B=Math.min(B,v)}if(prune&&A>=B)break}return v}
+ const open=(s,p)=>L.filter(l=>l.every(i=>s[i]!==(p==='X'?'O':'X'))).length;
+ function dl(s,p,depth){const w=win(s);if(w)return w==='X'?100:w==='O'?-100:0;if(!depth)return open(s,'X')-open(s,'O');let v=p==='X'?-999:999;for(let i=0;i<9;i++)if(!s[i]){s[i]=p;const r=dl(s,p==='X'?'O':'X',depth-1);s[i]='';v=p==='X'?Math.max(v,r):Math.min(v,r)}return v}
+ const cells=Array.from({length:9},(_,i)=>el('button',{type:'button',class:'tc','aria-label':'Square '+(i+1),onclick:()=>play(i)}));
+ const grid=el('div',{class:'ttt'},cells),out=el('p',{class:'out'}),st=el('p',{class:'out'}),sc=el('p',{class:'out'});
+ function hv(i){const s=b.slice();s[i]='X';const v=mm(s,'O',1,-99,99,true);return v>0?'win':v<0?'lose':'draw'}
+ function draw(){const turn=!over&&!b.every(x=>x);cells.forEach((c,i)=>{c.textContent=b[i];c.className='tc'+(b[i]?' '+b[i]:'');c.disabled=over||!!b[i];
+   if(hints&&!b[i]&&!over){const h=hv(i);c.append(el('small',{class:'h '+h,text:h}))}});
+  out.innerHTML=msg;st.innerHTML=stat;sc.innerHTML='You <b>'+score.X+'</b> · Computer <b>'+score.O+'</b> · Draws <b>'+score.D+'</b>'}
+ function end(){const w=win(b);if(!w)return false;over=true;score[w]++;msg=w==='X'?'<b>You win!</b>'+(ai==='full'?' That should be impossible…':''):w==='O'?'<b>The computer wins.</b> Turn on hints to see where it went wrong.':'<b>Draw.</b> Against perfect minimax, that is optimal play.';
+  if(w==='D'&&ai==='full')once('tttd',10,'drew against minimax');if(w==='X'&&ai!=='full')once('tttw'+ai,8,'beat the computer');return true}
+ function aiMove(){const free=b.map((x,i)=>x?-1:i).filter(i=>i>=0);let m;
+  if(ai==='rand'){m=pick(free);stat='Random player: no search at all.'}
+  else if(ai==='d2'){let bv=999,bs=[];for(const i of free){b[i]='O';const v=dl(b,'X',1);b[i]='';if(v<bv){bv=v;bs=[i]}else if(v===bv)bs.push(i)}m=pick(bs);stat='Depth-limited to 2 plies, then the evaluation function <span class="mono">(open lines for X) − (open lines for O)</span>.'}
+  else{let bv=99,bs=[];nodes=0;for(const i of free){b[i]='O';const v=mm(b,'X',1,-99,99,true);b[i]='';if(v<bv){bv=v;bs=[i]}else if(v===bv)bs.push(i)}const na=nodes;nodes=0;for(const i of free){b[i]='O';mm(b,'X',1,-99,99,false);b[i]=''}const nm=nodes;m=pick(bs);
+   stat='This move: plain minimax visited <b>'+nm.toLocaleString()+'</b> nodes, α-β visited <b>'+na.toLocaleString()+'</b> (<b>'+Math.round(100-na/nm*100)+'%</b> pruned). Same answer, value '+(bv<0?'win for O':bv>0?'win for X':'draw')+'.'}
+  b[m]='O'}
+ function play(i){if(over||b[i])return;b[i]='X';msg='';if(!end()){aiMove();end()}draw()}
+ const newGame=first=>{b=Array(9).fill('');over=false;msg=first?'':'Your move.';stat='';if(first){aiMove();msg='The computer opened. Your move.'}draw()};
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Opponent'}),seg([['full','Perfect minimax'],['d2','Depth 2 + evaluation'],['rand','Random']],'full',v=>{ai=v;newGame()})),
+  el('div',{class:'ctl'},btn('New game, I start',()=>newGame(false),'btn pri'),btn('New game, computer starts',()=>newGame(true)),el('label',{class:'inl'},el('input',{type:'checkbox',onchange:e=>{hints=e.target.checked;draw()}}),'Show minimax hints')),
+  grid,out,st,sc,el('p',{class:'out',style:'color:var(--soft)',text:'Hint labels are the result with perfect play from both sides after you move there.'}));
+ newGame(false);return box}
+
+/* ---------- Forward chaining ---------- */
+function labFC(){
+ const box=labBox('lab-fc','Forward chaining on Horn clauses','Edit the knowledge base (one definite clause per line, written as “A & B => C”, or a single fact). Step through PL-FC-Entails: pop a symbol from the agenda, decrement the count of every rule that uses it, and fire rules whose count reaches 0.');
+ const DEF='P => Q\nL & M => P\nB & L => M\nA & P => L\nA & B => L\nA\nB';
+ const ta=el('textarea',{rows:8,spellcheck:'false','aria-label':'Knowledge base'});ta.value=DEF;
+ const qi=el('input',{type:'text',value:'Q','aria-label':'Query',style:'max-width:120px'});
+ const view=el('div',{class:'scroll'}),out=el('div',{class:'out'});
+ let R,count,inferred,agenda,logs,done,q;
+ function parse(){R=[];const F=[];for(let ln of ta.value.split('\n')){ln=ln.trim();if(!ln||ln.startsWith('#'))continue;const m=ln.split(/=>|⇒|->/);
+   if(m.length===1)F.push(m[0].trim());else R.push({p:m[0].split(/&|∧|,/).map(s=>s.trim()).filter(Boolean),c:m[1].trim()})}
+  q=qi.value.trim();count=R.map(r=>r.p.length);inferred=new Set;agenda=F.slice();logs=['Start: agenda = ['+F.join(', ')+']'];done=null;render()}
+ function step(){if(done!==null)return;if(!agenda.length){done=false;logs.push('Agenda empty: <b>'+q+'</b> is <b>not entailed</b> (which is not the same as ¬'+q+' being entailed).');return}
+  const p=agenda.shift();if(p===q){done=true;logs.push('Popped <b>'+p+'</b> = query: <b>KB ⊨ '+q+'</b>');once('fc',8,'forward chaining proof');return}
+  if(inferred.has(p)){logs.push('Popped '+p+': already processed, skip.');return}
+  inferred.add(p);const fired=[];R.forEach((r,i)=>{if(r.p.includes(p)){count[i]--;if(!count[i]){agenda.push(r.c);fired.push(r.p.join(' ∧ ')+' ⇒ '+r.c)}}});
+  logs.push('Popped <b>'+p+'</b>: decrement rules using it'+(fired.length?'; <b>fired</b> '+fired.join(', '):'')+'.')}
+ function render(){view.innerHTML='<table class="num"><thead><tr><th>Rule</th><th>Unsatisfied premises</th></tr></thead><tbody>'+R.map((r,i)=>'<tr'+(count[i]===0?' class="best"':'')+'><td class="mono">'+r.p.join(' ∧ ')+' ⇒ '+r.c+'</td><td>'+count[i]+(count[i]===0?' ✓ fired':'')+'</td></tr>').join('')+'</tbody></table>';
+  out.innerHTML='<p style="margin:0">Agenda: <b class="mono">['+agenda.join(', ')+']</b> · Inferred: <b class="mono">{'+[...inferred].join(', ')+'}</b></p><ol class="fclog">'+logs.map(l=>'<li>'+l+'</li>').join('')+'</ol>'}
+ box.append(el('div',{class:'lg'},ta),el('div',{class:'ctl'},el('label',{class:'inl'},'Query',qi),btn('Load / reset',parse,'btn sm'),btn('Step',()=>{step();render()},'btn pri'),btn('Run to the end',()=>{for(let k=0;k<500&&done===null;k++)step();render()}),btn('Textbook KB',()=>{ta.value=DEF;qi.value='Q';parse()},'chip')),view,out);
+ parse();return box}
+
+/* ---------- Blocks-world planner ---------- */
+function labPlan(){
+ const box=labBox('lab-plan','Blocks-world planner (STRIPS + state-space search)','Set a start and a goal, then search for a plan. Each action is a STRIPS operator ⟨Pre, Add, Del⟩. Compare BFS (shortest plan) with greedy best-first and A*, using h = number of goal facts not yet true.');
+ const B=['A','B','C','D'];let n=3,S={A:'T',B:'T',C:'A'},G={A:'B',B:'C',C:'T'},alg='bfs',plan=null,ix=0,shown=null,res='',timer=0;
+ const PRE={sussman:[{A:'T',B:'T',C:'A'},{A:'B',B:'C',C:'T'},3],flip:[{A:'T',B:'A',C:'B'},{A:'B',B:'C',C:'T'},3],four:[{A:'T',B:'A',C:'T',D:'C'},{A:'T',B:'T',C:'A',D:'B'},4],swap:[{A:'T',B:'A',C:'B',D:'C'},{A:'B',B:'C',C:'D',D:'T'},4]};
+ const bl=()=>B.slice(0,n),key=s=>bl().map(x=>s[x]).join('');
+ const clear=(s,x)=>!bl().some(y=>s[y]===x);
+ const valid=s=>{for(const x of bl()){const seen=new Set;let y=x;while(y!=='T'){if(seen.has(y)||!bl().includes(y))return false;seen.add(y);y=s[y]}const above=bl().filter(z=>s[z]===x);if(above.length>1)return false}return true};
+ function acts(s){const o=[];for(const x of bl()){if(!clear(s,x))continue;const f=s[x];if(f!=='T')o.push({x,f,t:'T'});for(const y of bl())if(y!==x&&y!==f&&clear(s,y))o.push({x,f,t:y})}return o}
+ const apply=(s,a)=>({...s,[a.x]:a.t});const h=s=>bl().filter(x=>s[x]!==G[x]).length;
+ const nm=a=>a.f==='T'?'MoveFromTable('+a.x+', '+a.t+')':a.t==='T'?'MoveToTable('+a.x+', '+a.f+')':'Move('+a.x+', '+a.f+', '+a.t+')';
+ const on=(x,y)=>y==='T'?'onTable('+x+')':'on('+x+','+y+')';
+ const strips=a=>{const pre=[on(a.x,a.f),'clear('+a.x+')'].concat(a.t!=='T'?['clear('+a.t+')']:[]),add=[on(a.x,a.t)].concat(a.f!=='T'?['clear('+a.f+')']:[]),del=[on(a.x,a.f)].concat(a.t!=='T'?['clear('+a.t+')']:[]);return'Pre: '+pre.join(', ')+'<br>Add: '+add.join(', ')+' · Del: '+del.join(', ')};
+ function search(){const gk=key(G);let fr=[{s:S,p:[],g:0}],seen=new Set([key(S)]),exp=0;
+  const f=x=>alg==='bfs'?x.g:alg==='gbfs'?h(x.s):x.g+h(x.s);
+  while(fr.length){if(alg!=='bfs')fr.sort((a,b)=>f(a)-f(b));const cur=fr.shift();if(key(cur.s)===gk)return{p:cur.p,exp,gen:seen.size};exp++;
+   for(const a of acts(cur.s)){const ns=apply(cur.s,a),k=key(ns);if(seen.has(k))continue;seen.add(k);fr.push({s:ns,p:cur.p.concat([a]),g:cur.g+1})}}return null}
+ const stage=el('div',{class:'bw'}),gstage=el('div',{class:'bw small'}),steps=el('ol',{class:'fclog'}),out=el('p',{class:'out'}),eds=el('div');
+ function stacks(s,into,hl){into.textContent='';const tops=bl().filter(x=>s[x]==='T');for(const t of tops){const col=el('div',{class:'stk'});let y=t;for(;;){col.append(el('span',{class:'blk'+(y===hl?' mv':''),text:y}));const up=bl().find(z=>s[z]===y);if(!up)break;y=up}into.append(col)}into.append(el('div',{class:'tbl'}))}
+ function editors(){eds.textContent='';[['Start',S],['Goal',G]].forEach(([lab,st])=>{const r=el('div',{class:'ctl'},el('span',{class:'kicker',text:lab}));
+   bl().forEach(x=>r.append(el('label',{class:'inl'},x+' on',el('select',{onchange:e=>{st[x]=e.target.value;stop();plan=null;render()}},...['T',...bl().filter(y=>y!==x)].map(y=>el('option',{value:y,selected:st[x]===y,text:y==='T'?'table':y}))))));eds.append(r)})}
+ const stop=()=>{clearTimeout(timer);timer=0};
+ function render(){const ok=valid(S)&&valid(G);stacks(shown||S,stage,plan&&ix>0?plan.p[ix-1].x:null);stacks(G,gstage);
+  steps.innerHTML=plan?plan.p.map((a,i)=>'<li'+(i<ix?' class="dn"':'')+'><b class="mono">'+nm(a)+'</b><br><small class="mono">'+strips(a)+'</small></li>').join(''):'';
+  out.innerHTML=!ok?'<b>That arrangement is impossible</b> (a cycle, or two blocks on one block).':res}
+ function solve(){stop();if(!valid(S)||!valid(G))return render();const t=performance.now();const r=search();plan=r;ix=0;shown=null;
+  res=r?'<b>'+({bfs:'BFS',gbfs:'Greedy best-first',astar:'A*'})[alg]+'</b>: plan of <b>'+r.p.length+'</b> actions · nodes expanded: <b>'+r.exp+'</b> · states generated: <b>'+r.gen+'</b>'+(alg==='gbfs'?' · greedy is fast but its plan may not be the shortest.':''):'No plan exists.';
+  render();if(r&&r.p.length)once('plan'+alg,6,'found a plan');animate()}
+ function animate(){stop();if(!plan)return;ix=0;shown={...S};render();const tick=()=>{if(ix>=plan.p.length)return;shown=apply(shown,plan.p[ix]);ix++;render();timer=setTimeout(tick,RM?50:900)};timer=setTimeout(tick,600)}
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Presets'}),btn('Sussman anomaly',()=>load('sussman'),'chip'),btn('Reverse a tower',()=>load('flip'),'chip'),btn('4 blocks',()=>load('four'),'chip'),btn('4-block tower swap',()=>load('swap'),'chip')),
+  eds,el('div',{class:'ctl'},el('span',{class:'kicker',text:'Search'}),seg([['bfs','BFS'],['gbfs','Greedy (h)'],['astar','A* (g + h)']],'bfs',v=>{alg=v}),btn('Find a plan',solve,'btn pri'),btn('Replay',animate,'btn sm')),
+  el('div',{class:'bwrow'},el('div',{},el('span',{class:'kicker',text:'World'}),stage),el('div',{},el('span',{class:'kicker',text:'Goal'}),gstage)),out,steps);
+ function load(k){const[s,g,m]=PRE[k];n=m;S={...s};G={...g};plan=null;shown=null;res='';stop();editors();render()}
+ load('sussman');return box}
+
+/* ---------- Monty Hall ---------- */
+function labMonty(){
+ const box=labBox('lab-monty','Monty Hall: play it, then simulate it','Pick a door. The host, who knows where the car is, opens every other door except one, always revealing goats. Do you stay or switch? Play a few rounds, then run thousands.');
+ let D=3,car,choice=null,openD=[],phase=0,st={stay:[0,0],switch:[0,0]},msg='';
+ const doors=el('div',{class:'doors'}),out=el('p',{class:'out'}),bars=el('div'),simOut=el('p',{class:'out'});
+ function reset(){car=Math.random()*D|0;choice=null;openD=[];phase=0;msg='Pick a door.';draw()}
+ function draw(){doors.textContent='';for(let i=0;i<D;i++){const o=openD.includes(i)||phase===2,isCar=i===car;
+   doors.append(el('button',{type:'button',class:'door'+(o?' open':'')+(i===choice?' pick':''),disabled:phase===2||(phase===1&&openD.includes(i)),'aria-label':'Door '+(i+1),onclick:()=>click(i)},el('b',{text:o?(isCar?'🚗':'🐐'):String(i+1)})))}
+  out.innerHTML=msg;bars.innerHTML=['stay','switch'].map(k=>{const[w,n]=st[k];return'<div class="mbar"><span>'+(k==='stay'?'Stayed':'Switched')+'</span><div class="xpbar"><i style="width:'+(n?w/n*100:0)+'%"></i></div><b>'+(n?Math.round(w/n*100)+'%':'–')+'</b><small>'+w+' / '+n+'</small></div>'}).join('')}
+ function click(i){if(phase===0){choice=i;const goats=[...Array(D).keys()].filter(j=>j!==choice&&j!==car);const keep=choice===car?pick(goats):car;openD=[...Array(D).keys()].filter(j=>j!==choice&&j!==keep);phase=1;
+   msg='The host opened '+(D===3?'door '+(openD[0]+1):openD.length+' doors')+': goat'+(openD.length>1?'s':'')+'. Click your door to <b>stay</b>, or the other closed door to <b>switch</b>.';draw()}
+  else if(phase===1){const sw=i!==choice;choice=i;phase=2;const won=i===car;st[sw?'switch':'stay'][0]+=won;st[sw?'switch':'stay'][1]++;
+   msg=(won?'<b>You won the car!</b>':'<b>Goat.</b>')+' You '+(sw?'switched':'stayed')+'. <button class="btn sm" type="button">Play again</button>';draw();$('button',out).onclick=reset;if(st.stay[1]+st.switch[1]>=5)once('monty',5,'played Monty Hall')}}
+ function sim(n){let s=0,w=0;for(let k=0;k<n;k++){const c=Math.random()*D|0,p=Math.random()*D|0;if(c===p)s++;else w++}
+  simOut.innerHTML='Simulated <b>'+n.toLocaleString()+'</b> games with '+D+' doors: staying won <b>'+(s/n*100).toFixed(1)+'%</b>, switching won <b>'+(w/n*100).toFixed(1)+'%</b>. Theory: 1/'+D+' vs. '+(D-1)+'/'+D+'. Switching loses only when your first pick was already the car.'}
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Doors'}),seg([[3,'3 doors'],[10,'10 doors']],3,v=>{D=v;reset()}),btn('Reset scores',()=>{st={stay:[0,0],switch:[0,0]};draw()},'btn sm')),doors,out,bars,
+  el('div',{class:'ctl'},btn('Simulate 10,000 games',()=>sim(1e4),'btn pri')),simOut);
+ reset();return box}
+
+const _mount1=mountLabs;
+mountLabs=function(){_mount1();const put=(sec,node,before)=>{const b=$('#'+sec+' .body');if(!b)return;const ref=before&&$('#'+before,b);ref?b.insertBefore(node,ref):b.append(node)};
+ put('l4',labQueens(),'lab-sa');put('l4',labGA());put('l4',labTSP());put('l5',labTTT(),'lab-ab');put('l6',labFC());put('l7',labPlan());put('l8',labMonty())};
 
 mountCore();
 </script>
