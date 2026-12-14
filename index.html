@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23d6127e%22/%3E%3Cpath%20d%3D%22M8%2050%20C20%2040%2026%2056%2036%2046%20S50%2038%2056%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fbfbf2%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2244%22%20r%3D%225%22%20fill%3D%22%23fbfbf2%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2228%22%20fill%3D%22%23fbfbf2%22%3EAI%3C/text%3E%3C/svg%3E">
 <title>Intro to AI Study Guide</title>
-<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and eight hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, a Bayes rule dot grid, a full-joint inference table and a naive Bayes spam filter. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
+<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and eight hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, a Bayes rule dot grid, a full-joint inference table and a naive Bayes spam filter. An exam-preparation section gives the exam format and grading, the official practice set with solutions, the in-scope sample-exam questions, and a 20-question, 75-minute exam simulator. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -240,6 +240,12 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.toast{animation:none}.xpbar i{transition:none}}
+
+.opt.picked{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--bg));font-weight:700}
+.sec.exam{background:var(--sea);border-top-color:var(--sea2)}
+.exam .badge{background:var(--ink);color:var(--bg);font-size:15px}
+.exam th,.exam td{border-color:var(--sea2)}
+.exam .quiz{margin-top:24px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1591,6 +1597,36 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 </li></ul>
 </li></ul>
 </div></section>
+<section id="exam" class="sec exam"><header class="sh"><span class="badge">EX</span><div><p class="kind">Final exam</p><h2>Exam preparation</h2></div></header><div class="body">
+<p>From the official exam-preparation pack (guidelines, a sample exam from previous years, a practice set and its solutions), covering lectures 1 to 8.</p>
+<h3>Exam format</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Details</th></tr></thead><tbody>
+<tr><td><strong>Questions</strong></td><td>20 compulsory multiple-choice questions of equal weight, 4 options each. Mark only the single <em>most reasonable</em> answer.</td></tr>
+<tr><td><strong>Time</strong></td><td>75 minutes, about 3 min 45 s per question</td></tr>
+<tr><td><strong>Material</strong></td><td><strong>Closed book</strong></td></tr>
+<tr><td><strong>What it tests</strong></td><td>Understanding: telling similar concepts apart, tracing the steps of an algorithm, and short calculations by hand</td></tr>
+<tr><td><strong>Grade</strong></td><td>Exam 70%, homework 30%. To pass you need <strong>at least 51 on the exam</strong> and <strong>at least 55 overall</strong>. Below 51 on the exam, homework isn't counted. Submitting fewer than two homework assignments gives 0 for the homework part.</td></tr>
+</tbody></table></div>
+<h3>How to practise (the official advice)</h3>
+<ol>
+<li><strong>Go through the sample exam</strong> and use the map below to pick what to solve now, what to leave for later and what to skip.</li>
+<li><strong>Give the practice set 30 minutes</strong>, closed book, about 3:45 per question. If you get stuck, flag the question and come back at the end.</li>
+<li><strong>Only then check the solutions</strong>: for every question, make sure you know why the right answer is right <em>and</em> why each of the others is wrong.</li>
+</ol>
+<div id="exam-practice"></div>
+<h3>Sample exam: which questions to do</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Status</th><th>Questions</th><th>Topic</th></tr></thead><tbody>
+<tr><td><strong>Good for practice now</strong></td><td>8, 12, 14, 18</td><td>Completeness with finite branching, unbounded depth and step cost ≥ 1 (L2) · effective branching factor and heuristic quality (L3) · tabu search’s short-term memory (L4) · classifying games by chance and information (L5)</td></tr>
+<tr><td><strong>Partial match</strong>: read with the clarification</td><td>1, 2, 3, 9, 10, 15, 19</td><td>Acting humanly vs. thinking humanly vs. acting rationally (L1) · expected utility; the two agent architectures weren’t fully compared (L5, L8) · TSP decision vs. optimization version (L3) · goal <em>inserted</em> vs. <em>removed</em> from OPEN, stopping with success vs. failure (L3) · GA cost per generation vs. solution quality, with no guaranteed improvement on every run (L4) · assume multiplication by a positive constant, separate random noise per leaf, fixed tie-breaking (L5)</td></tr>
+<tr><td><strong>Later lectures</strong>: come back after they’re taught</td><td>4, 5, 6, 7, 11, 13, 16, 17</td><td>K-means and training error · decision trees and cross-validation · IDA* threshold updates · pattern databases and abstraction · CSP heuristics (MRV, LCV) and arc consistency (AC-3)</td></tr>
+<tr><td><strong>Out of scope</strong>: skip</td><td>20</td><td>Zobrist hashing table size</td></tr>
+</tbody></table></div>
+<p class="note">The sample exam comes without an answer key. The answers and explanations in the sample-exam quiz below are my own reasoning from the lecture material, so if one looks wrong to you, check it with the lecturer or TA. The practice-set answers above are the official ones.</p>
+<div id="exam-sample"></div>
+<h3>Full simulation</h3>
+<p>When you’re ready, take a full mock exam: 20 random questions from the whole guide (every lecture, tutorial, the practice set and the sample exam) in 75 minutes, graded out of 100, with no feedback until you submit.</p>
+<p><button class="btn pri" type="button" id="open-sim">Open the exam simulator</button></p>
+</div></section>
 <section id="cheat" class="sec cheat"><header class="sh"><span class="badge">★</span><div><p class="kind">Revision</p><h2>Last-minute cheat sheet</h2></div></header><div class="body">
 <ul>
 <li><strong>BFS</strong> gives the fewest steps, <strong>UCS</strong> the lowest cost, <strong>IDS</strong> BFS results with DFS memory, and <strong>DFS</strong> uses little memory but is neither complete nor optimal.
@@ -1663,7 +1699,7 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(s);
 const secs=[...document.querySelectorAll('.sec')];
 const nav=document.getElementById('nav');
-nav.innerHTML=secs.map(x=>`<a href="#${x.id}" class="${x.classList.contains('tut')?'t':''}" title="${x.querySelector('h2').textContent.replace(/"/g,'&quot;')}">${x.id==='cheat'?'Cheat sheet':x.id.toUpperCase()}</a>`).join('');
+nav.innerHTML=secs.map(x=>`<a href="#${x.id}" class="${x.classList.contains('tut')?'t':''}" title="${x.querySelector('h2').textContent.replace(/"/g,'&quot;')}">${x.id==='cheat'?'Cheat sheet':x.id==='exam'?'Exam prep':x.id.toUpperCase()}</a>`).join('');
 const q=document.getElementById('q'),qc=document.getElementById('qc');
 const txt=secs.map(x=>x.textContent.toLowerCase());
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
@@ -1676,6 +1712,29 @@ addEventListener('hashchange',()=>{if(q.value){q.value='';q.dispatchEvent(new Ev
 <script>
 // [question, options (first is correct; shuffled on screen), explanation]
 const QZ={
+ex1:[
+["A robot waters a garden split into plots. On each visit it measures the soil moisture of its current plot exactly, but knows nothing about the other plots, which can change between visits. Watering today affects moisture tomorrow, and performance is judged on the garden and water use over a whole week. How should the environment be classified from the robot's point of view?",["Partially observable and sequential","Fully observable and episodic","Partially observable and episodic","Fully observable and sequential"],"Official answer. It senses only the current plot exactly, so it is partially observable. Today's watering affects tomorrow's decisions and water use, so it is sequential. An exact sensor tells it nothing about the other plots."],
+["UCS from S to G on a directed graph: S→A costs 2, A→G 4, S→G 9, S→B 5, B→G 2. A queued node's cost is updated when a cheaper path is found. Which path is returned, and when does the search stop?",["S → A → G with cost 6, after B is expanded","S → G with cost 9, before A is expanded","S → B → G with cost 7, after B is expanded","S → A → G with cost 6, before B is expanded"],"Official answer. Removal order: S(0), A(2), B(5), G(6). After S, G sits at 9. Via A it drops to 2 + 4 = 6. B (5) is cheaper than 6, so it is expanded before G is removed. Its route costs 5 + 2 = 7, which doesn't improve anything. Stopping when G is first generated would return the expensive direct path."],
+["Directed graph: S→A costs 2, A→G 6, S→G 10. h(S) = 7, h(A) = 3, h(G) = 0. Which statement about h is correct?",["Admissible but not consistent","Admissible and consistent","Neither admissible nor consistent","Not consistent, but there isn't enough information to decide admissibility"],"Official answer. True costs are S: 8 (via A) and A: 6, and 7 ≤ 8, 3 ≤ 6, so h is admissible. On edge S→A, h drops by 4 while the step costs only 2: 7 > 2 + 3, so h is not consistent. One violating edge is enough, and the whole graph is given, so h* can be computed."],
+["Minimizing cost: the current state costs 10 and the proposed neighbor 12. The same proposal is tested separately at T = 2 and at T = 1, and in both tests u = 0.20 is drawn. Accept if u < p, with p = exp(−ΔE/T), exp(−1) ≈ 0.37, exp(−2) ≈ 0.14. In which tests is the neighbor accepted?",["Only at T = 2","In both tests","Only at T = 1","In neither test"],"Official answer. ΔE = 2. At T = 2, p = e^(−1) ≈ 0.37 > 0.20, so accept. At T = 1, p = e^(−2) ≈ 0.14 < 0.20, so reject. Lowering T lowers the chance of accepting the same worsening."],
+["Minimax with α-β, depth-first, left to right, full initial window. Root MAX has three MIN children: A with leaves 5, 7; B with leaves 4, 9; C with leaves 6, 3. Which move does MAX choose, and how many leaves are actually examined?",["A, with five leaves examined","A, with six leaves examined","A, with four leaves examined","B, with five leaves examined"],"Official answer. A = min(5, 7) = 5, so α = 5. In B the first leaf is 4: β = 4 ≤ α = 5, so 9 is pruned. In C, 6 doesn't allow a cut yet, so 3 is read too (C = 3). That makes 5 leaves, and the move is A."],
+["The KB contains P, P → (Q ∨ R) and Q → R. Which sentence is true in every model of the KB?",["R","Q","¬Q","¬R"],"Official answer. From P and the first rule: Q ∨ R. Q → R is the clause ¬Q ∨ R. Resolving on Q gives R ∨ R = R. Q can be either true or false in the two models, and assuming ¬R forces both Q and ¬Q."],
+["x, y, z are variables; a and b are different constants. What is the MGU of T(x, y, x) and T(a, z, a)?",["{x ↦ a, y ↦ z}","{x ↦ a, y ↦ b, z ↦ b}","{x ↦ a}","{x ↦ a, y ↦ a, z ↦ b}"],"Official answer. Positions 1 and 3 force x = a. Position 2 only needs y and z to be equal, not any particular constant. {y ↦ b, z ↦ b} also unifies but is more specific. {x ↦ a} alone leaves y ≠ z. The last option makes a ≠ b in position 2."],
+["Naive Bayes with binary features F (\"free\" present) and M (\"meeting\" present). Spam: P(C) = 0.40, P(F=1|C) = 0.75, P(M=1|C) = 0.20. Legit: 0.60, 0.25, 0.60. A new email contains \"free\" twice and no \"meeting\". What is P(Spam | features)?",["0.80","0.24","2/3","0.40"],"Official answer. The features are binary, so F = 1 (twice doesn't matter) and M = 0. Spam: 0.40 × 0.75 × (1 − 0.20) = 0.24. Legit: 0.60 × 0.25 × (1 − 0.60) = 0.06. 0.24 / 0.30 = 0.80. 0.24 is the unnormalized score, and 2/3 is what you get by ignoring the absent \"meeting\"."]
+],
+ex2:[
+["Sample exam Q1: Developing an agent that plays chess like a weak human player fits which approach to AI?",["Behavioral AI (acting humanly)","Rational AI","Cognitive AI (thinking humanly)","Skeptical AI"],"My answer (the sample exam has no official key). The goal is to reproduce human behavior, weak moves included, which is acting humanly. Cognitive AI would model how a human thinks, and rational AI would play optimally. The exam guide flags this as a partial match: be sure you can tell behavior, thinking and rationality apart."],
+["Sample exam Q2: The approach called \"rational AI\" relies on…",["Logical inference rules","Neural networks","Mathematical laws","Self-organizing systems"],"My answer. In the four-approaches table, thinking rationally means the laws of thought: logic and inference. The guide marks this question as a partial match, so expect the wording to be checked against the lecture's definition."],
+["Sample exam Q3: Compared with a goal-based agent, a utility-based agent can also handle…",["Uncertainty","Planning","Initiative","An advice language"],"My answer. Goals only say success or failure. Utility lets the agent trade off outcomes and weigh them by probability: maximum expected utility (Lectures 5 and 8). Goal-based agents can already plan."],
+["Sample exam Q8: Which algorithm is NOT complete?",["Depth-first search","Uniform-cost search","Breadth-first search","Iterative deepening search"],"My answer. With finite branching, unbounded depth and step cost ≥ 1, BFS, UCS and IDS are complete. DFS can follow an infinite branch forever."],
+["Sample exam Q9: Which statement is FALSE?",["TSP is NP-hard because no polynomial algorithm can verify that a solution is correct","NP-complete problems can be reduced to one another in polynomial time","No polynomial algorithm is known for any NP-complete problem","If one NP-complete problem is solved in polynomial time, then all problems in the class are"],"My answer. A proposed tour for the decision version (a tour of length ≤ k?) can be checked in polynomial time, which is why that version is in NP. NP-hardness comes from reductions, not from hard verification. Know the decision vs. optimization versions."],
+["Sample exam Q10: When does A* stop?",["When the OPEN list becomes empty","When a goal node appears in the OPEN list","When the heuristic returns its minimum value at some node","After scanning a given number of nodes"],"My answer. A* stops with success when a goal is REMOVED from OPEN for expansion, and with failure when OPEN is empty. Merely appearing in OPEN (being inserted) is the classic trap, because a cheaper path may still be found."],
+["Sample exam Q12: Which is true of the effective branching factor (EBF)?",["It tends to 1 as the heuristic gets better","It doesn't depend on the heuristic","It tends to 0 as the heuristic gets better","It tends to the square root of the real branching factor"],"My answer. N = 1 + b* + … + b*^d. A perfect heuristic expands only the solution path, so b* → 1."],
+["Sample exam Q14: The parameter n in tabu search determines…",["How many steps a node stays on the tabu list","How many nodes the local search below it expands","How many operators may be applied to a tabu node","After how many steps the algorithm must stop"],"My answer. n is the tabu tenure, the short-term memory of the search."],
+["Sample exam Q15: In a genetic algorithm, increasing the population size…",["Slows the run time and improves solution quality","Speeds up the run time and hurts solution quality","Reduces the mutation rate","Slows convergence to the optimal solution"],"My answer. Each generation costs more, while more diversity tends to give better solutions. The guide's caveat: judge cost per generation separately from quality, and better quality isn't guaranteed on every run."],
+["Sample exam Q18: Which two games belong to the same game-theory category?",["Monopoly and backgammon","Poker and backgammon","Chess and Scrabble","Checkers and backgammon"],"My answer. Monopoly and backgammon both involve chance (dice) with perfect information. Poker hides information, chess and checkers are deterministic, and Scrabble has chance plus hidden tiles."],
+["Sample exam Q19: Which transformation of a chess evaluation function could change the move minimax chooses?",["Adding a random value (separately to each leaf)","Multiplying by a value smaller than one (but positive)","Multiplying by a value greater than one","Subtracting a constant"],"My answer. Minimax depends only on the ORDER of leaf values. Positive scaling and constant shifts preserve the order; independent random noise can reorder leaves. This follows the guide's stated assumptions (positive constant, separate noise per leaf, fixed tie-breaking)."]
+],
 l1:[
 ["Chess played with a clock is which kind of environment?",["Semi-dynamic","Static","Dynamic","Episodic"],"The board doesn't change while you think, but your score (the clock) does, so it is semi-dynamic."],
 ["What is the minimum number of moves for the Towers of Hanoi with n disks?",["2ⁿ − 1","n²","2ⁿ⁻¹","n!"],"Tₙ = 2Tₙ₋₁ + 1 with T₀ = 0, which solves to 2ⁿ − 1."],
@@ -1852,7 +1911,12 @@ const FC=[
 ["Uncertainty","Laplace (add-one) smoothing","θ = (N_ic + 1) / (N_c + 2): no zero probabilities"],
 ["Uncertainty","Missing vs. false feature","Missing: sum it out (skip the factor). Observed false: multiply by 1 − θ"],
 ["Uncertainty","Dutch book","Incoherent beliefs let an opponent make bets you lose whatever happens"],
-["Uncertainty","Naive Bayes parameter count","1 + 2n for a Boolean class and n Boolean features, instead of 2ⁿ⁺¹ − 1"]
+["Uncertainty","Naive Bayes parameter count","1 + 2n for a Boolean class and n Boolean features, instead of 2ⁿ⁺¹ − 1"],
+["Exam traps","When does A* stop?","Success when a goal is REMOVED from OPEN; failure when OPEN is empty (not when a goal is merely generated)"],
+["Exam traps","UCS goal test","On removal from the frontier: a cheaper path may still be in the queue"],
+["Exam traps","Game categories","Chance + perfect info: backgammon, Monopoly. Deterministic + perfect: chess, checkers. Hidden info: poker, Scrabble"],
+["Exam traps","Which evaluation changes alter minimax?","Only order-changing ones (e.g., independent random noise). Positive scaling and constant shifts don't"],
+["Exam traps","Binary Naive Bayes features","A word repeated twice is still 1. An absent word multiplies in 1 − θ"]
 ];
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1860,7 +1924,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const el=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k.startsWith('aria-'))e.setAttribute(k,String(v));else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const k of kids.flat())if(k!=null&&k!==false)e.append(k);return e};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const SECS=['l1','t1','l2','t2','l3','t3','l4','t4','l5','t5','l6','t6','l7','t7','l8','cheat'];
+const SECS=['l1','t1','l2','t2','l3','t3','l4','t4','l5','t5','l6','t6','l7','t7','l8','exam','cheat'];
 const NQ=Object.values(QZ).reduce((n,a)=>n+a.length,0);
 
 /* ---------- progress state ---------- */
@@ -1870,7 +1934,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.assign(S,o
 let remote=null,writing=false,again=false,tmr=0,syncMsg='Progress is saved in this browser.';
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(remote){clearTimeout(tmr);tmr=setTimeout(pushRemote,700)}};
 function pushRemote(){if(writing){again=true;return}writing=true;remote.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>{writing=false;if(again){again=false;pushRemote()}})}
-function merge(o){if(!o)return;S.xp=Math.max(S.xp,o.xp||0);S.best=Math.max(S.best,o.best||0);S.guess=Math.max(S.guess,o.guess||0);
+function merge(o){if(!o)return;S.xp=Math.max(S.xp,o.xp||0);S.best=Math.max(S.best,o.best||0);S.guess=Math.max(S.guess,o.guess||0);S.bestFull=Math.max(S.bestFull||0,o.bestFull||0);
  for(const k in o.done||{})if(o.done[k])S.done[k]=1;
  for(const k in o.quiz||{})if(!(k in S.quiz))S.quiz[k]=o.quiz[k];
  for(const k in o.cards||{})S.cards[k]=Math.max(S.cards[k]||0,o.cards[k])}
@@ -1899,7 +1963,7 @@ function stats(){const q=Object.values(S.quiz);return{done:SECS.filter(k=>S.done
 function renderDash(){const d=$('#dash');if(!d)return;const st=stats(),L=lvl(S.xp),into=S.xp-L*PER;
  $('.name',d).textContent=LV[L];$('.xpbar i',d).style.width=(L===LV.length-1?100:into/PER*100)+'%';
  $('.lvl small',d).textContent=L===LV.length-1?S.xp+' XP · top level reached':S.xp+' XP · '+(PER-into)+' to “'+LV[L+1]+'”';
- const v=[[st.done+'/'+SECS.length,'sections marked studied'],[st.right+'/'+NQ,'quiz questions right first try'],[st.cards+'/'+FC.length,'flashcards mastered'],[S.best+'/10','best exam score']];
+ const v=[[st.done+'/'+SECS.length,'sections marked studied'],[st.right+'/'+NQ,'quiz questions right first try'],[st.cards+'/'+FC.length,'flashcards mastered'],[S.best+'/10',S.bestFull?'best quick exam · full exam: '+S.bestFull+'/100':'best quick exam score']];
  $$('.stat',d).forEach((s,i)=>{s.firstChild.textContent=v[i][0];s.lastChild.textContent=v[i][1]});
  $('.sync',d).textContent=syncMsg;}
 function renderAll(){renderDash();$$('.donebtn').forEach(b=>b.setAttribute('aria-pressed',String(!!S.done[b.dataset.s])));$$('#nav a').forEach(a=>a.classList.toggle('ok',!!S.done[a.hash.slice(1)]));paintMap();$$('.quiz').forEach(q=>q._sync&&q._sync())}
@@ -1915,9 +1979,12 @@ function mountDone(){$$('.sec').forEach(sec=>{const k=sec.id;const b=el('button'
  $('.sh',sec).append(b)})}
 
 /* ---------- section quizzes ---------- */
-function mountQuiz(sec){const qs=QZ[sec];if(!qs)return;const body=$('#'+sec+' .body');
+const QCFG={ex1:{at:'#exam-practice',kick:'Official practice set',title:'8 questions · 30 minutes',timer:30,noShuffle:1},ex2:{at:'#exam-sample',kick:'Sample exam',title:'The 11 questions on topics covered so far',noShuffle:1}};
+const srcName=s=>s==='ex1'?'the practice set':s==='ex2'?'the sample exam':(s[0]==='l'?'Lecture ':'Tutorial ')+s.slice(1);
+function mountQuiz(sec){const qs=QZ[sec];if(!qs)return;const cf=QCFG[sec]||{};const body=$(cf.at||'#'+sec+' .body');if(!body)return;
  const box=el('div',{class:'quiz'});const score=el('span',{class:'qscore'});const list=el('ol');
- box.append(el('div',{class:'qhead'},el('span',{class:'kicker',text:'Checkpoint'}),el('h3',{text:'Test yourself: '+qs.length+' questions'}),score),list);
+ box.append(el('div',{class:'qhead'},el('span',{class:'kicker',text:cf.kick||'Checkpoint'}),el('h3',{text:cf.title||'Test yourself: '+qs.length+' questions'}),score),list);
+ if(cf.timer){let tm=0,left=0;const tt=el('span',{class:'timer'});const tb=el('button',{class:'btn sm',text:'Start '+cf.timer+':00 timer',onclick:()=>{clearInterval(tm);left=cf.timer*60;const f=()=>{tt.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' left';tt.classList.toggle('low',left<=300);if(left--<=0){clearInterval(tm);tt.textContent='Time is up!';toast('Practice time is up','big')}};f();tm=setInterval(f,1000);tb.textContent='Restart timer'}});box.insertBefore(el('div',{class:'row',style:'margin:6px 0 4px'},tb,tt,el('span',{class:'legend',style:'margin:0',text:'≈ 3:45 per question, closed book. Flag hard ones and come back.'})),list)}
  const msg=el('span',{class:'msg'});
  const foot=el('div',{class:'qfoot'},el('button',{class:'btn sm',text:'Shuffle and try again',onclick:()=>build()}),msg);box.append(foot);
  let ans={};
@@ -1926,7 +1993,7 @@ function mountQuiz(sec){const qs=QZ[sec];if(!qs)return;const body=$('#'+sec+' .b
   msg.textContent=n===qs.length?(r===n?'Perfect round!':r>=n*.6?'Nice. Read the explanations for the ones you missed.':'Worth rereading this section, then try again.'):'';};
  box._sync=upd;
  function build(){ans={};list.textContent='';
-  shuffle(qs.map((q,i)=>[q,i])).forEach(([q,i])=>{const id=sec+':'+i;
+  (cf.noShuffle?qs.map((q,i)=>[q,i]):shuffle(qs.map((q,i)=>[q,i]))).forEach(([q,i])=>{const id=sec+':'+i;
    const qq=el('p',{class:'qq'},q[0]);if(S.quiz[id]===1)qq.append(el('span',{class:'earned',text:'★ earned'}));
    const ex=el('p',{class:'expl',hidden:true});const opts=el('div',{class:'opts'});
    shuffle(q[1].map((o,j)=>[o,j])).forEach(([o,j])=>opts.append(el('button',{class:'opt','data-j':j,text:o,onclick:e=>{
@@ -1960,27 +2027,38 @@ function flashcards(){const dlg=$('#dlg-fc');const topics=['All',...new Set(FC.m
  return()=>{deal();dlg.showModal();card.focus()}}
 
 /* ---------- exam challenge ---------- */
-function exam(){const dlg=$('#dlg-ex'),box=dlg.querySelector('.body2');let Q=[],k=0,right=0,wrong=[],timer=0,left=0,timed=true;
- function start(){Q=shuffle(Object.entries(QZ).flatMap(([s,qs])=>qs.map((q,i)=>[s,q,i]))).slice(0,10);k=0;right=0;wrong=[];ask()}
+function exam(){const dlg=$('#dlg-ex'),box=dlg.querySelector('.body2');let Q=[],k=0,right=0,wrong=[],timer=0,left=0,timed=true,full=false,picks=[];
+ const pool=()=>Object.entries(QZ).flatMap(([s,qs])=>qs.map((q,i)=>[s,q,i]));
+ const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ function start(f){full=f;const n=full?20:10;Q=shuffle(pool()).slice(0,n).map(([s,q,i])=>[s,q,i,shuffle(q[1].map((o,j)=>[o,j]))]);k=0;right=0;wrong=[];picks=Array(n).fill(null);
+  clearInterval(timer);if(full){left=75*60;timer=setInterval(()=>{left--;const t=$('.timer',box);if(t){t.textContent=fmt(left);t.classList.toggle('low',left<=300)}if(left<=0){clearInterval(timer);toast('Time is up!','big');end()}},1000)}ask()}
  function intro(){clearInterval(timer);box.innerHTML='';const tg=el('input',{type:'checkbox',checked:timed,onchange:e=>timed=e.target.checked});
-  box.append(el('p',{html:'10 random questions from the whole course. <b>+5 XP</b> for each one you get right. Your best: <b>'+S.best+'/10</b>.'}),
-   el('label',{class:'row',style:'margin:12px 0 18px;font-weight:700'},tg,'30 seconds per question'),
-   el('button',{class:'btn pri',text:'Start',onclick:start}))}
- function ask(){clearInterval(timer);const[s,q,i]=Q[k];box.innerHTML='';
-  const t=el('span',{class:'timer'});const head=el('div',{class:'row',style:'justify-content:space-between'},el('span',{class:'kicker',text:'Question '+(k+1)+' of 10 · from '+(s[0]==='l'?'Lecture ':'Tutorial ')+s.slice(1)}),timed?t:null);
-  const pr=el('div',{class:'prog'},el('i',{style:'width:'+(k/10*100)+'%'}));
-  const opts=el('div',{class:'opts'});const ex=el('p',{class:'expl',hidden:true});const nx=el('button',{class:'btn pri',hidden:true,text:k<9?'Next question':'See results',onclick:()=>{k++;k<10?ask():end()}});
+  box.append(el('h3',{style:'margin-top:0',text:'Quick round'}),el('p',{html:'10 random questions with instant feedback. <b>+5 XP</b> per correct answer. Best: <b>'+S.best+'/10</b>.'}),
+   el('div',{class:'row'},el('button',{class:'btn pri',text:'Start quick round',onclick:()=>start(false)}),el('label',{class:'row',style:'font-weight:700'},tg,'30 s per question')),
+   el('h3',{text:'Full exam simulation'}),el('p',{html:'The real format: <b>20 questions, 75 minutes</b>, one answer each, no feedback until you submit. Graded out of 100; the exam pass mark is <b>51</b>. Best: <b>'+(S.bestFull||0)+'/100</b>.'}),
+   el('button',{class:'btn',text:'Start full exam',onclick:()=>start(true)}))}
+ function ask(){if(!full)clearInterval(timer);const n=Q.length,[s,q,i,opt]=Q[k];box.innerHTML='';
+  const t=el('span',{class:'timer',text:full?fmt(left):''});const head=el('div',{class:'row',style:'justify-content:space-between'},el('span',{class:'kicker',text:'Question '+(k+1)+' of '+n+' · from '+srcName(s)}),full||timed?t:null);
+  const pr=el('div',{class:'prog'},el('i',{style:'width:'+(k/n*100)+'%'}));
+  const opts=el('div',{class:'opts'});const ex=el('p',{class:'expl',hidden:true});
+  const nx=el('button',{class:'btn pri',hidden:!full,text:k<n-1?'Next question':full?'Submit exam':'See results',onclick:()=>{if(k<n-1){k++;ask()}else end()}});
+  const bk=full&&k>0?el('button',{class:'btn',text:'Previous',onclick:()=>{k--;ask()}}):null;
   const done=(j,btn)=>{clearInterval(timer);const ok=j===0;$$('.opt',opts).forEach(b=>{b.disabled=true;if(b.dataset.j==='0')b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
    if(ok){right++;gain(5,'exam answer')}else wrong.push([q,j<0?'(time ran out)':q[1][j]]);ex.innerHTML='<b>'+(ok?'Correct. ':j<0?'Time’s up. ':'Not quite. ')+'</b>'+esc(q[2]);ex.hidden=false;nx.hidden=false;nx.focus()};
-  shuffle(q[1].map((o,j)=>[o,j])).forEach(([o,j])=>opts.append(el('button',{class:'opt','data-j':j,text:o,onclick:e=>done(j,e.currentTarget)})));
-  box.append(head,pr,el('p',{class:'qq',style:'font-size:18px',text:q[0]}),opts,ex,el('div',{class:'row',style:'margin-top:14px'},nx));
-  if(timed){left=30;t.textContent='0:30';timer=setInterval(()=>{left--;t.textContent='0:'+String(left).padStart(2,'0');t.classList.toggle('low',left<=10);if(left<=0)done(-1)},1000)}
-  $('.opt',opts).focus()}
- function end(){clearInterval(timer);const nb=right>S.best;if(nb){S.best=right;persist();renderDash()}box.innerHTML='';
-  box.append(el('p',{class:'kicker',text:'Result'}),el('p',{class:'bigscore',text:right+'/10'}),el('p',{text:right===10?'Flawless. A* would be proud.':right>=8?'Excellent: exam ready.':right>=5?'Solid. Review the misses below.':'Keep going: revisit those sections and try again.'}),nb?el('p',{html:'<b>New personal best!</b>'}):null);
+  opt.forEach(([o,j])=>{const b=el('button',{class:'opt','data-j':j,text:o,'aria-pressed':full&&picks[k]===j,onclick:e=>{if(full){picks[k]=j;$$('.opt',opts).forEach(x=>x.classList.toggle('picked',x===e.currentTarget));nx.focus()}else done(j,e.currentTarget)}});if(full&&picks[k]===j)b.classList.add('picked');opts.append(b)});
+  const flags=full?el('div',{class:'row',style:'margin-top:12px;gap:4px'},...Q.map((_,x)=>el('button',{class:'chip mono',style:'min-width:36px;padding:4px 6px'+(x===k?';border-color:var(--ink)':''),'aria-pressed':picks[x]!==null,'aria-label':'Go to question '+(x+1),text:x+1,onclick:()=>{k=x;ask()}}))):null;
+  box.append(head,pr,el('p',{class:'qq',style:'font-size:18px',text:q[0]}),opts,ex,el('div',{class:'row',style:'margin-top:14px'},bk,nx),flags);
+  if(!full&&timed){left=30;t.textContent='0:30';timer=setInterval(()=>{left--;t.textContent='0:'+String(left).padStart(2,'0');t.classList.toggle('low',left<=10);if(left<=0)done(-1)},1000)}
+  ($('.picked',opts)||$('.opt',opts)).focus()}
+ function end(){clearInterval(timer);let score,max,nb;
+  if(full){right=0;wrong=[];Q.forEach(([s,q,i],x)=>{if(picks[x]===0)right++;else wrong.push([q,picks[x]===null?'(no answer)':q[1][picks[x]]])});score=right*5;max=100;nb=score>(S.bestFull||0);if(nb)S.bestFull=score;if(right)gain(right*5,'full exam')}
+  else{score=right;max=10;nb=right>S.best;if(nb)S.best=right}
+  persist();renderDash();box.innerHTML='';
+  const pct=score/max;box.append(el('p',{class:'kicker',text:full?'Exam grade':'Result'}),el('p',{class:'bigscore',text:score+'/'+max}),
+   el('p',{text:full?(score>=51?'Pass ('+right+' of 20 correct). '+(score>=85?'Excellent: exam ready.':'Review the misses below.'):'Below the pass mark of 51 ('+right+' of 20 correct). Review the misses and try again.'):pct===1?'Flawless. A* would be proud.':pct>=.8?'Excellent: exam ready.':pct>=.5?'Solid. Review the misses below.':'Keep going: revisit those sections and try again.'}),nb?el('p',{html:'<b>New personal best!</b>'}):null);
   if(wrong.length){const ul=el('ul',{class:'review'});wrong.forEach(([q,a])=>ul.append(el('li',{html:'<b>'+esc(q[0])+'</b><br>You said: '+esc(a)+'<br>Answer: <b>'+esc(q[1][0])+'</b>. '+esc(q[2])})));box.append(el('h3',{text:'Review'}),ul)}
-  box.append(el('div',{class:'row',style:'margin-top:16px'},el('button',{class:'btn pri',text:'New exam',onclick:start}),el('button',{class:'btn',text:'Close',onclick:()=>dlg.close()})));
-  if(right>=8)confetti()}
+  box.append(el('div',{class:'row',style:'margin-top:16px'},el('button',{class:'btn pri',text:full?'New full exam':'New quick round',onclick:()=>start(full)}),el('button',{class:'btn',text:'Back to menu',onclick:intro})));
+  if(pct>=.8)confetti()}
  dlg.addEventListener('close',()=>clearInterval(timer));
  return()=>{intro();dlg.showModal()}}
 
@@ -2002,7 +2080,7 @@ function mountCore(){
  document.body.append(imp,el('div',{id:'toasts','aria-live':'polite'}),el('canvas',{id:'confetti','aria-hidden':'true'}));
  const mk=(id,title)=>{const d=el('dialog',{id,'aria-label':title},el('div',{class:'dlg'},el('header',{},el('h2',{text:title}),el('button',{class:'btn sm x',text:'Close',onclick:()=>d.close()})),id==='dlg-ex'?el('div',{class:'body2'}):null));document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});return d};
  mk('dlg-fc','Flashcards');mk('dlg-ex','Exam challenge');
- $('#go-fc').onclick=flashcards();$('#go-ex').onclick=exam();
+ $('#go-fc').onclick=flashcards();$('#go-ex').onclick=exam();const os=$('#open-sim');if(os)os.onclick=()=>$('#go-ex').click();
  mountDone();mountLabs();Object.keys(QZ).forEach(mountQuiz);renderAll();}
 
 const LABS=[['lab-search','Search race'],['lab-8p','8-puzzle and A*'],['lab-sa','Simulated annealing'],['lab-ab','α-β pruning'],['lab-logic','Truth tables'],['lab-bayes','Bayes’ rule'],['lab-joint','Full-joint inference'],['lab-nb','Naive Bayes spam']];
