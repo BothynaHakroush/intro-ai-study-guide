@@ -1731,6 +1731,24 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 <tr><td><strong>What it tests</strong></td><td>Understanding: telling similar concepts apart, tracing the steps of an algorithm, and short calculations by hand</td></tr>
 <tr><td><strong>Grade</strong></td><td>Exam 70%, homework 30%. To pass you need <strong>at least 51 on the exam</strong> and <strong>at least 55 overall</strong>. Below 51 on the exam, homework isn't counted. Submitting fewer than two homework assignments gives 0 for the homework part.</td></tr>
 </tbody></table></div>
+<h3>Course plan (from the syllabus)</h3>
+<p>The syllabus has 13 lectures. The slide files are numbered differently (AI1–AI8 cover syllabus lectures 1–7), so the guide’s L-numbers don’t match the syllabus weeks. The exam covers the whole course, so lectures 8–13 will need to be added when their slides arrive.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Date</th><th>Syllabus topic</th><th>In this guide</th></tr></thead><tbody>
+<tr><td>1</td><td>14.10</td><td>Introduction to AI and intelligent agents</td><td><a href="#l1">L1</a>, <a href="#t1">T1</a></td></tr>
+<tr><td>2</td><td>21.10</td><td>Uninformed and informed search</td><td><a href="#l2">L2</a>, <a href="#t2">T2</a>, <a href="#l3">L3</a></td></tr>
+<tr><td>3</td><td>28.10</td><td>Search heuristics and local search</td><td><a href="#l3">L3</a>, <a href="#t3">T3</a>, <a href="#l4">L4</a></td></tr>
+<tr><td>4</td><td>4.11</td><td>Game search</td><td><a href="#l5">L5</a>, <a href="#t4">T4</a></td></tr>
+<tr><td>5</td><td>11.11</td><td>Propositional logic · <em>HW 1 out</em></td><td><a href="#l6">L6</a>, <a href="#t5">T5</a></td></tr>
+<tr><td>6</td><td>18.11</td><td>First-order logic and planning</td><td><a href="#l7">L7</a>, <a href="#t6">T6</a></td></tr>
+<tr><td>7</td><td>25.11</td><td>Probabilistic inference</td><td><a href="#l8">L8</a>, <a href="#t7">T7</a></td></tr>
+<tr><td>8</td><td>2.12</td><td>Bayesian networks · <em>HW 1 due, HW 2 out</em></td><td><strong>Not yet</strong>: no slides in the folder</td></tr>
+<tr><td>9</td><td>9.12</td><td>Introduction to machine learning</td><td><strong>Not yet</strong>: no slides in the folder</td></tr>
+<tr><td>10</td><td>16.12</td><td>Neural networks</td><td>Not yet (upcoming)</td></tr>
+<tr><td>11</td><td>23.12</td><td>Markov decision processes and reinforcement learning · <em>HW 2 due, HW 3 out</em></td><td>Not yet (upcoming)</td></tr>
+<tr><td>12</td><td>30.12</td><td>Constraint satisfaction problems</td><td>Not yet (upcoming)</td></tr>
+<tr><td>13</td><td>6.1</td><td>Selected topics in AI · <em>HW 3 due</em></td><td>Not yet (upcoming)</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Homework rules from the syllabus:</strong> submit in pairs (not threes), electronically; late submissions lose points; programming questions in Python or Java; you may discuss topics with other students but not share or copy answers. Lectures run on Wednesdays, 14:15–17:45. Prerequisites: probability, and data structures (in parallel).</p>
 <h3>How to practise (the official advice)</h3>
 <ol>
 <li><strong>Go through the sample exam</strong> and use the map below to pick what to solve now, what to leave for later and what to skip.</li>
@@ -2747,7 +2765,7 @@ t6:['🔣','Translating English into first-order logic',['First-order logic talk
 l7:['📦','Reasoning about objects, and planning actions',['FOL adds objects, variables and quantifiers (∀, ∃) to logic.','<b>Unification</b> finds a substitution that makes two sentences match, so rules can fire (the Colonel West example).','<b>Planning</b> asks: which sequence of actions makes the goal true?','<b>STRIPS</b> describes an action by Pre (must be true before), Add (becomes true) and Del (stops being true).','Plans come from forward state-space search, or from partial-order planning, which fixes the order only where it must.']],
 t7:['🎯','Probability rules in practice',['<b>Marginalize</b>: add up over the variables you don’t care about.','<b>Conditional</b>: P(A|B) = P(A,B) / P(B). Zoom into the worlds where B is true.','<b>Independent</b> means knowing one tells you nothing about the other. Check every combination.','<b>Bayes’ rule</b> flips the direction: P(H|E) = P(E|H)·P(H) / P(E).']],
 l8:['🌦️','Acting when you are not sure',['The world is uncertain, so the agent uses probabilities and picks the action with the highest <b>expected utility</b>.','A <b>full joint table</b> lists the probability of every possible world; any question is answered by adding the right rows.','<b>Independence</b> makes those tables much smaller.','<b>Bayes’ rule</b> turns “how likely is the symptom, given the disease” into “how likely is the disease, given the symptom”.','<b>Naive Bayes</b> assumes the clues are independent given the class: simple, and it works well (spam filters).']],
-exam:['📝','How the exam works',['<b>20</b> multiple-choice questions, <b>75 minutes</b>, closed book.','Exam 70%, homework 30%. You need at least <b>51</b> on the exam and <b>55</b> overall.','Do the official practice set first, then the full simulator.']],
+exam:['📝','How the exam works',['<b>20</b> multiple-choice questions, <b>75 minutes</b>, closed book.','Exam 70%, homework 30%. You need at least <b>51</b> on the exam and <b>55</b> overall.','You must submit <b>at least two</b> homework assignments, or the homework part counts as 0.','The exam covers the <b>whole course</b> (13 lectures in the syllabus); this guide covers the first 7 so far.','Do the official practice set first, then the full simulator.']],
 cheat:['⚡','The key formulas on one page',['Read this last, right before the exam. Click any underlined term for a simple explanation.']]};
 
 /* ---------- SVG helpers ---------- */
