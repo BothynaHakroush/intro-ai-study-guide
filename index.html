@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to AI Study Guide</title>
+<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering seven lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, and probability. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and six hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, and a Bayes rule dot grid. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, dense, easy to scan before an exam
+   IDEA a survey map of the course, since half the course is about finding routes
+   PICTURE the semester drawn as a route with seven stations, zones for search / games / logic, tutorial stops hanging below
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee for tutorial bands, contour brown for notes, route magenta for the path and badges
+   TYPE Overpass 800 for titles, Overpass for text
+   LAYOUT title across the top, route map full width beneath, section bar, then lecture (land) and tutorial (sea) bands; phone stacks the map vertically */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4edf0);--soft:light-dark(#4a5a63,#a9bcc4);--sea:light-dark(#dff0f5,#12303d);--sea2:light-dark(#bfe3ee,#1d4657);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#d6127e,#ff5aa8);--rule:light-dark(#d9ddd2,#25404c);--note:light-dark(#f6ebdf,#2a2620)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-bottom:12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.lede{font-size:18px;max-width:62ch;margin:0 0 6px}
+.meta{color:var(--soft);max-width:70ch;margin:0}
+.fig{position:relative;min-height:330px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig a{cursor:pointer}
+.fig a:focus-visible circle,.fig a:hover circle{stroke-width:6}
+.fig a:hover text,.fig a:focus-visible text{text-decoration:underline}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Overpass,system-ui,sans-serif}
+.bar{background:var(--bg);border-block:1px solid var(--rule);padding:10px max(5vw,16px);z-index:5}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;flex:1 1 420px;padding-bottom:2px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+nav a.t{background:var(--sea)}
+nav a:hover,nav a:focus-visible{outline:2px solid var(--mag);outline-offset:-2px}
+nav a.dim{opacity:.35}
+.find{display:flex;align-items:center;gap:8px;flex:0 1 300px}
+.find input{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.find input:focus{outline:2px solid var(--mag);border-color:transparent}
+#qc{font-size:13px;color:var(--soft);white-space:nowrap}
+.sec{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--rule)}
+.sec.tut{background:var(--sea);border-top-color:var(--sea2)}
+.sec.cheat{background:var(--note)}
+.sec[hidden]{display:none}
+.sh,.body{max-width:860px;margin-inline:auto}
+.sh{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.badge{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--mag)}
+.tut .badge{background:var(--bg);color:var(--ink);border:3px solid var(--mag);border-radius:10px}
+.cheat .badge{background:var(--brown)}
+.kind{margin:0;color:var(--soft);font-size:14px;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;margin:34px 0 10px;font-weight:800}
+p,li{max-width:72ch}
+ul,ol{padding-left:1.35em;margin:8px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:4px 0}
+strong{font-weight:800}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+.note{background:var(--note);border:1px solid color-mix(in srgb,var(--brown) 40%,transparent);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:15px}
+.cheat .note{background:var(--bg)}
+.scroll table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+.tut th,.tut td{border-color:var(--sea2)}
+table.num td:last-child,table.num th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:900px){.cheat .body>ul{columns:2;column-gap:40px}.cheat .body>ul>li{break-inside:avoid}.cheat .sh,.cheat .body{max-width:1240px}}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:760px){.fig{min-height:640px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:800;text-align:left;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s ease-out .2s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- interactive layer ---------- */
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.1}
+.btn:hover{background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.btn.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn.pri:hover{background:color-mix(in srgb,var(--mag) 85%,#000)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--bg);padding:8px 12px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;border-left:1px solid var(--rule)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{border:1.5px solid var(--rule);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--bg))}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* dashboard */
+.dash{margin-top:22px;border:1.5px solid var(--ink);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(220px,1.1fr) 2fr auto;gap:18px 28px;align-items:center;background:var(--bg)}
+.lvl .name{font-size:22px;font-weight:800;line-height:1.1;margin:2px 0 8px}
+.xpbar{height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:var(--mag);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft);line-height:1.25;display:block;margin-top:4px}
+.dash .acts{display:flex;flex-direction:column;gap:8px}
+.sync{grid-column:1/-1;font-size:12.5px;color:var(--soft);margin:-6px 0 0}
+.labs-jump{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--rule);padding-top:14px}
+.labs-jump a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px dashed var(--brown);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.labs-jump a:hover{background:var(--note)}
+@media(max-width:900px){.dash{grid-template-columns:1fr}.dash .acts{flex-direction:row;flex-wrap:wrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* studied toggle */
+.sh{flex-wrap:wrap}
+.sh>div{flex:1 1 240px}
+.donebtn{margin-left:auto;border:1.5px solid var(--rule);background:var(--bg);border-radius:999px;padding:6px 14px 6px 10px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.donebtn::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid var(--soft);display:inline-block;box-sizing:border-box}
+.donebtn[aria-pressed=true]{border-color:var(--mag);color:var(--mag)}
+.donebtn[aria-pressed=true]::before{background:var(--mag);border-color:var(--mag);box-shadow:inset 0 0 0 3px var(--bg)}
+nav a.ok::after{content:"✓";margin-left:4px;color:var(--mag);font-weight:800}
+
+/* quiz */
+.quiz{margin-top:40px;border:2px solid var(--ink);border-radius:16px;padding:20px clamp(14px,3vw,26px);background:var(--bg)}
+.qhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}
+.qhead h3{margin:0}
+.qscore{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.quiz ol{list-style:none;padding:0;margin:0;counter-reset:q}
+.quiz li.qi{counter-increment:q;padding:18px 0;border-top:1px solid var(--rule);max-width:none}
+.quiz li.qi:first-child{border-top:0}
+.qq{font-weight:700;margin:0 0 10px;max-width:none}
+.qq::before{content:counter(q)". ";color:var(--mag)}
+.qq .earned{font-size:12px;font-weight:800;color:var(--mag);margin-left:6px;white-space:nowrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:1.5px solid var(--rule);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.35}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:#1d8a4e;background:color-mix(in srgb,#1d8a4e 14%,var(--bg))}
+.opt.right::before{content:"✓ ";font-weight:800;color:#1d8a4e}
+.opt.wrong{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--bg))}
+.opt.wrong::before{content:"✗ ";font-weight:800;color:var(--mag)}
+.expl{margin:10px 0 0;font-size:15px;color:var(--soft);max-width:none}
+.expl b{color:var(--ink)}
+.qfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;border-top:1px solid var(--rule);padding-top:14px}
+.qfoot .msg{font-weight:700}
+
+/* labs */
+.lab{margin-top:40px;border:2px dashed var(--brown);border-radius:16px;padding:20px clamp(14px,3vw,26px);background:var(--bg)}
+.lab h3{margin:4px 0 6px}
+.lab>p{margin:0 0 14px;color:var(--soft)}
+.lab .ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.lab label.inl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.lab input[type=range]{accent-color:var(--mag);width:150px}
+.lab .out{font-size:15px;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.lab .out b{font-weight:800}
+.lab canvas{display:block;width:100%;touch-action:none;border-radius:10px}
+.lab table{font-size:14.5px}
+.lab .best td{font-weight:800}
+.say{min-height:3em;margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--note);font-size:15px}
+.tut .lab .say{background:var(--sea)}
+
+/* 8 puzzle */
+.pz{display:flex;flex-wrap:wrap;gap:20px 30px;align-items:flex-start}
+.board{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:6px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.tile{border:0;border-radius:10px;background:var(--bg);font-size:30px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--soft);transition:transform .12s}
+.tile.home{color:var(--mag)}
+.tile.blank{background:transparent;box-shadow:none;cursor:default}
+.tile:not(.blank):active{transform:scale(.95)}
+.pzinfo{flex:1 1 260px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+
+/* alpha-beta */
+.abwrap{overflow-x:auto}
+.abwrap svg{display:block;min-width:620px;width:100%;height:auto}
+.abwrap text{stroke:none;font-family:Overpass,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+
+/* logic */
+.lg textarea,.lg input[type=text],.lab input[type=number]{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;width:100%;padding:10px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lab input[type=number]{width:90px;padding:6px 8px;font-size:15px}
+.lg textarea:focus,.lg input:focus,.lab input[type=number]:focus{outline:2px solid var(--mag);border-color:transparent}
+.lg .two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:700px){.lg .two{grid-template-columns:1fr}}
+.lg label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.verdict{margin:14px 0 6px;padding:12px 16px;border-radius:10px;font-weight:800;font-size:17px}
+.verdict.yes{background:color-mix(in srgb,#1d8a4e 15%,var(--bg));border:1.5px solid #1d8a4e}
+.verdict.no{background:color-mix(in srgb,var(--mag) 12%,var(--bg));border:1.5px solid var(--mag)}
+.verdict.err{background:var(--note);border:1.5px solid var(--brown)}
+.tt td,.tt th{text-align:center;padding:4px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;white-space:nowrap}
+.tt tr.kb td{background:color-mix(in srgb,#1d8a4e 10%,transparent)}
+.tt tr.cm td{background:color-mix(in srgb,var(--mag) 18%,transparent)}
+.tt td.T{font-weight:800}
+.tt td.F{color:var(--soft)}
+.ttwrap{max-height:420px;overflow:auto;border:1px solid var(--rule);border-radius:10px}
+.ttwrap table{margin:0}
+.ttwrap thead th{position:sticky;top:0;background:var(--bg)}
+
+/* bayes */
+.dots{flex:1 1 380px;display:grid;grid-template-columns:repeat(50,1fr);gap:2px;max-width:640px}
+.dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.dots i.tp{background:var(--mag)}
+.dots i.fn{box-shadow:inset 0 0 0 2px var(--mag);background:transparent}
+.dots i.fp{background:var(--brown)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+
+/* dialogs */
+dialog{border:2px solid var(--ink);border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(10,20,26,.55)}
+.dlg{padding:22px clamp(16px,4vw,30px) 26px}
+.dlg header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dlg header h2{font-size:26px}
+.dlg header .x{margin-left:auto}
+.card3d{perspective:1200px;margin:16px 0}
+.card{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1.5px solid var(--ink)}
+.face.front{background:var(--sea)}
+.face.back{background:var(--note);transform:rotateY(180deg)}
+.face .t{font-size:24px;font-weight:800;line-height:1.2;text-wrap:balance}
+.face .b{font-size:19px;line-height:1.45;text-wrap:balance}
+.face small{position:absolute;top:14px;left:18px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brown)}
+.face .hint{position:absolute;bottom:12px;font-size:12.5px;color:var(--soft)}
+.boxes{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.boxes b{color:var(--ink)}
+.prog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--mag);transition:width .3s}
+.timer{font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--mag)}
+.review li{margin:10px 0}
+.bigscore{font-size:64px;font-weight:800;line-height:1;margin:8px 0}
+
+/* toasts + confetti */
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:50;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .25s ease-out}
+.toast.big{background:var(--mag);color:#fff;font-size:17px}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.toast{animation:none}.xpbar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band top"><div class="wrap">
+<h1>Intro to AI study guide</h1>
+<p class="lede">All seven lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and six labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
+<p class="meta">Follows Russell &amp; Norvig. Tutorials run about a week behind the lectures: Tutorial 4 practises Lecture 5's game trees, and Tutorial 7 (probability) has no lecture yet. Brown boxes mark places where the slides look wrong or where an answer was reconstructed.</p>
+<div class="fig" id="map" role="img" aria-label="Route map of the course: lectures 1 to 4 on search, lecture 5 on games, lectures 6 and 7 on logic and planning, each with its tutorial below"><svg id="ms"></svg></div>
+</div></div>
+<div class="bar"><div class="wrap">
+<nav class="scroll" id="nav" aria-label="Sections"></nav>
+<label class="find"><input id="q" type="search" placeholder="Search the guide, e.g. admissible" aria-label="Search the guide"><span id="qc"></span></label>
+</div></div>
+<main>
+<section id="l1" class="sec lec"><header class="sh"><span class="badge">L1</span><div><p class="kind">Lecture 1</p><h2>Introduction to AI</h2></div></header><div class="body">
+<h3>Typical AI problems</h3>
+<ul>
+<li><strong>Poorly specified problems:</strong> there is no exact specification, the knowledge needed to solve them is unknown, or the knowledge is imprecise. Example: explaining integration to a human. Non-example: factoring an integer.
+</li>
+<li><strong>Problems that need search:</strong> no deterministic algorithm is known, so you use trial and error. All NP-hard problems are like this (TSP, scheduling courses, chess with its combinatorial explosion). Non-example: sorting a list.
+</li></ul>
+<h3>The four approaches to AI</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Human-like</th><th>Rational</th></tr></thead><tbody><tr><td><strong>Thinking</strong></td><td><em>Think like humans:</em> cognitive modeling (GPS sub-goals, expert systems, working memory)</td><td><em>Think rationally:</em> the "laws of thought", logic, fuzzy logic, semantic networks</td></tr><tr><td><strong>Acting</strong></td><td><em>Act like humans:</em> the Turing Test (1950), ELIZA (1964–68)</td><td><em>Act rationally:</em> achieve goals; <strong>satisficing</strong> (Herbert Simon, 1956) means settling for a good-enough answer instead of the optimal one</td></tr></tbody></table></div>
+<ul>
+<li><strong>Minsky:</strong> "AI is the science of making machines do things that would require intelligence if done by men."
+</li>
+<li><strong>ELIZA effect:</strong> people unconsciously assume a computer behaves like a human.
+</li>
+<li><strong>ARC-AGI vs. the Turing Test:</strong> the Turing Test checks human-like conversation, while ARC tests generalization, i.e. finding a hidden rule from a few examples.
+</li>
+<li><strong>Penrose:</strong> human understanding may go beyond computation (debated). Intelligent behavior is not the same as human-like thinking, which is not the same as consciousness.
+</li>
+<li><strong>ANI → AGI → ASI</strong> (narrow → general → super intelligence; Kurzweil's predictions).
+</li>
+<li><strong>Six fields of AI:</strong> Neuroscience, ML, Robotics, Theory, Symbolic AI, Ethical AI.
+</li></ul>
+<h3>Reasoning concepts</h3>
+<ul>
+<li><strong>Fuzzy logic:</strong> truth comes in degrees. For example, 27°C is "warm" at 0.7 and "hot" at 0.3.
+</li>
+<li><strong>Semantic networks</strong> (1960s) evolved into <strong>knowledge graphs</strong>, which store facts as triples such as (Einstein, born_in, Germany). Today they are combined with LLMs to improve factual accuracy.
+</li>
+<li><strong>Abduction</strong> means inferring the most plausible explanation (wet ground → maybe it rained). It is hard for AI because of non-uniqueness, uncertainty, cost of exploring explanations, missing knowledge and fallibility.
+</li></ul>
+<h3>ML / deep learning highlights</h3>
+<ul>
+<li>Three things enabled deep learning: <strong>big data, GPUs/memory, internet growth</strong>.
+</li>
+<li>A DNN is a <strong>universal function approximator</strong>. CNNs mimic the visual system.
+</li>
+<li><strong>One-hot encoding</strong> represents categories without implying order or similarity.
+</li>
+<li><strong>Word2Vec (skip-gram):</strong> predicts neighboring words. It is <strong>self-supervised</strong>, so it needs no human labels. Words used in similar contexts get similar embeddings (king/queen, country/capital).
+</li>
+<li><strong>Generative vs. traditional AI:</strong> traditional AI predicts from patterns; generative AI creates new content. GPT predicts the next word, and <strong>attention</strong> makes an embedding depend on its context.
+</li></ul>
+<h3>Agents</h3>
+<ul>
+<li>An <strong>agent</strong> maps percepts to actions. <strong>Agent = Program + Architecture</strong>, where architecture = computing device + sensors + actuators.
+</li>
+<li><strong>Agent attributes:</strong> situated, flexible (reactive and proactive), autonomous, goal-oriented, learning, persistent, social, mobile, personality.
+</li>
+<li><strong>Modern AI agents:</strong> tools, memory, memory management, and the agentic loop <strong>Plan → Act → Observe → Adjust</strong>, plus verification.
+</li></ul>
+<h3>Environment attributes (know these well)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Attribute</th><th>Question to ask</th></tr></thead><tbody><tr><td>Fully vs. partially observable</td><td>Does the agent sense the whole state?</td></tr><tr><td>Deterministic vs. stochastic</td><td>Is the next state fully determined by the current state + action?</td></tr><tr><td>Strategic</td><td>Does the state depend on the actions of other agents?</td></tr><tr><td>Episodic vs. sequential</td><td>Can an action be judged immediately, or does it depend on the future?</td></tr><tr><td>Static vs. dynamic (semi-dynamic)</td><td>Can the world change while the agent thinks? Semi-dynamic = the world is static but the score changes with time.</td></tr><tr><td>Discrete vs. continuous</td><td>Chess vs. a taxi</td></tr><tr><td>Single vs. multi-agent</td><td>Competitive or cooperative</td></tr></tbody></table></div>
+<p><strong>Chess:</strong> fully observable, strategic, sequential, semi-dynamic (clock), discrete, multi-agent.</p>
+<p><strong>The real world:</strong> partially observable, stochastic, sequential, dynamic, continuous, multi-agent.</p>
+<h3>Search problem formulation (also Tutorial 1)</h3>
+<p>Search agents assume the environment is <strong>static, discrete, fully observable and deterministic</strong>.</p>
+<p>A search problem has:</p>
+<ol>
+<li><strong>Initial state</strong>
+</li>
+<li><strong>Successor function</strong> <code>successor-fn(x)</code> → set of <code>&lt;action, successor&gt;</code> pairs
+</li>
+<li><strong>Goal test</strong>, either explicit (<code>state == Bucharest</code>) or implicit (<code>isCheckmate(pos)</code>)
+</li>
+<li><strong>Path cost</strong> g = Σ cost(Oᵢ)
+</li></ol>
+<p>Three kinds of cost: <strong>search cost</strong> (compute resources), <strong>path cost</strong> g(), and <strong>solution cost</strong> = g(goal).</p>
+<p><strong>8-puzzle:</strong></p>
+<ul>
+<li>9!/2 = <strong>181,440</strong> reachable states (the state graph has two disconnected halves).
+</li>
+<li>The 15-puzzle has about 1.3 trillion states; the 24-puzzle about 10²⁵.
+</li>
+<li>Average branching factor b* = (2·4 + 3·4 + 4·1)/9 ≈ <strong>2.667</strong>. At about 20 moves, 2.667²⁰ ≈ 3.3·10⁸ nodes.
+</li>
+<li>Solvability depends on the parity of the number of inversions.
+<p class="note">The slide says "solvable if the number of inversions is odd". For the standard 3×3 goal (1…8, blank last) the usual rule is <strong>even</strong> inversions. Check with the lecturer which goal convention is meant.</p>
+</li></ul>
+<p><strong>8-queens (naïve formulation):</strong> add one queen at a time, giving 64·63·…·57 ≈ 3·10¹⁴ states. A better formulation (one queen per column) shrinks the space. Lesson: <strong>a good formulation means a compact state space.</strong></p>
+<p><strong>Towers of Hanoi:</strong> Tₙ = 2Tₙ₋₁ + 1 with T₀ = 0, so <strong>Tₙ = 2ⁿ − 1</strong>.</p>
+</div></section>
+<section id="t1" class="sec tut"><header class="sh"><span class="badge">T1</span><div><p class="kind">Tutorial 1</p><h2>Formulating search problems</h2></div></header><div class="body">
+<p>The key concepts are state, initial state, goal test, successor function, path cost, state-space size and branching factor (the <em>maximum</em> number of successors).</p>
+<p><strong>Q1: Towers of Hanoi with 4 pegs in a square.</strong> A disk may move only 1 or 2 pegs clockwise; the goal is to move all disks from peg 1 to peg 2.</p>
+<ul>
+<li>State: an array of 4 lists (the disks on each peg, in order). Start = ({d₁…d_N}, ∅, ∅, ∅). Goal = (∅, {d₁…d_N}, ∅, ∅).
+</li>
+<li>Successor function: for each peg, try +1 and +2 clockwise (wrapping 4→1, 3→1, 4→2). The move is legal only if the moving disk is smaller than the destination's top disk. Return <code>{&lt;from,to&gt;, nextState}</code>.
+</li>
+<li>Cost: uniform (1 per move).
+</li>
+<li>Branching factor ≤ 4 pegs × 2 destinations = <strong>8</strong>.
+</li></ul>
+<p><strong>Q2: Missionaries &amp; Cannibals (3M, 3C, a boat for 1–2 people).</strong></p>
+<ul>
+<li>State: the contents of each bank, e.g. Side1 {M,M,M,C,C,C,B}, Side2 {}.
+</li>
+<li>Successor function: depending on the boat's side, there are 5 options: 1M, 1C, 1M+1C, 2M, 2C. Keep only <em>legal</em> states, where on each bank either #M = 0 or #C ≤ #M.
+</li>
+<li>Cost: uniform, 1 per crossing.
+</li></ul>
+<p><strong>Q3: Bug(s) in an M×N maze.</strong> The walls are <strong>not</strong> part of the state; the successor function reads them from the maze.</p>
+<ul>
+<li>1 bug: state (x, y), size <strong>M·N</strong>.
+</li>
+<li>2 bugs moving at the same time: state ((x₁, y₁), (x₂, y₂)), size <strong>O(M²N²)</strong>.
+</li></ul>
+</div></section>
+<section id="l2" class="sec lec"><header class="sh"><span class="badge">L2</span><div><p class="kind">Lecture 2</p><h2>Uninformed search (R&amp;N ch. 3)</h2></div></header><div class="body">
+<h3>Core vocabulary</h3>
+<ul>
+<li><strong>State graph:</strong> one vertex per world state. <strong>Search tree:</strong> the same state can appear in many nodes (via different paths or cycles).
+</li>
+<li><strong>Search node</strong> = state + parent + action + depth + accumulated cost.
+</li>
+<li><strong>Frontier (fringe):</strong> nodes that have been generated but not yet expanded. <em>Generating</em> a node is not the same as <em>expanding</em> it.
+</li>
+<li><strong>Search strategy</strong> = which frontier node to expand next.
+</li>
+<li><strong>Water jug ("Poisson's") problem:</strong> 4L and 3L jugs; state (x, y) with x ∈ 0..4 and y ∈ 0..3; start (0,0); goal (2, n).
+</li></ul>
+<h3>General search</h3>
+<pre><code>GENERAL-SEARCH(problem, strategy):
+  frontier ← {initial node}
+  while frontier not empty:
+     node ← remove(frontier) according to strategy
+     if goal-test(node.state): return path(node)
+     expand node, insert successors
+  return failure</code></pre>
+<p>The <strong>queueing function</strong> decides the algorithm: FIFO → BFS, LIFO → DFS, priority on g → UCS.</p>
+<h3>Complexity notation</h3>
+<p>b = branching factor, d = depth of the shallowest goal, m = maximum depth, ℓ = depth limit, C* = optimal cost, ε = minimum step cost.</p>
+<h3>Comparison table (memorize this)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Algorithm</th><th>Frontier</th><th>Complete?</th><th>Optimal?</th><th>Time</th><th>Space</th></tr></thead><tbody><tr><td><strong>BFS</strong></td><td>FIFO</td><td>Yes (finite b)</td><td>Yes, if all step costs are equal</td><td>O(b^(d+1)) (goal-test on removal)</td><td>O(b^(d+1))</td></tr><tr><td><strong>UCS</strong></td><td>Priority on g(n)</td><td>Yes, if step cost ≥ ε &gt; 0</td><td>Yes (non-negative costs)</td><td>Exponential in C*/ε</td><td>Same</td></tr><tr><td><strong>DFS</strong></td><td>LIFO / recursion</td><td>No (infinite branches)</td><td>No</td><td>O(b^m)</td><td>O(bm) eager; O(m) backtracking</td></tr><tr><td><strong>DLS</strong></td><td>DFS with limit ℓ</td><td>Only if d ≤ ℓ</td><td>No</td><td>O(b^ℓ)</td><td>O(bℓ)</td></tr><tr><td><strong>IDS</strong></td><td>DLS for ℓ = 0,1,2,…</td><td>Yes (finite b)</td><td>Yes, if step costs are equal</td><td>O(b^d)</td><td>O(bd)</td></tr><tr><td><strong>Bidirectional</strong></td><td>Two BFS searches</td><td>Yes</td><td>Yes (BFS, equal costs)</td><td>O(2·b^(d/2))</td><td>O(b^(d/2))</td></tr></tbody></table></div>
+<ul>
+<li>BFS = UCS when all costs are equal. <strong>BFS minimizes the number of steps; UCS minimizes total cost.</strong>
+</li>
+<li><strong>IDS</strong> gives BFS-like solutions with DFS-like memory. The repeated work is small because most nodes are at the deepest level.
+</li>
+<li><strong>Bidirectional:</strong> with b = 10 and d = 6 it generates about 2,222 nodes instead of about 1,111,111. It needs a predecessor function, one half stored in memory, and meeting-point detection.
+</li>
+<li><strong>UCS:</strong> goal-test when a node is <em>removed</em> from the queue, not when it is generated, and update a queue entry when a cheaper path is found.
+</li></ul>
+<h3>Repeated states</h3>
+<ul>
+<li><strong>Parent checking:</strong> reject an immediate return to the parent.
+</li>
+<li><strong>Path checking (local memory):</strong> reject a state that is already on the current path. States are removed on backtracking, so other paths can revisit them.
+</li>
+<li><strong>Memorizing / global explored set:</strong> never re-expand a state that has been seen anywhere. It uses more memory and can throw away a shorter route that is found later.
+</li>
+<li><strong>Non-strict policy (weighted graphs):</strong> keep <code>best_g[state]</code> and replace an entry only if the new g is lower.
+</li>
+<li><strong>External-memory BFS / Delayed Duplicate Detection:</strong> write successors to SSD, then sort and merge to remove duplicates in batches.
+</li></ul>
+<h3>DFS applications</h3>
+<p>Pathfinding, cycle detection, <strong>topological sort</strong> (reverse the DFS finishing order; it needs a DAG), connected components, and backtracking (Sudoku).</p>
+</div></section>
+<section id="t2" class="sec tut"><header class="sh"><span class="badge">T2</span><div><p class="kind">Tutorial 2</p><h2>Search strategies</h2></div></header><div class="body">
+<p><strong>Water jugs, 4L and 13L, goal = 8 litres in a jug.</strong></p>
+<ul>
+<li>State (J₁, J₂) with 0 ≤ J₁ ≤ 4 and 0 ≤ J₂ ≤ 13, giving <strong>|S| = 5 × 14 = 70</strong>.
+</li>
+<li>Start (0,0). Goals: {(0,8), (1,8), (2,8), (3,8), (4,8)}.
+</li>
+<li>Successors: empty either jug, fill either jug, pour one jug into the other until it is full or empty: <code>&lt;max(x+y,13)−13, min(x+y,13)&gt;</code> and <code>&lt;min(x+y,4), max(x+y,4)−4&gt;</code>.
+</li>
+<li>One solution: (0,0) → (4,0) → (0,4) → (4,4) → (0,8).
+</li>
+<li>BFS vs. DFS: DFS <em>might</em> get there quickly, but it depends on child order and the tree is effectively infinite because of loops. <strong>Prefer BFS for a short, optimal solution.</strong>
+</li>
+<li><strong>Path-checking DFS</strong> remembers only the current path. <strong>Memorizing DFS</strong> remembers every expanded state, which avoids repeated searches but costs more memory.
+</li></ul>
+<p><strong>Tree with successors 2n and 2n+1, goal = 11:</strong></p>
+<ul>
+<li>BFS: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+</li>
+<li>DFS: 1, 2, 4, 8, 9, 5, 10, 11
+</li>
+<li>DLS(3): 1, 2, 4, 5, 3, 6, 7 (goal not reached)
+</li>
+<li>IDS: 1; 1, 2, 3; 1, 2, 4, 5, 3, 6, 7; 1, 2, 4, 8, 9, 5, 10, 11
+</li></ul>
+<p><strong>Weighted graph (S start; G1, G2, G3 goals; ties broken alphabetically):</strong></p>
+<ul>
+<li><strong>UCS</strong> expands S → B → A → C → F → D → G2, <strong>cost 9</strong> (path S→B→F→D→G2).
+</li>
+<li><strong>IDS</strong> visits S | S, A, B, C | S, A, E, G1 and reaches G1 with cost 13.
+</li>
+<li>BFS would find S → A → G1 (2 steps, cost 13). <strong>UCS is better when costs differ.</strong>
+</li></ul>
+</div></section>
+<section id="l3" class="sec lec"><header class="sh"><span class="badge">L3</span><div><p class="kind">Lecture 3</p><h2>Informed search (R&amp;N ch. 3)</h2></div></header><div class="body">
+<h3>Best-first search</h3>
+<p>Expand the node with the lowest <strong>f(n)</strong>. The uninformed algorithms are special cases:</p>
+<ul>
+<li>BFS: f = depth(n)
+</li>
+<li>UCS: f = g(n)
+</li>
+<li>DFS: f = −depth(n)
+</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Algorithm</th><th>f(n)</th><th>Complete?</th><th>Optimal?</th></tr></thead><tbody><tr><td>Greedy best-first</td><td>h(n)</td><td>No</td><td>No (worst case O(b^m))</td></tr><tr><td>Algorithm A</td><td>g(n) + h(n)</td><td>Not guaranteed (if h overestimates or is ∞ on the solution path)</td><td>No</td></tr><tr><td><strong>A*</strong></td><td>g(n) + h(n), <strong>h admissible</strong></td><td>Yes</td><td><strong>Yes</strong></td></tr></tbody></table></div>
+<h3>Heuristic properties</h3>
+<ul>
+<li>h(n) estimates the cost of the cheapest path from n to a goal. h ≥ 0, h(goal) = 0, h(dead end) = ∞.
+</li>
+<li><strong>Admissible:</strong> h(n) ≤ h*(n) for every n. It never overestimates and is <em>globally</em> optimistic.
+</li>
+<li><strong>Consistent (monotone):</strong> h(n) ≤ c(n, a, n′) + h(n′) for every edge. It is <em>locally</em> optimistic: c ≥ Δh.
+<ul>
+<li>Consistent ⇒ admissible (proof: chain the inequality all the way to G, where h(G) = 0).
+</li>
+<li>Admissible does <strong>not</strong> imply consistent.
+</li>
+<li>With a consistent h, f is <strong>non-decreasing</strong> along every path: f(n′) = g(n) + c + h(n′) ≥ g(n) + h(n) = f(n).
+</li>
+<li>Counter-example: h(Sᵢ) = 100, h(Sⱼ) = 10, c = 10 is inconsistent, because 100 &gt; 10 + 10.
+</li></ul>
+</li>
+<li><strong>Tree search:</strong> an admissible h guarantees optimal A*. <strong>Graph search</strong> (with a closed list) needs a <strong>consistent</strong> h, or re-opening of closed nodes.
+</li>
+<li><strong>PathMax</strong> forces f to be monotone: f(child) = max(f(parent), f(child)).
+</li></ul>
+<h3>A* facts</h3>
+<ul>
+<li><strong>Optimality proof:</strong> if G₂ is a suboptimal goal, f(G₂) = g(G₂) &gt; C* ≥ f(n) for any n on the optimal path, so G₂ is never picked first.
+</li>
+<li><strong>Complete</strong> provided there are finitely many nodes with f &lt; C*, the branching factor is finite, and there is no infinite path with finite cost.
+</li>
+<li><strong>Optimally efficient:</strong> no other optimal algorithm using the same h expands fewer nodes (apart from ties at f = C*).
+<ul>
+<li>Nodes with f &lt; C* are always expanded; nodes with f &gt; C* never are; nodes with f = C* may be.
+</li></ul>
+</li>
+<li><strong>Space</strong> is A*'s main weakness: it is exponential.
+</li>
+<li><strong>Tie-breaking:</strong> when f is tied, prefer the <strong>smaller h</strong> (larger g). Tie-breaking by smaller g can explore the whole tree in pathological cases.
+</li>
+<li><strong>Open list</strong> = frontier (a priority queue or Fibonacci heap). <strong>Closed list</strong> = expanded nodes (a hash set).
+<ul>
+<li>Heap operations: insert, extract-min and decrease-key, each O(log n). A Fibonacci heap has O(1) find-min and cheap decrease-key.
+</li>
+<li>If costs are small integers, an <strong>array of lists (buckets)</strong> gives O(1) insert and retrieve.
+</li></ul>
+</li>
+<li><strong>Graph best-first, step 2.4c:</strong> if a node already in OPEN or CLOSED gets a lower f, update it, point it to the new parent, and move it back to OPEN.
+</li></ul>
+<h3>Trivial observations (classic exam material)</h3>
+<ul>
+<li>h = 0 → A* = UCS
+</li>
+<li>h = 0 and all costs equal 1 → A* = BFS
+</li>
+<li>g = 0 → pure greedy search (finds <em>a</em> solution, regardless of its cost)
+</li>
+<li>h = h* (perfect) → goes straight to the goal
+</li>
+<li>h = 0 and g = 0 → random search
+</li></ul>
+<h3>Trading quality for speed</h3>
+<ul>
+<li><strong>Weighted A*:</strong> f = g + w·h.
+</li>
+<li><strong>HPA (Heuristic Path Algorithm):</strong> f = (1 − w)·g + w·h.
+<ul>
+<li>w = 0 → UCS; w = 0.5 → A*; w &gt; 0.5 → greedier; w = 1 → greedy best-first.
+</li></ul>
+</li></ul>
+<h3>Comparing heuristics</h3>
+<ul>
+<li><strong>Penetrance</strong> P = d / N (for example 3/17 ≈ 0.18). Closer to 1 is more focused.
+<p class="note">The slide shows "≅ 0.43"; 3/17 is actually ≈ 0.18.</p>
+</li>
+<li><strong>Effective branching factor</strong> b*: N = 1 + b* + b*² + … + b*^d. Closer to 1 is better, and b* stays fairly constant across problem instances.
+</li>
+<li><strong>Dominance:</strong> if h₂(n) ≥ h₁(n) for every n and both are admissible, h₂ is <em>more informed</em> and A* with h₂ expands no more nodes.
+</li></ul>
+<h3>Inventing heuristics</h3>
+<ol>
+<li><strong>max{h₁, …, hₘ}</strong> of admissible heuristics is admissible and dominates each of them.
+</li>
+<li><strong>Relaxation</strong> (remove constraints in a STRIPS description). For the 8-puzzle <code>Move(x, y, z)</code> requires On(x,y), Clear(z), Adj(y,z):
+<ul>
+<li>drop Clear(z) → <strong>Manhattan distance</strong> (h₂)
+</li>
+<li>drop Adj too → <strong>misplaced tiles</strong> (h₁)
+</li>
+<li>The exact cost of a relaxed problem is an admissible heuristic.
+</li></ul>
+</li>
+<li><strong>Subspace abstraction / pattern databases.</strong>
+</li>
+<li><strong>Learning:</strong> h = c₁x₁ + c₂x₂ from features.
+</li>
+<li><strong>Nilsson's sequence score</strong> h₃ = MD + 3·s(n). It is the most informed of the three, but <strong>not admissible</strong>.
+</li></ol>
+<h3>TSP with A*</h3>
+<ul>
+<li>TSP is NP-hard; its decision version is NP-complete.
+</li>
+<li>Held–Karp dynamic programming runs in O(n²·2ⁿ); Christofides gives a 1.5-approximation for metric TSP.
+</li>
+<li>Generate-and-test checks n! tours. Nearest neighbor runs in O(n²) but is neither optimal nor complete.
+</li>
+<li><strong>Relaxations give lower bounds:</strong>
+<ul>
+<li>drop the "degree 2" constraint → <strong>MST</strong> (minimum spanning tree)
+</li>
+<li>drop connectivity → the <strong>assignment problem</strong> (useful for asymmetric TSP)
+</li></ul>
+</li>
+<li><strong>The MST heuristic:</strong> h = MST(unvisited) + (current → nearest unvisited) + (nearest unvisited → start). The MST is built with Prim or Kruskal.
+</li></ul>
+<h3>A* in games</h3>
+<p>Path cost comes from <strong>influence maps</strong> (the danger level of each cell). h = Manhattan distance, so A* finds the <em>safest</em> path, not just the shortest.</p>
+</div></section>
+<section id="t3" class="sec tut"><header class="sh"><span class="badge">T3</span><div><p class="kind">Tutorial 3</p><h2>Admissible heuristics</h2></div></header><div class="body">
+<p><strong>Pac-Man with 4 food dots in the corners and a randomly moving ghost.</strong></p>
+<ul>
+<li>State: (Pac-Man position, ghost position). Strictly, you also need to track which dots have been eaten.
+</li>
+<li>(a) Manhattan distance to the ghost: <strong>not admissible</strong>, because it has nothing to do with the remaining cost.
+</li>
+<li>(b) Manhattan distance to the <strong>closest</strong> uneaten dot: <strong>admissible</strong>.
+</li>
+<li>(c) Manhattan distance to the <strong>farthest</strong> uneaten dot: <strong>admissible</strong>, and stronger than (b).
+</li>
+<li>(d) <strong>Sum</strong> of Manhattan distances to all uneaten dots: <strong>not admissible</strong>, because one move can bring Pac-Man closer to several dots at once.
+</li></ul>
+<p><strong>Bugs in a maze (cost 1 per step, one bug moves per step).</strong></p>
+<ul>
+<li>1 bug: state (x, y), size N·M, h = Manhattan distance to the target (admissible, since walls only make the path longer).
+</li>
+<li>2 bugs: size N²M². Here <strong>min(d₁, d₂)</strong> is admissible but weak, and <strong>max(d₁, d₂)</strong> is admissible and stronger. d₁ + d₂ is also admissible in this version, because only one bug moves per step.
+</li></ul>
+<p><strong>Frog crossing a river with N stones.</strong></p>
+<ul>
+<li>If the previous jump had length X, the next jump can be X−1, X, X+1 or X+2, forward or backward, and must stay within the banks.
+</li>
+<li>State (L, X), where L = position and X = last jump length. Start (0, 0). Goal: L = N (any X).
+</li>
+<li>Successors: for i ∈ {−1, 0, 1, 2}, if X+i &gt; 0, go to L ± (X+i) while staying inside [0, N].
+</li>
+<li>"Number of stones left to the far bank" is <strong>not admissible</strong>: with 3 stones left, a single jump of length 3 can finish.
+</li>
+<li><strong>Admissible heuristic:</strong> the best case is to lengthen the jump by 2 every time, so solve (X+2) + (X+4) + … + (X+2K) = N − L, i.e. <strong>K² + KX + K = N − L</strong>, and take the floor of K.
+</li></ul>
+</div></section>
+<section id="l4" class="sec lec"><header class="sh"><span class="badge">L4</span><div><p class="kind">Lecture 4</p><h2>Local search (R&amp;N ch. 4)</h2></div></header><div class="body">
+<h3>When to use local search</h3>
+<p>Use it when the <em>path</em> doesn't matter, only the final configuration (VLSI layout, job-shop scheduling, TSP, timetables/CSP).</p>
+<ul>
+<li>It uses very little memory (only the current state).
+</li>
+<li>It works in huge spaces and suits both online and offline settings.
+</li>
+<li><strong>Landscape view:</strong> with an objective function you look for the global maximum; with a cost function you look for the global minimum.
+</li>
+<li><strong>Local minimum:</strong> for every neighbor n ∈ N(c), f(n) ≥ f(c).
+</li></ul>
+<h3>Hill-climbing problems</h3>
+<p>Hill climbing gets stuck in three ways:</p>
+<ol>
+<li><strong>Local maxima</strong>
+</li>
+<li><strong>Plateaus</strong> (flat areas)
+</li>
+<li><strong>Ridges</strong> (every single axis move goes down, but a diagonal move goes up)
+</li></ol>
+<p>Ways to escape: backtracking, a giant leap, repeated small steps, <strong>random restart</strong>, and sideways moves (with a limit).</p>
+<h3>Hill-climbing variants</h3>
+<ul>
+<li><strong>Simple HC:</strong> take the <em>first</em> successor that improves.
+</li>
+<li><strong>Steepest ascent:</strong> evaluate all successors and take the <em>best</em>. It is more expensive per step.
+</li>
+<li><strong>Stochastic HC:</strong> pick at random among the improving moves, with probability proportional to the improvement.
+</li>
+<li><strong>First-choice HC:</strong> generate random successors until one improves. Good when there are many successors.
+</li>
+<li><strong>Random-restart HC:</strong> complete, because it eventually finds the global optimum.
+</li></ul>
+<p><strong>8-queens with steepest ascent:</strong></p>
+<ul>
+<li>State = 8 queens, one per column (8⁸ ≈ 17M states). 56 successors. h = number of attacking pairs.
+</li>
+<li>From a random start it fails <strong>86%</strong> of the time; it succeeds in 14% (about 4 steps when it succeeds, about 3 when it fails).
+</li>
+<li>Allowing <strong>100 sideways moves</strong> raises success to about 96% (about 21 steps to succeed, 64 to fail).
+</li></ul>
+<p><strong>Blocks world:</strong> a local heuristic (+1 for a block on the right block) can get stuck, while a global heuristic (± the size of the correct support structure) works better.</p>
+<h3>Beam search</h3>
+<ul>
+<li>Keep the best <strong>k</strong> states at each level: like BFS (level by level) combined with best-first ranking.
+</li>
+<li>Memory O(k). <strong>Neither complete nor optimal.</strong>
+</li>
+<li><strong>Stochastic beam search</strong> chooses the k states with probability proportional to their value, which keeps diversity (like asexual evolution).
+</li>
+<li><strong>In NLP (Transformers):</strong> keep the k best partial sequences by cumulative log-probability.
+<ul>
+<li>Compare with greedy decoding, plain sampling, and top-k / top-p sampling.
+</li></ul>
+</li></ul>
+<h3>Min-conflicts (iterative repair)</h3>
+<p>Move the piece with the most conflicts to the position with the fewest. It solves the <strong>1,000,000-queens problem in about 50 steps</strong>, assuming a reasonable starting configuration. The 4-cubes puzzle is another example.</p>
+<h3>TSP heuristics</h3>
+<ul>
+<li><strong>Construction heuristics</strong> build a solution from nothing (nearest neighbor; randomized NN picks the 1st/2nd/3rd nearest with probability ⅓ each).
+</li>
+<li><strong>Improvement heuristics</strong> start from a solution and improve it (k-opt).
+</li>
+<li><strong>2-opt:</strong> remove 2 non-adjacent edges and reconnect (reversing the segment between them).
+<ul>
+<li>Number of 2-opt neighbors = <strong>n(n−3)/2</strong> (35 for n = 10).
+</li>
+<li>Key insight: an optimal Euclidean tour has <strong>no crossing edges</strong>.
+</li>
+<li>2-opt gets within about 1% of optimal on thousands of cities.
+</li></ul>
+</li>
+<li><strong>3-opt</strong> has 7 non-trivial reconnections. <strong>Lin–Kernighan</strong> chooses k adaptively.
+</li>
+<li><strong>Repeated randomized NN + 2-opt</strong> works like random restart.
+</li></ul>
+<h3>Tabu search</h3>
+<ul>
+<li>Move to the <strong>best neighbor, even if it is worse</strong>, but don't revisit states (or attributes) on the <strong>tabu list</strong>.
+</li>
+<li>The <strong>tabu tenure</strong> n sets how long a move stays tabu. It can be static or random in [T_min, T_max].
+</li>
+<li>The <strong>aspiration criterion</strong> allows a tabu move if it beats the best solution found so far.
+</li></ul>
+<h3>Simulated annealing (SA)</h3>
+<p>Moves that improve (ΔE ≤ 0) are always accepted. A worse move is accepted with probability</p>
+<p><strong>p = e^(−ΔE / kT)</strong> (usually k = 1). This is the <strong>Metropolis criterion</strong>: accept if e^(−ΔE/T) &gt; random(0, 1).</p>
+<ul>
+<li>High T → p close to 1, so most moves are accepted. As T → 0, p → 0 and SA becomes hill climbing.
+</li>
+<li>Small ΔE → p close to 1; large ΔE → p close to 0.
+</li>
+<li><strong>Cooling schedule:</strong> T(k+1) = α·T(k) with α slightly below 1, and L(k) steps at each temperature (for example 100, 80, 64, 51.2 with α = 0.8).
+</li>
+<li>If T falls slowly enough, SA finds the global optimum with probability → 1.
+</li>
+<li><strong>Example:</strong> f(x) = x² + 4 sin 3x. Moving from x = 1.5 (f ≈ −1.66) to x = 0.5 (f ≈ 4.24) gives ΔE = 5.90. At T = 5, p = e^(−1.18) ≈ <strong>0.31</strong>.
+</li></ul>
+<p><strong>Gradient ascent:</strong> w ← w + α∇f(w). It can get stuck at local optima and saddle points; SA can escape them.</p>
+<h3>Genetic algorithms (GA)</h3>
+<ul>
+<li>Vocabulary: chromosome (an encoded solution), gene (a position), allele (a value), individual, population, fitness.
+</li>
+<li>Representations: bit string, a string over {A,C,G,T}, real vectors, permutations (TSP, N-queens), lists, trees.
+</li>
+<li>Fitness functions:
+<ul>
+<li>objective-based
+</li>
+<li>cost-based, e.g. F = 1/(1+C)
+</li>
+<li>penalty-based, F = score − λ·penalty
+</li>
+<li>multi-objective
+</li>
+<li>rank-based
+</li></ul>
+</li>
+<li><strong>The loop:</strong> evaluate → <strong>selection</strong> (roulette wheel: P(i) = fᵢ / Σf) → <strong>crossover</strong> (single point) → <strong>mutation</strong> → new generation.
+</li>
+<li>Parameters: population size P, crossover rate R (usually high).
+</li>
+<li>Crossover must keep the representation valid. For N-queens with one queen per column, there is also <em>solution</em> validity (no attacks).
+</li>
+<li><strong>Example:</strong> maximize 31p − p² for p ∈ [0, 31] with 5 bits. The maximum is 240 at p = 15 (01111) or p = 16 (10000).
+</li></ul>
+</div></section>
+<section id="t4" class="sec tut"><header class="sh"><span class="badge">T4</span><div><p class="kind">Tutorial 4</p><h2>Game trees and hill-climbing TSP</h2></div></header><div class="body">
+<p><strong>Q1: Minimax and α-β on a 4-level tree (Max/Min/Max/Min), visited left to right.</strong></p>
+<ol>
+<li>Compute minimax values bottom-up. The root value is <strong>10</strong>.
+</li>
+<li>Run α-β, writing α/β at each internal node, and mark the pruned branches.
+</li>
+<li><strong>To prune as much as possible, reorder children so the best move comes first:</strong> at MAX nodes order children high → low, and at MIN nodes low → high.
+</li></ol>
+<p><strong>Q2: A 3×3 matrix game where A picks a row and then B picks a column.</strong></p>
+<ol>
+<li>B minimizes (minimax): each row's value is its minimum (1, 3, 2), so A picks the <strong>middle row</strong> (value 3).
+</li>
+<li>B picks at random (<strong>Expectimax</strong>, a chance node): each row's value is its average, so A picks the <strong>bottom row</strong>.
+</li>
+<li>B also maximizes: each row's value is its maximum (8, 7, 9), so A picks the <strong>bottom row</strong> and gets 9.
+</li></ol>
+<p><strong>Q3: α-β on a 4-level tree (MAX/MIN/MAX/MIN).</strong> The root value is <strong>4</strong>. Practice propagating α/β and marking cut-offs.</p>
+<p><strong>Hill climbing for TSP with 5 cities (A–E, distance table given; neighbors = swap 2 cities).</strong></p>
+<ul>
+<li>Number of distinct tours = <strong>(n−1)!/2</strong> (fix the start and ignore direction) = 12 for n = 5.
+</li>
+<li>Neighbors per state = <strong>n(n−1)/2</strong> = 10 for n = 5.
+</li>
+<li>Iteration 1: the best neighbor costs 3.5. Iteration 2: a neighbor costing <strong>3.2</strong> is found (for example A-B-E-D-C-A = 0.9 + 1.3 + 0.2 + 0.2 + 0.6 = 3.2).
+</li>
+<li>After 2 iterations, a local optimum is not guaranteed in general. Here, though, all 12 states were covered, so it is also the global optimum.
+</li>
+<li>To improve the chances of a global optimum: <strong>random restarts</strong>, <strong>simulated annealing</strong>, <strong>GAs</strong>.
+</li></ul>
+</div></section>
+<section id="l5" class="sec lec"><header class="sh"><span class="badge">L5</span><div><p class="kind">Lecture 5</p><h2>Adversarial search (R&amp;N ch. 5/6)</h2></div></header><div class="body">
+<h3>Game classes</h3>
+<p>Chess, Go and Shogi are <strong>zero-sum</strong> (one player's gain is the other's loss), <strong>deterministic</strong>, have <strong>perfect information</strong>, and are <strong>finite</strong>.</p>
+<h3>Formal definition</h3>
+<ul>
+<li><strong>Initial state:</strong> board, side to move, castling/en-passant rights, clocks.
+</li>
+<li><strong>Operators:</strong> legal moves (pseudo-legal generators skip the check test for speed).
+</li>
+<li><strong>Terminal test:</strong> checkmate, stalemate, draws.
+</li>
+<li><strong>Utility function</strong>, defined only at terminal states: {1, 0, −1} or {1, ½, 0}.
+</li></ul>
+<p>Other vocabulary:</p>
+<ul>
+<li><strong>Ply</strong> = a half-move; a full move = both players move once.
+</li>
+<li><strong>FEN</strong> = a text encoding of a chess position.
+</li>
+<li><strong>Transposition</strong> = the same position reached by different paths.
+</li>
+<li><strong>Leaf node</strong> = a node given a <em>heuristic</em> value. <strong>Terminal node</strong> = a node with a real game value.
+</li></ul>
+<h3>Minimax</h3>
+<ul>
+<li>MAX takes the maximum of its children and MIN takes the minimum. It is implemented as a DFS that backs values up the tree.
+</li>
+<li><strong>Principal variation (PV)</strong> = the optimal line of play.
+</li>
+<li>Optimal against an optimal opponent; complete if the tree is finite.
+</li>
+<li><strong>Time O(b^m), space O(bm).</strong>
+</li>
+<li>Chess has b ≈ 35 and m ≈ 100: depth 6 is about 2·10⁹ positions and depth 10 about 2·10¹⁵, so full minimax is impossible.
+<ul>
+<li>Fix 1: replace the terminal test with a <strong>cutoff test</strong>.
+</li>
+<li>Fix 2: replace the utility with an <strong>evaluation function</strong>.
+</li></ul>
+</li>
+<li><strong>Negamax</strong> uses min(f) = −max(−f): <code>value = −NegaMax(child, depth−1)</code>. The evaluation is always from the point of view of the player to move.
+</li>
+<li>Minimax is <strong>indifferent to the evaluation scale</strong>: only the order of values matters, not their size. (This is <em>not</em> true for Expectimax.)
+</li></ul>
+<h3>Evaluation functions</h3>
+<ul>
+<li>They must correlate with the true utility and be cheap to compute.
+</li>
+<li>They are usually linear: <strong>Eval(s) = Σ wᵢ·fᵢ(s)</strong>. Non-linear versions use neural networks (NNUE, AlphaZero).
+</li>
+<li>Features: material, piece-square tables (one 64-entry table per piece, normalized to zero mean), mobility, king safety, pawn structure, space, threats, endgame.
+</li>
+<li><strong>Shannon's piece values:</strong> P = 100, N = 320, B = 330, R = 500, Q = 900, K = 20000. Rules of thumb: Q + P = 2R, B &gt; N &gt; 3P, B + N = R + 1.5P.
+</li>
+<li><strong>Tuning methods:</strong> test suites, game corpora, self-play, local search, supervised learning, RL.
+</li></ul>
+<h3>Learning evaluations: credit assignment</h3>
+<ul>
+<li><strong>Samuel's checkers:</strong> adjust the weights toward the value backed up by search.
+</li>
+<li><strong>TD learning:</strong>
+<ul>
+<li>error <strong>δ = R + γV(S′) − V(S)</strong> (example: 0 + 0.7 − 0.4 = <strong>0.3</strong>)
+</li>
+<li>eligibility trace <strong>e(s) = γλe(s) + 𝟙[S = s]</strong>
+</li>
+<li>update <strong>ΔV(s) = αδe(s)</strong>
+</li></ul>
+</li>
+<li><strong>λ = 0:</strong> learn from the next state only. <strong>λ = 1:</strong> learn from the full return. Larger λ means slower decay.
+</li></ul>
+<h3>Bitboards</h3>
+<ul>
+<li>A 64-bit word holds one bit per square. Chess uses 12 bitboards (one per piece type and color).
+</li>
+<li>AND / OR / NOT / shifts give queries for all squares at once:
+<ul>
+<li><code>whiteSq &amp; bluePieces</code> = blue pieces on white squares
+</li>
+<li><code>~(blue | red)</code> = empty squares
+</li>
+<li>knight moves are shifts such as &lt;&lt;15 or &lt;&lt;17, masked by file/rank so they don't wrap around the board
+</li>
+<li><code>x &amp; (x−1)</code> clears the lowest set bit
+</li></ul>
+</li>
+<li>Flattening: index = row·width + col. Set a square with <code>board |= 1L &lt;&lt; idx</code>; test it with <code>(board &amp; mask) != 0</code>.
+</li></ul>
+<h3>Alpha-beta pruning (Newell, Shaw, Simon 1958)</h3>
+<ul>
+<li><strong>α</strong> = the best value MAX can already guarantee (lower bound). <strong>β</strong> = the best value MIN can already guarantee (upper bound). Start with α = −∞ and β = +∞.
+</li>
+<li>MAX raises α and MIN lowers β. <strong>Prune when α ≥ β.</strong>
+<ul>
+<li><strong>Alpha cutoff:</strong> at a MIN node, stop when β ≤ α of some MAX ancestor.
+</li>
+<li><strong>Beta cutoff:</strong> at a MAX node, stop when α ≥ β of some MIN ancestor.
+</li></ul>
+</li>
+<li><strong>The result is identical to minimax</strong>; it just searches fewer nodes.
+</li>
+<li>Efficiency depends on move ordering:
+<ul>
+<li><strong>perfect ordering: O(b^(d/2))</strong>, so you can search twice as deep (chess b* ≈ 6 instead of 35)
+</li>
+<li><strong>random ordering: about O(b^(3d/4))</strong> (Knuth &amp; Moore 1975)
+</li>
+<li><strong>worst case: O(b^d)</strong>, the same as minimax
+</li></ul>
+</li>
+<li><strong>Move-ordering priority:</strong> hash move → good captures (MVV/LVA, SEE ≥ 0) → counter-move → killer moves → history heuristic → the remaining quiet moves.
+</li></ul>
+<h3>Search control</h3>
+<ul>
+<li><strong>Iterative deepening under a time limit:</strong> search depth 1, 2, 3, … until time runs out. It also gives good move ordering and a value to start the next depth with.
+</li>
+<li><strong>Aspiration windows:</strong> search with [prev − W, prev + W], with W ≈ half a pawn (50).
+<ul>
+<li>Fail-low (score ≤ α) → widen downward and search again.
+</li>
+<li>Fail-high (score ≥ β) → widen upward and search again.
+</li>
+<li>Improved version: widen only the side that failed.
+</li></ul>
+</li>
+<li><strong>Pondering ("permanent brain"):</strong> think during the opponent's time, assuming the PV reply. A correct guess (a "ponder hit") gives a head start.
+</li></ul>
+<h3>Expectimax</h3>
+<ul>
+<li>Adds <strong>chance nodes</strong>: V(chance) = Σ P(sᵢ)·V(sᵢ).
+</li>
+<li><strong>Example:</strong> MIN nodes give 2, 4, 0, −2. Chance nodes average them: A = 0.5·2 + 0.5·4 = 3 and B = 0.5·0 + 0.5·(−2) = −1. MAX picks <strong>A</strong>.
+</li>
+<li><strong>Expected value</strong> E[f(X)] = Σ P(x)·f(x). Example: airport travel time = 0.25·20 + 0.5·30 + 0.25·60 = <strong>35 min</strong>.
+</li>
+<li><strong>Payoff magnitude matters.</strong> With 90%→20 / 10%→30 vs. 90%→1 / 10%→400, the expected values are 21 vs. <strong>40.9</strong>, so B wins even though A wins in the scaled-down version.
+</li></ul>
+</div></section>
+<section id="t5" class="sec tut"><header class="sh"><span class="badge">T5</span><div><p class="kind">Tutorial 5</p><h2>Propositional logic</h2></div></header><div class="body">
+<p><strong>Resolution algorithm (in words):</strong> to test KB ⊨ S, add ¬S to the KB, convert everything to CNF, and resolve pairs of clauses.</p>
+<ul>
+<li>If you derive the <strong>empty clause {}</strong>, then KB ⊨ S.
+</li>
+<li>If no new clauses can be derived, then KB ⊭ S.
+</li></ul>
+<p><strong>Q1.</strong> KB:</p>
+<ul>
+<li>(i) ¬(A ∧ ¬B) ∨ ¬(¬C ∧ ¬D)
+</li>
+<li>(ii) ¬(D ∨ B)
+</li>
+<li>(iii) E ⇒ (¬D ⇒ (¬C ∧ A))
+</li></ul>
+<p>Prove ¬E.</p>
+<ul>
+<li><strong>By truth table:</strong> in every row where the KB is true, ¬E is true.
+</li>
+<li><strong>By resolution:</strong>
+<ul>
+<li>CNF clauses: (1) ¬A∨B∨C∨D, (2) ¬D, (3) ¬B, (4) ¬E∨D∨¬C, (5) ¬E∨D∨A, (6) E (the negated goal).
+</li>
+<li>4+6 → D∨¬C; 5+6 → D∨A; with 2 these give ¬C and A.
+</li>
+<li>1+2+3 → ¬A∨C; with ¬C this gives ¬A.
+</li>
+<li>A and ¬A give <strong>{}</strong>, so ¬E is proved.
+</li></ul>
+</li></ul>
+<p><strong>Q2. John Smith.</strong></p>
+<ul>
+<li>Clauses: ¬Slow∨Fewer; ¬Fewer∨¬Resume∨Job; Fewer∨Job; Resume; Slow; and ¬Job (negated goal).
+</li>
+<li>Slow → Fewer. ¬Job + clause 2 → ¬Fewer∨¬Resume, then with Resume → ¬Fewer.
+</li>
+<li>Fewer and ¬Fewer give <strong>{}</strong>, so GoodJob is proved.
+</li></ul>
+<p><strong>Q3. Pizza.</strong></p>
+<ul>
+<li>CNF clauses: P∨C, C∨O, ¬C∨¬O, M∨O, M∨P, ¬M∨¬P, ¬O∨T, ¬M∨O. ("Exclusive or" becomes two clauses: (X∨Y) ∧ (¬X∨¬Y).)
+</li>
+<li>Prove O, P, T and ¬M one at a time, each by resolution with the negated goal added.
+</li>
+<li>For example O: M∨O + ¬M∨O → O, which contradicts ¬O.
+</li></ul>
+</div></section>
+<section id="l6" class="sec lec"><header class="sh"><span class="badge">L6</span><div><p class="kind">Lecture 6</p><h2>Logical agents and propositional logic (R&amp;N ch. 7)</h2></div></header><div class="body">
+<h3>Knowledge-based agents</h3>
+<ul>
+<li><strong>KB</strong> (domain-specific) + <strong>inference engine</strong> (domain-independent).
+</li>
+<li>The loop is <strong>Perceive → TELL → ASK/INFER → ACT → repeat</strong>.
+</li>
+<li><strong>History:</strong>
+<ul>
+<li>Expert systems: <strong>DENDRAL</strong> (chemistry, 1965) and <strong>MYCIN</strong> (bacterial infections, the first to handle uncertainty, 1972–80).
+</li>
+<li>Expert-system shells: CLIPS, JESS, clipspy.
+</li>
+<li>Today: agentic AI (LLM + tools), knowledge graphs, RDF triples, ontologies, GraphRAG.
+</li></ul>
+</li>
+<li><strong>Three levels of knowledge representation:</strong> the knowledge level (facts), the logical level (formulas), the implementation level (data structures).
+</li>
+<li>The broader and more powerful the representation, the harder it is to keep it sound and to compute proofs.
+</li></ul>
+<h3>Logic basics</h3>
+<ul>
+<li>A <strong>logic</strong> = syntax (which sentences are legal) + interpretations + a valuation function V: interpretation × sentence → {T, F}.
+</li>
+<li><strong>Syntax (⊢)</strong> is about deriving with rules. <strong>Semantics (⊨)</strong> is about truth in models.
+</li>
+<li><strong>Model</strong> = an interpretation that makes a sentence true. The more claims a sentence makes, the fewer models it has.
+</li>
+<li><strong>Valid (tautology):</strong> true in all interpretations (P ∨ ¬P).
+</li>
+<li><strong>Satisfiable:</strong> true in at least one interpretation.
+</li>
+<li><strong>Unsatisfiable:</strong> true in none (P ∧ ¬P).
+</li>
+<li><strong>Entailment:</strong> <strong>KB ⊨ α ⇔ M(KB) ⊆ M(α)</strong>, i.e. every model of the KB is a model of α. A single counter-model disproves entailment.
+</li>
+<li><strong>Soundness:</strong> KB ⊢ α ⇒ KB ⊨ α (everything provable is true). In ML terms this is precision.
+</li>
+<li><strong>Completeness:</strong> KB ⊨ α ⇒ KB ⊢ α (everything true is provable). In ML terms this is recall.
+</li>
+<li><strong>Consistency:</strong> KB ⊬ ⊥.
+</li>
+<li><strong>Monotonic logic:</strong> if KB₁ ⊨ α then KB₁ ∪ KB₂ ⊨ α. Propositional logic and FOL are monotonic; probability is not, because P(A) ≠ P(A|B) in general.
+</li></ul>
+<h3>Wumpus world</h3>
+<ul>
+<li><strong>PEAS:</strong>
+<ul>
+<li>Performance: +1000 for gold, −1000 for death, −1 per action, −10 for shooting.
+</li>
+<li>Environment: a 4×4 cave.
+</li>
+<li>Actuators: move, turn, grab, release, shoot, climb.
+</li>
+<li>Sensors: stench (Wumpus adjacent), breeze (pit adjacent), glitter (gold here), bump, scream.
+</li></ul>
+</li>
+<li><strong>Inference:</strong>
+<ul>
+<li>[1,1] has no breeze or stench, so [1,2] and [2,1] are safe.
+</li>
+<li>A breeze at [2,1] means a pit at [2,2] or [3,1].
+</li>
+<li>A stench at [1,2] means the Wumpus is at [1,3] or [2,2]. There was no stench at [2,1], so it is not at [2,2]: <strong>Wumpus at [1,3]</strong>. There is no breeze at [1,2], so <strong>the pit is at [3,1]</strong>.
+</li></ul>
+</li>
+<li><strong>Model checking:</strong> 3 candidate squares give 2³ = 8 worlds, and 3 of them are models of the KB. "No pit at [1,2]" holds in all 3, so it is entailed. "No pit at [2,2]" holds in only 1, so it is <strong>not</strong> entailed.
+</li></ul>
+<h3>Beyond classical logic</h3>
+<ul>
+<li><strong>Ontological commitment:</strong> what exists in the language (facts, objects, relations).
+</li>
+<li><strong>Epistemological commitment:</strong> what the agent can believe about it (true / false / unknown, or degrees of belief).
+</li>
+<li><strong>Expressive</strong> languages can state incomplete information ("a pit in [2,2] or [3,1]"). <strong>Compositional</strong> languages: the meaning of a sentence comes from the meanings of its parts.
+</li>
+<li><strong>FOL</strong> = propositional logic + objects, predicates, functions and quantifiers ∀, ∃.
+</li>
+<li><strong>Modal logic:</strong> ◇P (possibly) and □P (necessarily).
+</li>
+<li><strong>Temporal logic:</strong> G (always), F (eventually), X (next), U (until).
+</li>
+<li><strong>Fuzzy logic</strong> (degrees of truth, not the same as probability):
+</li></ul>
+<div class="scroll"><table class="stack num"><thead><tr><th>Operation</th><th>Rule</th><th>p = 0.25, q = 0.10</th></tr></thead><tbody><tr><td>¬P</td><td>1 − p</td><td>0.75</td></tr><tr><td>P ∧ Q</td><td>min(p, q)</td><td>0.10</td></tr><tr><td>P ∨ Q</td><td>max(p, q)</td><td>0.25</td></tr><tr><td>P → Q</td><td>min(1, 1 − p + q)</td><td>0.85</td></tr><tr><td>P ↔ Q</td><td>1 − |p − q|</td><td>0.85</td></tr></tbody></table></div>
+<h3>Propositional syntax and semantics</h3>
+<ul>
+<li><strong>Precedence</strong>, from highest to lowest: <strong>¬, ∧, ∨, →, ↔</strong>.
+</li>
+<li><strong>α → β is false only when α is T and β is F.</strong> It is equivalent to <strong>¬α ∨ β</strong>.
+</li>
+<li>α ↔ β ≡ (α → β) ∧ (β → α).
+</li></ul>
+<h3>Ways to decide KB ⊨ α</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>Idea</th></tr></thead><tbody><tr><td>Truth table / model checking</td><td>Check all 2ⁿ rows: wherever the KB is T, α must be T</td></tr><tr><td>SAT</td><td>KB ⊨ α ⇔ KB ∧ ¬α is unsatisfiable (SAT is NP-complete, Cook 1971; entailment is coNP-complete)</td></tr><tr><td>Resolution refutation</td><td>Add ¬α, convert to CNF, resolve until reaching {}</td></tr></tbody></table></div>
+<h3>Inference rules</h3>
+<ul>
+<li><strong>Modus ponens:</strong> from P → Q and P, infer Q.
+</li>
+<li><strong>Modus tollens:</strong> from P → Q and ¬Q, infer ¬P (derived via contraposition + MP).
+</li>
+<li><strong>And-elimination / and-introduction, or-introduction.</strong>
+</li>
+<li><strong>Unit resolution:</strong> from γ ∨ δ and ¬δ, infer γ.
+</li>
+<li><strong>Resolution:</strong> from γ ∨ δ and ¬δ ∨ κ, infer <strong>γ ∨ κ</strong>.
+</li>
+<li><strong>Biconditional elimination / introduction.</strong>
+</li>
+<li>Modus ponens plus suitable axiom schemas is sound and complete.
+</li>
+<li><strong>Wumpus proof of ¬P₁₂:</strong> B₁₁ ↔ (P₁₂ ∨ P₂₁) → ↔-elimination → and-elimination → contraposition → MP with ¬B₁₁ → De Morgan → and-elimination → ¬P₁₂.
+</li></ul>
+<h3>CNF conversion</h3>
+<ol>
+<li>Eliminate ↔.
+</li>
+<li>Eliminate → (α → β becomes ¬α ∨ β).
+</li>
+<li>Push ¬ inward (De Morgan, double negation).
+</li>
+<li>Distribute ∨ over ∧: (A ∧ B) ∨ C ≡ (A ∨ C) ∧ (B ∨ C).
+</li></ol>
+<p><strong>Example:</strong> B₁₁ ↔ (P₁₂ ∨ P₂₁) becomes (¬B₁₁ ∨ P₁₂ ∨ P₂₁) ∧ (¬P₁₂ ∨ B₁₁) ∧ (¬P₂₁ ∨ B₁₁).</p>
+<p>Vocabulary: a literal is a symbol or its negation; a clause is an OR of literals; <strong>CNF</strong> is an AND of clauses; k-CNF has at most k literals per clause.</p>
+<h3>Horn clauses</h3>
+<p>A Horn clause has <strong>at most one positive literal</strong>:</p>
+<ul>
+<li><strong>Definite clause</strong> (exactly one positive literal): ¬p₁∨…∨¬pₙ∨q ≡ (p₁ ∧ … ∧ pₙ) → q
+</li>
+<li><strong>Fact:</strong> q
+</li>
+<li><strong>Constraint / goal clause</strong> (no positive literal): (p₁ ∧ … ∧ pₙ) → ⊥
+</li></ul>
+<p>So ¬p∨¬q∨r is Horn, ¬p∨¬q is Horn, q is Horn, and p∨q∨¬r is <strong>not</strong> Horn.</p>
+<p><strong>Forward chaining</strong> on definite clauses runs in <strong>linear time O(N)</strong>:</p>
+<ul>
+<li>Keep a counter of unsatisfied premises for each rule; the rule fires when its counter reaches 0. Use an agenda and a processed[] array.
+</li>
+<li>A result of False means "not entailed", <em>not</em> "¬q is entailed".
+</li></ul>
+<p>Other reasoning strategies:</p>
+<ul>
+<li><strong>Backward chaining</strong> is goal-driven.
+</li>
+<li><strong>AND–OR graphs:</strong> AND = all premises of a rule are needed; OR = alternative rules for the same conclusion.
+</li></ul>
+</div></section>
+<section id="t6" class="sec tut"><header class="sh"><span class="badge">T6</span><div><p class="kind">Tutorial 6</p><h2>First-order logic</h2></div></header><div class="body">
+<p><strong>FOL elements:</strong> constants, predicates (true/false), functions (which return <em>objects</em>), variables, connectives, equality, quantifiers.</p>
+<p><strong>Two essential patterns:</strong></p>
+<ul>
+<li>∀x (Type(x) <strong>→</strong> Property(x)) — a universal quantifier goes with <strong>→</strong>
+</li>
+<li>∃x (Type(x) <strong>∧</strong> Property(x)) — an existential quantifier goes with <strong>∧</strong>
+</li></ul>
+<p><strong>Sample translations</strong> (my own; the tutorial's formulas are images, so compare with the slides):</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Sentence</th><th>FOL</th></tr></thead><tbody><tr><td>Any person who shaves himself is happy</td><td>∀x [Person(x) ∧ Shaves(x,x) → Happy(x)]</td></tr><tr><td>At most two people are happy</td><td>∀x∀y∀z [Happy(x) ∧ Happy(y) ∧ Happy(z) → (x=y ∨ x=z ∨ y=z)]</td></tr><tr><td>One cannot shave himself and be happy</td><td>¬∃x [Shaves(x,x) ∧ Happy(x)]</td></tr><tr><td>A barber shaves all men who don't shave themselves</td><td>∃b [Barber(b) ∧ ∀m (Man(m) ∧ ¬Shaves(m,m) → Shaves(b,m))]</td></tr><tr><td>No person buys an expensive policy</td><td>¬∃x∃p [Person(x) ∧ Policy(p) ∧ Expensive(p) ∧ Buys(x,p)]</td></tr><tr><td>An agent sells policies only to uninsured people</td><td>∃a [Agent(a) ∧ ∀p∀x (Policy(p) ∧ Sells(a,x,p) → ¬Insured(x))]</td></tr><tr><td>Exactly one student failed both Math and Geography</td><td>∃x [Student(x) ∧ Failed(x,Math) ∧ Failed(x,Geo) ∧ ∀y (Student(y) ∧ Failed(y,Math) ∧ Failed(y,Geo) → y=x)]</td></tr><tr><td>Every bike lock has two different keys that open it</td><td>∀l [Lock(l) → ∃k₁∃k₂ (Key(k₁) ∧ Key(k₂) ∧ k₁≠k₂ ∧ Opens(k₁,l) ∧ Opens(k₂,l))]</td></tr><tr><td>Adam likes someone and someone likes Julia</td><td>∃x Likes(Adam,x) ∧ ∃y Likes(y,Julia)</td></tr><tr><td>Emily has a boss who is a lawyer</td><td>∃x [Boss(x,Emily) ∧ Lawyer(x)]</td></tr><tr><td>Every doctor has a lawyer</td><td>∀x [Doctor(x) → ∃y (Lawyer(y) ∧ Customer(x,y))]</td></tr><tr><td>A lawyer all of whose customers are doctors</td><td>∃x [Lawyer(x) ∧ ∀y (Customer(y,x) → Doctor(y))]</td></tr></tbody></table></div>
+<p><strong>Q4: Harley/BMW resolution.</strong> Prove "If John is not a lawyer, then Mary does not date John."</p>
+<ol>
+<li>Axioms:
+<ul>
+<li>∀x∀h (Harley(h) ∧ Rides(x,h) → Rough(x))
+</li>
+<li>∀x (Biker(x) → ∃v ((Harley(v) ∨ BMW(v)) ∧ Rides(x,v)))
+</li>
+<li>∀x∀b (BMW(b) ∧ Rides(x,b) → Yuppie(x))
+</li>
+<li>∀x (Yuppie(x) → Lawyer(x))
+</li>
+<li>∀x∀y (NiceGirl(x) ∧ Rough(y) → ¬Dates(x,y))
+</li>
+<li>NiceGirl(Mary), Biker(John)
+</li></ul>
+</li>
+<li>Negated goal: ¬Lawyer(John) ∧ Dates(Mary, John).
+</li>
+<li>Convert to CNF. <strong>Skolemize</strong> ∃v into a function v(x).
+</li>
+<li>Resolve with unification:
+<ul>
+<li>¬Lawyer(John) → ¬Yuppie(John) → John doesn't ride a BMW → he rides a Harley → Rough(John).
+</li>
+<li>Mary is a nice girl, so ¬Dates(Mary, John).
+</li>
+<li>This contradicts Dates(Mary, John) → <strong>{}</strong>.
+</li></ul>
+</li></ol>
+<p><strong>Quantifier negation:</strong> ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P.</p>
+</div></section>
+<section id="l7" class="sec lec"><header class="sh"><span class="badge">L7</span><div><p class="kind">Lecture 7</p><h2>FOL inference and planning (R&amp;N ch. 8–9, 11)</h2></div></header><div class="body">
+<h3>FOL</h3>
+<ul>
+<li>One FOL rule such as ∀x (Block(x) → Movable(x)) replaces many propositional symbols.
+</li>
+<li><strong>Term</strong> := variable | constant | function(terms). <strong>Atom</strong> := Predicate(terms) or term = term.
+</li>
+<li><strong>Function vs. predicate:</strong> Father(x) is an <em>object</em> (a term); Happy(x) is <em>true/false</em> (a formula). So <code>Happy(Father(John))</code> is valid, but <code>¬Father(John)</code> is <strong>invalid</strong>.
+</li>
+<li><strong>Pitfall:</strong> ∃x (Student(x) → Smart(x)) does <strong>not</strong> mean "a smart student exists" (it is true whenever any non-student exists).
+</li>
+<li><strong>Quantifier order matters:</strong>
+<ul>
+<li>∀x∃y Likes(x,y) = everyone likes someone.
+</li>
+<li>∃y∀x Likes(x,y) = one person is liked by everyone.
+</li>
+<li>∀∀ and ∃∃ commute; ∀∃ does not.
+</li></ul>
+</li>
+<li><strong>"Exactly two":</strong> ∃x∃y [P(x) ∧ P(y) ∧ x≠y ∧ ∀z (P(z) → z=x ∨ z=y)].
+</li>
+<li><strong>Recursion:</strong> Above(x,y) ↔ On(x,y) ∨ ∃z (On(x,z) ∧ Above(z,y)).
+</li>
+<li><strong>Sound vs. complete inference engines</strong> (the IE₁–IE₄ table): sound = no unsupported conclusions (precision); complete = no entailed conclusion missed (recall).
+</li></ul>
+<h3>The Colonel West example (classic)</h3>
+<ul>
+<li><strong>Facts:</strong> American(West), Nation(Nono), Enemy(Nono, America), Missile(M1), Owns(Nono, M1).
+</li>
+<li><strong>Rules:</strong>
+<ul>
+<li>Missile(x) → Weapon(x)
+</li>
+<li>Enemy(z, America) → Hostile(z)
+</li>
+<li>Owns(Nono, y) ∧ Missile(y) → Sells(West, Nono, y)
+</li>
+<li>American(x) ∧ Weapon(y) ∧ Nation(z) ∧ Hostile(z) ∧ Sells(x,z,y) → Criminal(x)
+</li></ul>
+</li>
+<li><strong>Query:</strong> Criminal(West)?
+</li>
+<li><strong>Derivation:</strong> Weapon(M1), Hostile(Nono), Sells(West, Nono, M1), therefore <strong>Criminal(West)</strong>.
+</li></ul>
+<h3>Inference techniques</h3>
+<ul>
+<li><strong>Generalized modus ponens (GMP):</strong> apply a Horn rule using a single substitution θ. Example: θ = {x/M1} gives Sells(West, Nono, M1).
+</li>
+<li><strong>Unification and the MGU</strong> (most general unifier, i.e. the fewest commitments):
+<ul>
+<li>Knows(John, x) with Knows(y, z) → {y/John, z/x}.
+</li>
+<li>{y/John, x/Jane, z/Jane} also unifies them but commits more than necessary.
+</li>
+<li><strong>Occurs check:</strong> Unify(x, f(x)) fails.
+</li></ul>
+</li>
+<li><strong>Forward chaining</strong> is data-driven: start from the facts and fire rules.
+</li>
+<li><strong>Backward chaining</strong> is goal-driven: match a rule head, then prove its sub-goals, backtracking if needed.
+</li>
+<li><strong>Inference as search:</strong> nodes are KBs or sub-goals; operators are rules + unification.
+</li>
+<li><strong>FOL entailment is semi-decidable:</strong> if α is entailed, a proof will be found; if not, the search may never stop. Propositional logic is decidable.
+</li>
+<li><strong>Why GMP is not enough:</strong> the KB P→Q, ¬P→R, Q→S, R→S entails S, but ¬P→R ≡ P∨R is not a Horn clause. Resolution handles it: assume ¬S, resolve both branches, get P and ¬P, then <strong>{}</strong>.
+</li>
+<li><strong>Resolution</strong> cancels complementary literals: from (A∨P) and (B∨¬P) infer A∨B. <strong>KB ⊨ G ⇔ KB ∪ {¬G} is unsatisfiable.</strong>
+</li></ul>
+<p><strong>FOL CNF conversion (8 steps):</strong></p>
+<ol>
+<li>Remove ↔ and →.
+</li>
+<li>Push ¬ inward (including through quantifiers).
+</li>
+<li>Standardize variables apart.
+</li>
+<li>Move quantifiers.
+</li>
+<li><strong>Skolemize</strong> ∃: use a new constant (∃d Dog(d) becomes Dog(k)), or a function of the enclosing ∀ variables (heartOf(p)).
+</li>
+<li>Drop ∀.
+</li>
+<li>Distribute ∨ over ∧.
+</li>
+<li>Split into clauses.
+</li></ol>
+<p>Skolemization preserves <em>satisfiability</em>, not <em>equivalence</em>.</p>
+<p><strong>Tuna example.</strong></p>
+<ul>
+<li>Facts: Dog(D), Owns(Jack, D), Cat(Tuna), and Kills(Jack, Tuna) ∨ Kills(Curiosity, Tuna).
+</li>
+<li>Rules: Dog(d) ∧ Owns(p,d) → AnimalLover(p); Cat(t) → Animal(t); AnimalLover(p) ∧ Animal(t) → ¬Kills(p,t).
+</li>
+<li>Derivation: AnimalLover(Jack), Animal(Tuna), so ¬Kills(Jack, Tuna), so <strong>Kills(Curiosity, Tuna)</strong>.
+</li></ul>
+<p><strong>Resolution strategies:</strong></p>
+<ul>
+<li>breadth-first (complete but expensive)
+</li>
+<li><strong>set of support</strong> (prefer resolving with the negated goal and its descendants)
+</li>
+<li><strong>unit preference</strong> (prefer short clauses)
+</li>
+<li>input/ordered methods (may lose completeness)
+</li></ul>
+<h3>Planning: representing change</h3>
+<ul>
+<li><strong>Inference</strong> asks "what follows?". <strong>Planning</strong> asks "what can I make true?", i.e. find π such that Goal(PlanResult(π, S₀)).
+</li>
+<li><strong>Situation calculus:</strong>
+<ul>
+<li>Situations are action histories: S₁ = do(Forward, S₀).
+</li>
+<li><strong>Fluents</strong> take a situation argument: Holding(Gold, S₂).
+</li>
+<li>Poss(a, s) says when an action is applicable; <strong>effect axioms</strong> say what changes.
+</li>
+<li>PlanResult([], s) = s and PlanResult([a | rest], s) = PlanResult(rest, do(a, s)).
+</li></ul>
+</li>
+<li><strong>Frame problem:</strong> most facts <em>don't</em> change when you act, and you need to say so.
+<ul>
+<li>The <strong>successor-state axiom</strong> handles both effect and frame: Holding(x, do(a,s)) ⇔ (a = Grab(x) ∧ Present(x,s) ∧ Portable(x)) ∨ (Holding(x,s) ∧ a ≠ Release(x)).
+</li></ul>
+</li>
+<li><strong>STRIPS:</strong> an action is ⟨Pre, Add, Del⟩.
+<ul>
+<li>It is applicable if Pre ⊆ S. <strong>S′ = (S \ Del) ∪ Add.</strong> Anything not mentioned stays the same.
+</li>
+<li>Example: Move c from a onto b. Pre: on(c,a), clear(c), clear(b). Add: on(c,b), clear(a). Del: on(c,a), clear(b).
+</li></ul>
+</li>
+<li><strong>Monkey &amp; banana:</strong>
+<ul>
+<li>State (monkey position, box position, on floor/box, has banana). S₀ = (Door, Window, Floor, No).
+</li>
+<li>Plan: Walk(Door, Window) → PushBox(Window, Middle) → ClimbBox → GrabBanana.
+</li></ul>
+</li>
+<li><strong>PDDL:</strong>
+<ul>
+<li>The <strong>domain</strong> file holds predicates and actions (:parameters, :precondition, :effect).
+</li>
+<li>The <strong>problem</strong> file holds objects, :init and :goal.
+</li>
+<li><strong>Temporal PDDL</strong> adds :duration and actions that can overlap.
+</li></ul>
+</li></ul>
+<h3>Planning: finding plans</h3>
+<ul>
+<li><strong>State-space (forward) search:</strong> apply legal actions. In the warehouse robot example (Prepare, OpenDoor, Move(A,B)) the two first actions can be done in either order.
+</li>
+<li><strong>GBFS can miss the shortest plan:</strong> A→C→D→G costs 3, while the optimal A→B→G costs 2.
+</li>
+<li><strong>Partial-order planning (POP):</strong>
+<ul>
+<li>Search the space of <em>incomplete plans</em>.
+</li>
+<li><strong>Least commitment:</strong> add only the ordering constraints that are needed (Prepare ≺ Move and OpenDoor ≺ Move, while Prepare and OpenDoor stay unordered).
+</li>
+<li>Choose a supporting action from the <strong>Add lists</strong>. A heuristic such as h(π) = the number of unsupported preconditions picks which plan to expand.
+</li>
+<li><strong>Threat:</strong> an action that deletes a condition a causal link protects (CloseDoor deletes DoorOpen, which Move needs). There are two repairs:
+<ul>
+<li><strong>Demotion:</strong> put the threat <em>before</em> the producer.
+</li>
+<li><strong>Promotion:</strong> put the threat <em>after</em> the consumer.
+</li></ul>
+</li>
+<li>POP goal test: every precondition is supported, every threat is resolved, and the orderings are consistent.
+</li></ul>
+</li></ul>
+</div></section>
+<section id="t7" class="sec tut"><header class="sh"><span class="badge">T7</span><div><p class="kind">Tutorial 7</p><h2>Probability and Bayes' rule</h2></div></header><div class="body">
+<p><strong>Core rules:</strong></p>
+<ul>
+<li><strong>Marginalization:</strong> P(X) = Σ_y P(X, y)
+</li>
+<li><strong>Conditional probability:</strong> P(A|B) = P(A, B) / P(B)
+</li>
+<li><strong>Product / chain rule:</strong> P(A, B) = P(A|B)·P(B)
+</li>
+<li><strong>Independence:</strong> P(A, B) = P(A)·P(B), or equivalently P(A|B) = P(A). You must check <strong>every</strong> assignment of values.
+</li>
+<li><strong>Total probability:</strong> P(E) = Σᵢ P(E|Hᵢ)·P(Hᵢ)
+</li>
+<li><strong>Bayes' rule:</strong> <strong>P(H|E) = P(E|H)·P(H) / P(E)</strong> (posterior = likelihood × prior / evidence)
+</li></ul>
+<p><strong>Q1. The brother and the wedding</strong> (joint table over A = vacation approved, W = bad weather, S = strike).</p>
+<ul>
+<li>Marginalize A out to get P(W, S), then P(W) and P(S).
+</li>
+<li>Check independence of W and S by testing P(w, s) = P(w)·P(s) for all 4 combinations. Here they <strong>are</strong> independent.
+</li>
+<li>P(W | A) = P(A, W) / P(A), where each term is summed from the table.
+</li></ul>
+<p><strong>Q2. Multiple-choice exam.</strong></p>
+<ul>
+<li>P(S) = 0.75 (studied), P(C|S) = 0.9, P(C|¬S) = ¼.
+</li>
+<li>P(C) = 0.75·0.9 + 0.25·0.25 = 0.7375.
+</li>
+<li><strong>P(¬S|C) = 0.0625 / 0.7375 ≈ 0.085.</strong>
+</li></ul>
+<p><strong>Q3. TV screens.</strong></p>
+<ul>
+<li>Factory shares 47% / 32% / 21%; defect rates 6% / 3% / 4%.
+</li>
+<li>P(D) = 0.0282 + 0.0096 + 0.0084 = <strong>0.0462</strong>.
+</li>
+<li>P(China|D) ≈ <strong>0.61</strong>, P(Spain|D) ≈ <strong>0.21</strong>, P(USA|D) ≈ <strong>0.18</strong>.
+</li></ul>
+<p><strong>Q4. Medical test.</strong></p>
+<ul>
+<li>Sensitivity 0.99, false-positive rate 0.01, prevalence 0.1%.
+</li>
+<li>P(sick | +) = 0.99·0.001 / (0.99·0.001 + 0.01·0.999) ≈ <strong>0.09</strong>.
+</li>
+<li>Only about 9%, because the low prior dominates (the base-rate fallacy).
+</li></ul>
+<p><strong>Q5. Chain rule with A and B independent.</strong></p>
+<ul>
+<li>P(A=0) = 0.1 + 0.3 = 0.4, so P(A=1) = 0.6.
+</li>
+<li>P(B=1) = 3·P(B=0), so y = 3x and x + y = 0.6.
+</li>
+<li><strong>x = 0.15, y = 0.45.</strong>
+</li></ul>
+</div></section>
+<section id="cheat" class="sec cheat"><header class="sh"><span class="badge">★</span><div><p class="kind">Revision</p><h2>Last-minute cheat sheet</h2></div></header><div class="body">
+<ul>
+<li><strong>BFS</strong> gives the fewest steps, <strong>UCS</strong> the lowest cost, <strong>IDS</strong> BFS results with DFS memory, and <strong>DFS</strong> uses little memory but is neither complete nor optimal.
+</li>
+<li><strong>Admissible:</strong> h ≤ h*. <strong>Consistent:</strong> h(n) ≤ c(n,n′) + h(n′). Consistent ⇒ admissible. A* tree search needs admissible h; graph search needs consistent h.
+</li>
+<li>A* with h = 0 is UCS; with h = 0 and unit costs it is BFS. max(h₁, h₂) is admissible and dominates both.
+</li>
+<li><strong>SA:</strong> accept a worse move with probability e^(−ΔE/T). <strong>Tabu:</strong> best neighbor, not on the tabu list (aspiration can override). <strong>Beam:</strong> keep the k best (not complete). <strong>GA:</strong> selection → crossover → mutation.
+</li>
+<li>2-opt neighbors = n(n−3)/2; swap neighbors = n(n−1)/2; distinct TSP tours = (n−1)!/2.
+</li>
+<li><strong>Minimax</strong> costs O(b^m). <strong>α-β</strong> is best case O(b^(d/2)), random about O(b^(3d/4)), worst O(b^d). Prune when α ≥ β. Best moves first means more pruning.
+</li>
+<li><strong>Expectimax:</strong> chance node = weighted average, so the evaluation scale matters (unlike minimax).
+</li>
+<li><strong>KB ⊨ α ⇔ M(KB) ⊆ M(α) ⇔ KB ∧ ¬α is unsatisfiable.</strong> Sound: ⊢ ⇒ ⊨. Complete: ⊨ ⇒ ⊢.
+</li>
+<li><strong>α → β ≡ ¬α ∨ β.</strong> Precedence: ¬ ∧ ∨ → ↔. Horn = at most one positive literal; forward chaining is O(N).
+</li>
+<li>In FOL, ∀ goes with →, ∃ goes with ∧. Skolemize ∃. Unify using the MGU. FOL is semi-decidable.
+</li>
+<li><strong>STRIPS:</strong> S′ = (S \ Del) ∪ Add. POP threats are fixed by demotion (before the producer) or promotion (after the consumer).
+</li>
+<li><strong>Bayes:</strong> P(H|E) = P(E|H)P(H) / Σ P(E|Hᵢ)P(Hᵢ).
+</li></ul>
+</div></section>
+</main>
+<footer>Made from the course's lecture and tutorial slides. Where it disagrees with the slides or your notes, trust the lecturer.</footer>
+<script>
+{
+const L=[["Intro &","agents"],["Uninformed","search"],["Informed","search"],["Local","search"],["Adversarial","search"],["Propositional","logic"],["FOL &","planning"]];
+const T=[["Formulating","problems"],["Search","strategies"],["Admissible","heuristics"],["Game trees,","hill climbing"],["Propositional","resolution"],["First-order","logic"],["Probability,","Bayes"]];
+const Z=[["Search",0,3],["Games",4,4],["Logic and planning",5,6]];
+const s=document.getElementById('ms');
+const tx=(x,y,lines,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||14}" font-weight="${o.fw||600}" fill="${o.fill||'var(--ink)'}">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?17:0}">${l.replace(/&/g,'&amp;')}</tspan>`).join('')}</text>`;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const vert=W<560;let o='',pts=[];
+ if(!vert){
+  const m=Math.max(50,W*.06),step=(W-2*m)/6,y0=Math.min(130,H*.38);
+  pts=L.map((_,i)=>[m+i*step,y0+(i%2?16:-10)]);
+  Z.forEach(([n,a,b],k)=>{const x1=pts[a][0]-step*.46,x2=pts[b][0]+step*.46;o+=`<rect x="${x1}" y="14" width="${x2-x1}" height="${H-28}" rx="14" fill="${k%2?'var(--sea)':'color-mix(in srgb,var(--sea2) 45%,transparent)'}"/>`+tx(x1+12,40,[n],{a:'start',fw:800,fill:'var(--brown)'})});
+  let d=`M${pts[0][0]-step*.4},${pts[0][1]+20}`;pts.forEach(([x,y],i)=>{const p=i?pts[i-1]:[x-step*.4,y+20];d+=` C${p[0]+step*.5},${p[1]} ${x-step*.5},${y} ${x},${y}`});
+  o+=`<path class="route" d="${d}" fill="none" stroke="var(--mag)" stroke-width="5" stroke-linecap="round"/>`;
+  pts.forEach(([x,y],i)=>{const ty=H-78;
+   o+=`<line x1="${x}" y1="${y+60}" x2="${x}" y2="${ty-16}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+   o+=`<a href="#l${i+1}" aria-label="Lecture ${i+1}"><circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--mag)" stroke-width="4"/>${tx(x,y+5,[''+(i+1)],{fw:800})}${tx(x,y+38,L[i])}</a>`;
+   o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}"><rect x="${x-15}" y="${ty-16}" width="30" height="26" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${tx(x,ty+2,['T'+(i+1)],{fs:13,fw:800})}${tx(x,ty+30,T[i],{fs:13,fw:400,fill:'var(--soft)'})}</a>`});
+ }else{
+  const x0=46,top=46,step=(H-top-36)/6;
+  pts=L.map((_,i)=>[x0+(i%2?10:0),top+i*step]);
+  Z.forEach(([n,a,b],k)=>{const y1=pts[a][1]-step*.45,y2=pts[b][1]+step*.45;o+=`<rect x="6" y="${y1}" width="${W-12}" height="${y2-y1}" rx="12" fill="${k%2?'var(--sea)':'color-mix(in srgb,var(--sea2) 45%,transparent)'}"/>`+tx(W-14,y1+20,[n],{a:'end',fw:800,fill:'var(--brown)'})});
+  let d=`M${pts[0][0]},${pts[0][1]-30}`;pts.forEach(([x,y])=>d+=` L${x},${y}`);
+  o+=`<path class="route" d="${d}" fill="none" stroke="var(--mag)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  pts.forEach(([x,y],i)=>{
+   o+=`<a href="#l${i+1}" aria-label="Lecture ${i+1}"><circle cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="var(--mag)" stroke-width="4"/>${tx(x,y+5,[''+(i+1)],{fw:800})}${tx(x+28,y+5,[L[i].join(' ')],{a:'start'})}</a>`;
+   o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}">${tx(x+28,y+26,['Tutorial '+(i+1)+': '+T[i].join(' ')],{a:'start',fs:13,fw:400,fill:'var(--soft)'})}</a>`});
+ }
+ s.innerHTML=o;dispatchEvent(new Event('mapdrawn'));const r=s.querySelector('.route');if(r)r.style.setProperty('--len',Math.ceil(r.getTotalLength()));
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const secs=[...document.querySelectorAll('.sec')];
+const nav=document.getElementById('nav');
+nav.innerHTML=secs.map(x=>`<a href="#${x.id}" class="${x.classList.contains('tut')?'t':''}" title="${x.querySelector('h2').textContent.replace(/"/g,'&quot;')}">${x.id==='cheat'?'Cheat sheet':x.id.toUpperCase()}</a>`).join('');
+const q=document.getElementById('q'),qc=document.getElementById('qc');
+const txt=secs.map(x=>x.textContent.toLowerCase());
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
+ secs.forEach((x,i)=>{const hit=!v||txt[i].includes(v);x.hidden=!hit;if(hit)n++;nav.children[i].classList.toggle('dim',!hit)});
+ qc.textContent=v?(n?n+' of '+secs.length+' sections':'No matches'):'';});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';q.dispatchEvent(new Event('input'))}});
+addEventListener('hashchange',()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input'));const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}});
+}
+</script>
+<script>
+// [question, options (first is correct; shuffled on screen), explanation]
+const QZ={
+l1:[
+["Chess played with a clock is which kind of environment?",["Semi-dynamic","Static","Dynamic","Episodic"],"The board doesn't change while you think, but your score (the clock) does, so it is semi-dynamic."],
+["What is the minimum number of moves for the Towers of Hanoi with n disks?",["2ⁿ − 1","n²","2ⁿ⁻¹","n!"],"Tₙ = 2Tₙ₋₁ + 1 with T₀ = 0, which solves to 2ⁿ − 1."],
+["How many states of the 8-puzzle are reachable from a given start?",["9!/2 = 181,440","9! = 362,880","8! = 40,320","2⁹ = 512"],"The state graph splits into two disconnected halves by inversion parity, so only half of the 9! arrangements are reachable."],
+["Classic search agents assume the environment is…",["Static, discrete, fully observable and deterministic","Dynamic, continuous, partially observable","Stochastic and multi-agent","Episodic and semi-dynamic"],"Search plans a whole path in advance, which only works if nothing surprising happens along the way."],
+["Herbert Simon's \"satisficing\" means…",["Settling for a good-enough solution instead of the optimal one","Satisfying every constraint of a CSP","Maximizing expected utility","Passing the Turing Test"],"Acting rationally in practice often means good-enough, found in reasonable time."]
+],
+t1:[
+["Hanoi with 4 pegs in a square: a disk may move 1 or 2 pegs clockwise. What is the maximum branching factor?",["8","4","6","12"],"At most 4 pegs to take a top disk from × 2 destinations each = 8."],
+["Two bugs move at the same time in an M×N maze. How big is the state space?",["O(M²N²)","O(MN)","O(2MN)","O((MN)!)"],"The state is ((x₁,y₁),(x₂,y₂)): each bug has MN positions, so (MN)²."],
+["Why are the maze walls not part of the state?",["They never change, so the successor function reads them from the maze","They are part of the goal test","Walls make the state space infinite","Because the bug can't see them"],"Only things that change between states belong in the state. Fixed facts live in the problem description."],
+["Missionaries & Cannibals: when is a bank legal?",["#M = 0 or #C ≤ #M","#C = 0 or #M ≤ #C","#M + #C ≤ 2","Always, as long as the boat is there"],"Cannibals may outnumber missionaries only where there are no missionaries."]
+],
+l2:[
+["Which frontier data structure turns general search into BFS?",["FIFO queue","LIFO stack","Priority queue on g(n)","Priority queue on h(n)"],"FIFO expands the oldest (shallowest) node first. LIFO gives DFS; priority on g gives UCS."],
+["What is the space complexity of iterative deepening (IDS)?",["O(bd)","O(b^d)","O(b^(d+1))","O(d)"],"Each iteration is a depth-limited DFS, which stores one path plus siblings: O(bd)."],
+["When should UCS apply the goal test?",["When the node is removed from the frontier","When the node is generated","When the node is first seen","Only at the end"],"A goal generated early may sit on an expensive path. Testing on removal guarantees the cheapest one comes out first."],
+["Bidirectional search with b = 10 and d = 6 generates about…",["2,222 nodes","1,111,111 nodes","222 nodes","22,222 nodes"],"Two searches of depth 3: 2·(10 + 100 + 1000) + … ≈ 2,222, versus about 1,111,111 for one-way BFS."],
+["Why is DFS not complete?",["It can follow an infinite branch (or loop) forever","It uses too much memory","It needs a heuristic","It expands nodes in the wrong order for unit costs"],"DFS commits to the deepest path. In an infinite tree it may never come back."]
+],
+t2:[
+["Tree with successors 2n and 2n+1, goal 11. In what order does DFS visit nodes?",["1, 2, 4, 8, 9, 5, 10, 11","1, 2, 3, 4, 5, …, 11","1, 2, 4, 5, 3, 6, 7","1, 3, 7, 6, 2, 5, 11"],"DFS goes left-deep first (1→2→4→8), backtracks to 9, then 5→10→11."],
+["Water jugs of 4 L and 13 L. How many states are there?",["70","52","17","169"],"J₁ ∈ 0..4 (5 values) and J₂ ∈ 0..13 (14 values): 5 × 14 = 70."],
+["On the weighted graph, which algorithm found the goal with cost 9?",["UCS","BFS","IDS","DFS"],"BFS and IDS stop at the shallowest goal (G1, cost 13). UCS orders by g and finds S→B→F→D→G2 for 9."],
+["Memorizing DFS vs. path-checking DFS:",["Memorizing remembers every expanded state, costing more memory","Path-checking remembers every expanded state","They use the same memory","Memorizing DFS is incomplete on finite graphs"],"Path-checking keeps only the current path; memorizing keeps a global explored set."]
+],
+l3:[
+["A heuristic is admissible when…",["h(n) ≤ h*(n) for every n","h(n) ≥ h*(n) for every n","h(n) ≤ c(n,n′) + h(n′) for every edge","h(goal) = 1"],"Admissible = never overestimates the true remaining cost. The edge inequality is consistency."],
+["A* with h = 0 is the same as…",["Uniform-cost search","Greedy best-first search","DFS","Random search"],"f = g + 0 = g, which is exactly UCS. Add unit costs too and you get BFS."],
+["h(Sᵢ) = 100, h(Sⱼ) = 10, and the edge Sᵢ→Sⱼ costs 10. This h is…",["Inconsistent","Consistent","Inadmissible for sure","Perfect"],"Consistency needs 100 ≤ 10 + 10, which fails."],
+["A* graph search with a closed list is guaranteed optimal when h is…",["Consistent (or closed nodes may be re-opened)","Merely admissible, with no re-opening","Any non-negative function","Greater than h*"],"With only admissibility, a closed node might be reached later by a cheaper path."],
+["h₁ and h₂ are admissible. What about max(h₁, h₂)?",["Admissible and dominates both","Not admissible","Admissible but weaker than both","Only consistent"],"Each is ≤ h*, so the max is too, and it is at least as large as each."],
+["HPA uses f = (1 − w)·g + w·h. Which w gives greedy best-first?",["w = 1","w = 0","w = 0.5","w = 2"],"w = 1 throws g away. w = 0.5 is A* (up to a factor), and w = 0 is UCS."]
+],
+t3:[
+["Pac-Man with 4 dots: is the SUM of Manhattan distances to the uneaten dots admissible?",["No: one move can bring Pac-Man closer to several dots at once","Yes, it's always admissible","Yes, because Manhattan never overestimates","Only when the ghost is far away"],"The real cost can be much less than the sum, so it overestimates."],
+["Which Pac-Man heuristic is admissible AND strongest?",["Manhattan distance to the farthest uneaten dot","Distance to the closest dot","Distance to the ghost","Sum of distances to all dots"],"You must at least reach the farthest dot, and that's never smaller than the closest one."],
+["Frog crossing: why is \"number of stones left\" NOT admissible?",["One long jump can pass several stones","Because the frog can jump backward","Because the frog may drown","It is admissible"],"With 3 stones left, a single jump of length 3 can finish, so h = 3 > h* = 1."],
+["Two bugs, one moves per step. Which is admissible and stronger than min(d₁, d₂)?",["max(d₁, d₂)","d₁ · d₂","2·max(d₁, d₂)","min(d₁, d₂) − 1"],"Both bugs must arrive, so at least the larger distance is needed. (d₁ + d₂ also works here, since only one bug moves per step.)"]
+],
+l4:[
+["Simulated annealing: ΔE = 5.90 and T = 5. With what probability is the worse move accepted?",["≈ 0.31","≈ 0.69","≈ 0.85","≈ 0.05"],"p = e^(−5.90/5) = e^(−1.18) ≈ 0.31."],
+["As T → 0, simulated annealing behaves like…",["Hill climbing","Random walk","Beam search","Tabu search"],"p → 0 for every worse move, so only improvements are accepted."],
+["How many 2-opt neighbors does a 10-city tour have?",["35","45","90","10"],"n(n−3)/2 = 10·7/2 = 35."],
+["Tabu search's aspiration criterion…",["Allows a tabu move if it beats the best solution found so far","Forbids moves for n iterations","Restarts the search","Chooses a random neighbor"],"It overrides the tabu list when the move would set a new record."],
+["Local beam search with k states is…",["Neither complete nor optimal, with O(k) memory","Complete and optimal","Complete but not optimal","The same as k random restarts"],"Unlike k independent restarts, the k states share information, so they can all crowd into one region."],
+["Roulette-wheel selection picks individual i with probability…",["fᵢ / Σf","1/n","fᵢ / max f","Proportional to its rank squared"],"Each individual gets a slice of the wheel proportional to its fitness."]
+],
+t4:[
+["How many distinct TSP tours are there for 5 cities?",["12","24","120","60"],"Fix the start and ignore direction: (n−1)!/2 = 4!/2 = 12."],
+["Neighbors defined as \"swap two cities\": how many for n = 5?",["10","5","20","25"],"Choose 2 of 5: n(n−1)/2 = 10."],
+["Matrix game: if B picks a column at random, A should rate each row by its…",["Average (expectimax)","Minimum (minimax)","Maximum","Median"],"Against a random opponent, B is a chance node, so you average."],
+["To get the most α-β pruning, order children so that…",["MAX nodes try high values first, MIN nodes low values first","Leaves are sorted ascending everywhere","MIN nodes try high values first","Order doesn't matter"],"Trying the best move first gives tight bounds early, so later siblings get cut off."]
+],
+l5:[
+["With perfect move ordering, α-β examines about…",["O(b^(d/2)) nodes","O(b^d) nodes","O(b^(3d/4)) nodes","O(bd) nodes"],"Perfect ordering lets you search twice as deep in the same time. Random ordering is about O(b^(3d/4))."],
+["α-β prunes the remaining children when…",["α ≥ β","α < β","α = 0","β = +∞"],"At that point the opponent would never let the game reach this node."],
+["Square all (positive) leaf values. Whose chosen move can change?",["Expectimax","Minimax","α-β","Negamax"],"Minimax only cares about order. Averages in expectimax care about magnitude."],
+["TD learning: R = 0, γV(S′) = 0.7, V(S) = 0.4. What is δ?",["0.3","1.1","−0.3","0.7"],"δ = R + γV(S′) − V(S) = 0 + 0.7 − 0.4 = 0.3."],
+["Airport: 25% → 20 min, 50% → 30 min, 25% → 60 min. Expected time?",["35 min","30 min","36.7 min","40 min"],"0.25·20 + 0.5·30 + 0.25·60 = 5 + 15 + 15 = 35."],
+["A \"ply\" is…",["A half-move: one player's turn","A full move by both players","One level of α-β pruning","A chess position in FEN"],"Two plies make one full move."]
+],
+t5:[
+["Resolution proves KB ⊨ S when…",["KB ∪ {¬S} produces the empty clause","KB ∪ {S} produces the empty clause","No new clauses can be produced","S appears in the KB"],"Deriving {} means KB ∧ ¬S is unsatisfiable, so S must follow."],
+["How do you write X XOR Y in CNF?",["(X ∨ Y) ∧ (¬X ∨ ¬Y)","(X ∧ ¬Y) ∨ (¬X ∧ Y)","(X ∨ ¬Y) ∧ (¬X ∨ Y)","X ∨ Y"],"At least one is true, and not both. (The second option is right, but it is in DNF.)"],
+["Resolve (A ∨ B) with (¬B ∨ C):",["A ∨ C","A ∧ C","A ∨ B ∨ C","{}"],"Cancel the complementary pair B / ¬B and keep the rest."],
+["In Q1 the goal is ¬E. Which clause do you add before resolving?",["E","¬E","E ∨ D","¬D"],"Add the negation of the goal: ¬¬E = E."]
+],
+l6:[
+["α → β is equivalent to…",["¬α ∨ β","α ∨ ¬β","¬α ∧ β","β → α"],"An implication is false only when α is true and β is false."],
+["Which clause is NOT a Horn clause?",["p ∨ q ∨ ¬r","¬p ∨ ¬q ∨ r","¬p ∨ ¬q","q"],"Horn = at most one positive literal. p ∨ q ∨ ¬r has two."],
+["Soundness of an inference procedure means…",["KB ⊢ α implies KB ⊨ α","KB ⊨ α implies KB ⊢ α","KB is consistent","Every formula is valid"],"Sound: everything you derive is true (precision). Complete: everything true can be derived (recall)."],
+["KB ⊨ α if and only if…",["KB ∧ ¬α is unsatisfiable","KB ∧ α is satisfiable","α is valid","KB ∨ α is valid"],"This is why SAT solvers and resolution refutation can decide entailment."],
+["Fuzzy logic, p = 0.25, q = 0.10. What is the value of P → Q?",["0.85","0.10","0.25","0.75"],"min(1, 1 − p + q) = min(1, 0.85) = 0.85."],
+["Forward chaining on definite (Horn) clauses runs in…",["Linear time","Exponential time","Quadratic time only","It doesn't terminate"],"Each premise counter is decremented at most once per fact, so O(N)."]
+],
+t6:[
+["\"All students are smart\" in FOL:",["∀x (Student(x) → Smart(x))","∀x (Student(x) ∧ Smart(x))","∃x (Student(x) → Smart(x))","∀x Student(Smart(x))"],"∀ goes with →. With ∧ it would claim everything is a smart student."],
+["\"Some student is smart\" in FOL:",["∃x (Student(x) ∧ Smart(x))","∃x (Student(x) → Smart(x))","∀x (Student(x) ∧ Smart(x))","Student(Smart)"],"∃ goes with ∧. With → it would be true as soon as any non-student exists."],
+["¬∀x P(x) is equivalent to…",["∃x ¬P(x)","∀x ¬P(x)","¬∃x P(x)","∃x P(x)"],"\"Not everyone\" = \"someone doesn't\"."],
+["Harley/BMW proof: ∃v sits inside ∀x. How is it Skolemized?",["Replace v with a function v(x)","Replace v with a new constant","Drop the quantifier","Replace v with x"],"An ∃ under a ∀ can depend on it, so it becomes a Skolem function of x."]
+],
+l7:[
+["What is the MGU of Knows(John, x) and Knows(y, z)?",["{y/John, z/x}","{y/John, x/Jane, z/Jane}","{x/John, y/z}","They don't unify"],"The most general unifier commits to as little as possible."],
+["Why does Unify(x, f(x)) fail?",["The occurs check","x is a constant","f is a predicate","Arity mismatch"],"x would have to equal f(f(f(…))), an infinite term."],
+["FOL entailment is…",["Semi-decidable","Decidable","Undecidable in both directions","Linear time"],"If α is entailed a proof is eventually found. If it isn't, the search may run forever."],
+["A STRIPS action ⟨Pre, Add, Del⟩ applied to state S gives…",["(S \\ Del) ∪ Add","(S ∪ Add) \\ Del","S ∪ Add ∪ Del","Pre ∪ Add"],"Delete first, then add. Everything not mentioned stays the same."],
+["In POP, \"demotion\" resolves a threat by…",["Ordering the threat before the producer","Ordering the threat after the consumer","Removing the causal link","Adding a new goal"],"Promotion is the other fix: move the threat after the consumer."],
+["Which is NOT a well-formed FOL formula?",["¬Father(John)","Happy(Father(John))","∀x Happy(x)","Father(John) = Bob"],"Father is a function: Father(John) is an object, which can't be negated."],
+["The frame problem is about…",["Stating everything that does NOT change when you act","Drawing the planning graph","Choosing which action to take first","Finding the most general unifier"],"Successor-state axioms solve the effect part and the frame part in one go."]
+],
+t7:[
+["Test: sensitivity 0.99, false-positive rate 0.01, prevalence 0.1%. What is P(sick | +)?",["≈ 0.09","≈ 0.99","≈ 0.50","≈ 0.01"],"0.99·0.001 / (0.99·0.001 + 0.01·0.999) ≈ 0.09. The tiny prior dominates."],
+["Exam: P(S) = 0.75, P(C|S) = 0.9, P(C|¬S) = 0.25. What is P(¬S | C)?",["≈ 0.085","≈ 0.25","≈ 0.92","≈ 0.0625"],"P(C) = 0.7375, so P(¬S|C) = 0.0625 / 0.7375 ≈ 0.085."],
+["Factories 47/32/21% with defect rates 6/3/4%. What is P(defect)?",["0.0462","0.13","0.0433","0.06"],"0.47·0.06 + 0.32·0.03 + 0.21·0.04 = 0.0282 + 0.0096 + 0.0084 = 0.0462."],
+["To show that W and S are independent you must check…",["P(w,s) = P(w)·P(s) for every assignment of values","Only P(W=1, S=1)","That P(W) = P(S)","That the joint table sums to 1"],"One matching cell isn't enough: all four combinations must factor."]
+]};
+
+// [topic, front, back]
+const FC=[
+["Search","Four parts of a search problem","Initial state, successor function, goal test, path cost"],
+["Search","Frontier (fringe)","Nodes generated but not yet expanded"],
+["Search","BFS: complete? optimal?","Complete (finite b). Optimal when all step costs are equal. Time and space O(b^(d+1))"],
+["Search","UCS orders the frontier by…","g(n), the path cost so far. Goal-test on removal"],
+["Search","DFS space","O(bm), or O(m) with backtracking. Not complete, not optimal"],
+["Search","IDS in one line","Depth-limited DFS with ℓ = 0, 1, 2, …: BFS answers with DFS memory, time O(b^d), space O(bd)"],
+["Search","Bidirectional search cost","O(b^(d/2)) each way. Needs predecessors and meeting detection"],
+["Search","Admissible heuristic","h(n) ≤ h*(n): never overestimates"],
+["Search","Consistent heuristic","h(n) ≤ c(n,n′) + h(n′) on every edge. Implies admissible; f never decreases along a path"],
+["Search","A* = ?","Best-first with f = g + h, h admissible: complete, optimal, optimally efficient"],
+["Search","A* with h = 0","UCS (and BFS if all costs are 1)"],
+["Search","Dominance","h₂ ≥ h₁ everywhere, both admissible → A* with h₂ expands no more nodes"],
+["Search","Relaxed 8-puzzle heuristics","Drop Clear(z) → Manhattan (h₂). Drop Adj too → misplaced tiles (h₁)"],
+["Search","Effective branching factor b*","N = 1 + b* + b*² + … + b*^d. Closer to 1 is better"],
+["Search","Penetrance","P = d / N (solution depth over nodes generated)"],
+["Search","Weighted A*","f = g + w·h with w > 1: faster but suboptimal"],
+["Search","MST heuristic for TSP","MST(unvisited) + current→nearest + nearest→start"],
+["Local","Three ways hill climbing gets stuck","Local maxima, plateaus, ridges"],
+["Local","Steepest ascent vs. first-choice","Steepest checks all successors and takes the best. First-choice takes the first random one that improves"],
+["Local","SA acceptance probability","p = e^(−ΔE/T) for a worse move (Metropolis)"],
+["Local","Cooling schedule","T(k+1) = α·T(k), α slightly below 1, L(k) steps per temperature"],
+["Local","Tabu search","Best neighbor even if worse, not on the tabu list. Aspiration overrides when it beats the best so far"],
+["Local","2-opt move","Remove 2 non-adjacent edges and reconnect (reverse the segment). n(n−3)/2 neighbors"],
+["Local","GA loop","Evaluate → select (roulette fᵢ/Σf) → crossover → mutate"],
+["Local","Min-conflicts","Move the most conflicted piece to its least-conflicted spot. 10⁶-queens in about 50 steps"],
+["Games","Minimax complexity","Time O(b^m), space O(bm)"],
+["Games","α and β","α = best MAX can guarantee (lower bound). β = best MIN can guarantee (upper bound). Prune when α ≥ β"],
+["Games","α-β with perfect ordering","O(b^(d/2)): twice the depth. Random: about O(b^(3d/4))"],
+["Games","Negamax","value = −NegaMax(child): evaluate from the side to move"],
+["Games","Expectimax chance node","Σ P(sᵢ)·V(sᵢ). Scale of the evaluation matters"],
+["Games","Move ordering priority","Hash move → good captures → counter-move → killers → history → quiet moves"],
+["Games","Aspiration window","Search [prev − W, prev + W]. Fail-low or fail-high → widen and search again"],
+["Games","TD error","δ = R + γV(S′) − V(S)"],
+["Logic","Valid / satisfiable / unsatisfiable","True in all / some / no interpretations"],
+["Logic","Entailment","KB ⊨ α ⇔ M(KB) ⊆ M(α) ⇔ KB ∧ ¬α is unsatisfiable"],
+["Logic","Sound vs. complete","Sound: ⊢ ⇒ ⊨ (precision). Complete: ⊨ ⇒ ⊢ (recall)"],
+["Logic","Precedence of connectives","¬, ∧, ∨, →, ↔ (highest to lowest)"],
+["Logic","CNF conversion steps","Remove ↔, remove →, push ¬ inward, distribute ∨ over ∧"],
+["Logic","Horn clause","At most one positive literal. Forward chaining is linear"],
+["Logic","Resolution rule","From γ ∨ δ and ¬δ ∨ κ infer γ ∨ κ"],
+["Logic","Modus tollens","From P → Q and ¬Q infer ¬P"],
+["Logic","Monotonic logic","Adding knowledge never removes conclusions (true for propositional logic and FOL, not probability)"],
+["FOL","∀ and ∃ pattern","∀x (Type(x) → Prop(x)) and ∃x (Type(x) ∧ Prop(x))"],
+["FOL","Skolemization","∃ → new constant, or a function of the enclosing ∀ variables. Preserves satisfiability"],
+["FOL","MGU","Most general unifier: the substitution with the fewest commitments"],
+["FOL","Occurs check","Unify(x, f(x)) fails"],
+["FOL","Decidability","Propositional: decidable. FOL entailment: semi-decidable"],
+["Planning","Frame problem","Saying what doesn't change. Solved with successor-state axioms"],
+["Planning","STRIPS update","S′ = (S \\ Del) ∪ Add, applicable if Pre ⊆ S"],
+["Planning","POP threat fixes","Demotion (threat before producer) or promotion (threat after consumer)"],
+["Planning","Least commitment","Add only the ordering constraints you need"],
+["Probability","Bayes' rule","P(H|E) = P(E|H)·P(H) / P(E)"],
+["Probability","Total probability","P(E) = Σ P(E|Hᵢ)·P(Hᵢ)"],
+["Probability","Independence","P(A,B) = P(A)·P(B) for every value assignment"],
+["Probability","Base-rate fallacy","A tiny prior can make P(H|+) small even with an accurate test"]
+];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k.startsWith('aria-'))e.setAttribute(k,String(v));else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const k of kids.flat())if(k!=null&&k!==false)e.append(k);return e};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SECS=['l1','t1','l2','t2','l3','t3','l4','t4','l5','t5','l6','t6','l7','t7','cheat'];
+const NQ=Object.values(QZ).reduce((n,a)=>n+a.length,0);
+
+/* ---------- progress state ---------- */
+const KEY='ai-guide-progress-v1';
+const S={xp:0,done:{},quiz:{},cards:{},best:0,guess:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.assign(S,o)}catch{}
+let remote=null,writing=false,again=false,tmr=0,syncMsg='Progress is saved in this browser.';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(remote){clearTimeout(tmr);tmr=setTimeout(pushRemote,700)}};
+function pushRemote(){if(writing){again=true;return}writing=true;remote.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>{writing=false;if(again){again=false;pushRemote()}})}
+function merge(o){if(!o)return;S.xp=Math.max(S.xp,o.xp||0);S.best=Math.max(S.best,o.best||0);S.guess=Math.max(S.guess,o.guess||0);
+ for(const k in o.done||{})if(o.done[k])S.done[k]=1;
+ for(const k in o.quiz||{})if(!(k in S.quiz))S.quiz[k]=o.quiz[k];
+ for(const k in o.cards||{})S.cards[k]=Math.max(S.cards[k]||0,o.cards[k])}
+(async()=>{try{
+ if(typeof claude==='undefined'||!claude.use)return;
+ const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/progress');
+ const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+ if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+ if(snap.exists)merge(snap.data());
+ remote=ref;syncMsg='Progress is saved to your Claude account, so it follows you between devices.';persist();renderAll();
+}catch{}})();
+
+/* ---------- XP, toasts, confetti ---------- */
+const LV=['Random Walker','BFS Explorer','Greedy Gambler','Admissible Apprentice','Hill Climber','Annealing Adept','α-β Pruner','Resolution Ranger','Unification Wizard','Planning Master','A*, optimally efficient'];
+const PER=110,lvl=x=>Math.min(LV.length-1,Math.floor(x/PER));
+function gain(n,why){const b=lvl(S.xp);S.xp+=n;persist();toast('+'+n+' XP · '+why);if(lvl(S.xp)>b){setTimeout(()=>toast('Level up: '+LV[lvl(S.xp)],'big'),350);confetti()}renderDash()}
+function toast(t,cls=''){const w=$('#toasts');const e=el('div',{class:'toast '+cls,text:t});w.append(e);setTimeout(()=>e.remove(),cls?3200:2000);while(w.children.length>3)w.firstChild.remove()}
+function confetti(){if(RM)return;const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
+ const cols=['#d6127e','#ff5aa8','#a8551b','#bfe3ee','#13242e','#f2c14e'];const P=Array.from({length:140},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.4}));
+ const t0=performance.now();(function f(t){x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);x.clearRect(0,0,innerWidth,innerHeight);for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(t-t0<2200)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
+
+/* ---------- dashboard ---------- */
+function stats(){const q=Object.values(S.quiz);return{done:SECS.filter(k=>S.done[k]).length,right:q.filter(v=>v===1).length,tried:q.length,cards:FC.filter((_,i)=>(S.cards[i]||0)>=2).length}}
+function renderDash(){const d=$('#dash');if(!d)return;const st=stats(),L=lvl(S.xp),into=S.xp-L*PER;
+ $('.name',d).textContent=LV[L];$('.xpbar i',d).style.width=(L===LV.length-1?100:into/PER*100)+'%';
+ $('.lvl small',d).textContent=L===LV.length-1?S.xp+' XP · top level reached':S.xp+' XP · '+(PER-into)+' to “'+LV[L+1]+'”';
+ const v=[[st.done+'/'+SECS.length,'sections marked studied'],[st.right+'/'+NQ,'quiz questions right first try'],[st.cards+'/'+FC.length,'flashcards mastered'],[S.best+'/10','best exam score']];
+ $$('.stat',d).forEach((s,i)=>{s.firstChild.textContent=v[i][0];s.lastChild.textContent=v[i][1]});
+ $('.sync',d).textContent=syncMsg;}
+function renderAll(){renderDash();$$('.donebtn').forEach(b=>b.setAttribute('aria-pressed',String(!!S.done[b.dataset.s])));$$('#nav a').forEach(a=>a.classList.toggle('ok',!!S.done[a.hash.slice(1)]));paintMap();$$('.quiz').forEach(q=>q._sync&&q._sync())}
+
+function paintMap(){$$('#ms a').forEach(a=>{const k=a.getAttribute('href').slice(1),on=!!S.done[k],sh=a.querySelector('circle,rect');if(!sh)return;
+ if(k[0]==='l'){sh.setAttribute('fill',on?'var(--mag)':'var(--bg)');const t=a.querySelector('text');if(t)t.setAttribute('fill',on?'#fff':'var(--ink)');if(t)t.style.stroke=on?'none':''}
+ else{sh.setAttribute('fill',on?'var(--sea2)':'var(--bg)');sh.setAttribute('stroke',on?'var(--mag)':'var(--ink)')}})}
+addEventListener('mapdrawn',paintMap);
+
+/* ---------- studied toggles ---------- */
+function mountDone(){$$('.sec').forEach(sec=>{const k=sec.id;const b=el('button',{class:'donebtn','data-s':k,'aria-pressed':!!S.done[k],text:'Studied'});
+ b.addEventListener('click',()=>{const on=!S.done[k];if(on){S.done[k]=1;gain(20,'section studied');if(SECS.every(s=>S.done[s])){toast('Every section studied. Go ace that exam!','big');confetti()}}else{delete S.done[k];persist()}renderAll()});
+ $('.sh',sec).append(b)})}
+
+/* ---------- section quizzes ---------- */
+function mountQuiz(sec){const qs=QZ[sec];if(!qs)return;const body=$('#'+sec+' .body');
+ const box=el('div',{class:'quiz'});const score=el('span',{class:'qscore'});const list=el('ol');
+ box.append(el('div',{class:'qhead'},el('span',{class:'kicker',text:'Checkpoint'}),el('h3',{text:'Test yourself: '+qs.length+' questions'}),score),list);
+ const msg=el('span',{class:'msg'});
+ const foot=el('div',{class:'qfoot'},el('button',{class:'btn sm',text:'Shuffle and try again',onclick:()=>build()}),msg);box.append(foot);
+ let ans={};
+ const upd=()=>{const n=Object.keys(ans).length,r=Object.values(ans).filter(Boolean).length;const fr=qs.filter((_,i)=>S.quiz[sec+':'+i]===1).length;
+  score.textContent=n?r+' / '+n+' this round':'First try: '+fr+' / '+qs.length;
+  msg.textContent=n===qs.length?(r===n?'Perfect round!':r>=n*.6?'Nice. Read the explanations for the ones you missed.':'Worth rereading this section, then try again.'):'';};
+ box._sync=upd;
+ function build(){ans={};list.textContent='';
+  shuffle(qs.map((q,i)=>[q,i])).forEach(([q,i])=>{const id=sec+':'+i;
+   const qq=el('p',{class:'qq'},q[0]);if(S.quiz[id]===1)qq.append(el('span',{class:'earned',text:'★ earned'}));
+   const ex=el('p',{class:'expl',hidden:true});const opts=el('div',{class:'opts'});
+   shuffle(q[1].map((o,j)=>[o,j])).forEach(([o,j])=>opts.append(el('button',{class:'opt','data-j':j,text:o,onclick:e=>{
+    const ok=j===0;ans[i]=ok;$$('.opt',opts).forEach(b=>{b.disabled=true;if(b.dataset.j==='0')b.classList.add('right')});if(!ok)e.currentTarget.classList.add('wrong');
+    ex.innerHTML='<b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+esc(q[2]);ex.hidden=false;
+    if(!(id in S.quiz)){S.quiz[id]=ok?1:0;if(ok)gain(10,'first-try answer');else persist()}
+    upd();if(Object.keys(ans).length===qs.length&&Object.values(ans).every(Boolean))confetti()}})));
+   list.append(el('li',{class:'qi'},qq,opts,ex))});upd()}
+ build();body.append(box)}
+
+/* ---------- flashcards ---------- */
+function flashcards(){const dlg=$('#dlg-fc');const topics=['All',...new Set(FC.map(c=>c[0]))];let topic='All',queue=[],cur=-1,flipped=false;
+ const chips=el('div',{class:'row'});const card=el('div',{class:'card',tabindex:0,role:'button','aria-label':'Flip card'});
+ const front=el('div',{class:'face front'}),back=el('div',{class:'face back'});card.append(front,back);
+ const info=el('div',{class:'boxes'});const prog=el('div',{class:'prog'},el('i'));
+ const again=el('button',{class:'btn',text:'Again  (1)'}),got=el('button',{class:'btn pri',text:'Got it  (2)'});
+ dlg.querySelector('.dlg').append(chips,prog,el('div',{class:'card3d'},card),el('div',{class:'row',style:'justify-content:space-between'},info,el('div',{class:'row'},again,got)));
+ topics.forEach(t=>chips.append(el('button',{class:'chip','aria-pressed':t===topic,text:t,onclick:e=>{topic=t;$$('.chip',chips).forEach(c=>c.setAttribute('aria-pressed',String(c===e.currentTarget)));deal()}})));
+ const pool=()=>FC.map((c,i)=>i).filter(i=>topic==='All'||FC[i][0]===topic);
+ function deal(){const p=pool();queue=shuffle(p).sort((a,b)=>(S.cards[a]||0)-(S.cards[b]||0));next()}
+ function show(){const c=FC[cur];flipped=false;card.classList.remove('flip');
+  front.innerHTML='<small>'+esc(c[0])+'</small><div class="t">'+esc(c[1])+'</div><div class="hint">Click or press Space to flip</div>';
+  back.innerHTML='<small>'+esc(c[0])+'</small><div class="b">'+esc(c[2])+'</div>';
+  const p=pool(),m=p.filter(i=>(S.cards[i]||0)>=2).length;info.innerHTML='Mastered <b>'+m+'</b> of '+p.length+' · this card: '+['new','seen once','mastered','mastered'][Math.min(3,S.cards[cur]||0)];$('i',prog).style.width=(m/p.length*100)+'%'}
+ function next(){if(!queue.length)deal();cur=queue.shift();show()}
+ const flip=()=>{flipped=!flipped;card.classList.toggle('flip',flipped)};
+ card.addEventListener('click',flip);
+ function rate(ok){const b=S.cards[cur]||0;if(ok){S.cards[cur]=Math.min(3,b+1);if(b<2&&b+1>=2)gain(3,'card mastered');else persist();}else{S.cards[cur]=0;persist();queue.splice(Math.min(3,queue.length),0,cur)}renderDash();next()}
+ again.onclick=()=>rate(false);got.onclick=()=>rate(true);
+ dlg.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key===' '&&e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();flip()}else if(e.key==='1')rate(false);else if(e.key==='2')rate(true)});
+ return()=>{deal();dlg.showModal();card.focus()}}
+
+/* ---------- exam challenge ---------- */
+function exam(){const dlg=$('#dlg-ex'),box=dlg.querySelector('.body2');let Q=[],k=0,right=0,wrong=[],timer=0,left=0,timed=true;
+ function start(){Q=shuffle(Object.entries(QZ).flatMap(([s,qs])=>qs.map((q,i)=>[s,q,i]))).slice(0,10);k=0;right=0;wrong=[];ask()}
+ function intro(){clearInterval(timer);box.innerHTML='';const tg=el('input',{type:'checkbox',checked:timed,onchange:e=>timed=e.target.checked});
+  box.append(el('p',{html:'10 random questions from the whole course. <b>+5 XP</b> for each one you get right. Your best: <b>'+S.best+'/10</b>.'}),
+   el('label',{class:'row',style:'margin:12px 0 18px;font-weight:700'},tg,'30 seconds per question'),
+   el('button',{class:'btn pri',text:'Start',onclick:start}))}
+ function ask(){clearInterval(timer);const[s,q,i]=Q[k];box.innerHTML='';
+  const t=el('span',{class:'timer'});const head=el('div',{class:'row',style:'justify-content:space-between'},el('span',{class:'kicker',text:'Question '+(k+1)+' of 10 · from '+(s[0]==='l'?'Lecture ':'Tutorial ')+s.slice(1)}),timed?t:null);
+  const pr=el('div',{class:'prog'},el('i',{style:'width:'+(k/10*100)+'%'}));
+  const opts=el('div',{class:'opts'});const ex=el('p',{class:'expl',hidden:true});const nx=el('button',{class:'btn pri',hidden:true,text:k<9?'Next question':'See results',onclick:()=>{k++;k<10?ask():end()}});
+  const done=(j,btn)=>{clearInterval(timer);const ok=j===0;$$('.opt',opts).forEach(b=>{b.disabled=true;if(b.dataset.j==='0')b.classList.add('right')});if(btn&&!ok)btn.classList.add('wrong');
+   if(ok){right++;gain(5,'exam answer')}else wrong.push([q,j<0?'(time ran out)':q[1][j]]);ex.innerHTML='<b>'+(ok?'Correct. ':j<0?'Time’s up. ':'Not quite. ')+'</b>'+esc(q[2]);ex.hidden=false;nx.hidden=false;nx.focus()};
+  shuffle(q[1].map((o,j)=>[o,j])).forEach(([o,j])=>opts.append(el('button',{class:'opt','data-j':j,text:o,onclick:e=>done(j,e.currentTarget)})));
+  box.append(head,pr,el('p',{class:'qq',style:'font-size:18px',text:q[0]}),opts,ex,el('div',{class:'row',style:'margin-top:14px'},nx));
+  if(timed){left=30;t.textContent='0:30';timer=setInterval(()=>{left--;t.textContent='0:'+String(left).padStart(2,'0');t.classList.toggle('low',left<=10);if(left<=0)done(-1)},1000)}
+  $('.opt',opts).focus()}
+ function end(){clearInterval(timer);const nb=right>S.best;if(nb){S.best=right;persist();renderDash()}box.innerHTML='';
+  box.append(el('p',{class:'kicker',text:'Result'}),el('p',{class:'bigscore',text:right+'/10'}),el('p',{text:right===10?'Flawless. A* would be proud.':right>=8?'Excellent: exam ready.':right>=5?'Solid. Review the misses below.':'Keep going: revisit those sections and try again.'}),nb?el('p',{html:'<b>New personal best!</b>'}):null);
+  if(wrong.length){const ul=el('ul',{class:'review'});wrong.forEach(([q,a])=>ul.append(el('li',{html:'<b>'+esc(q[0])+'</b><br>You said: '+esc(a)+'<br>Answer: <b>'+esc(q[1][0])+'</b>. '+esc(q[2])})));box.append(el('h3',{text:'Review'}),ul)}
+  box.append(el('div',{class:'row',style:'margin-top:16px'},el('button',{class:'btn pri',text:'New exam',onclick:start}),el('button',{class:'btn',text:'Close',onclick:()=>dlg.close()})));
+  if(right>=8)confetti()}
+ dlg.addEventListener('close',()=>clearInterval(timer));
+ return()=>{intro();dlg.showModal()}}
+
+/* ---------- export / import ---------- */
+const imp=el('input',{type:'file',accept:'application/json,.json',hidden:true,onchange:async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||!('xp'in o))throw 0;merge(o);persist();renderAll();toast('Progress imported','big')}catch{toast('That file isn\u2019t a progress export')}}});
+function exportP(){const blob=new Blob([JSON.stringify(Object.assign({app:'intro-ai-study-guide',exported:new Date().toISOString()},S),null,1)],{type:'application/json'});
+ const a=el('a',{href:URL.createObjectURL(blob),download:'ai-study-progress-'+new Date().toISOString().slice(0,10)+'.json'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Progress file downloaded')}
+/* ---------- mount ---------- */
+function mountCore(){
+ const top=$('.band.top .wrap');const map=$('#map');
+ const dash=el('section',{class:'dash',id:'dash','aria-label':'Your study progress'},
+  el('div',{class:'lvl'},el('span',{class:'kicker',text:'Your rank'}),el('p',{class:'name'}),el('div',{class:'xpbar'},el('i')),el('small')),
+  el('div',{class:'stats'},...[0,1,2,3].map(()=>el('div',{class:'stat'},el('b'),el('span')))),
+  el('div',{class:'acts'},el('button',{class:'btn pri',id:'go-fc',text:'Flashcards'}),el('button',{class:'btn',id:'go-ex',text:'Exam challenge'}),el('div',{class:'row'},el('button',{class:'btn sm',text:'Export progress',onclick:exportP}),el('button',{class:'btn sm',text:'Import',onclick:()=>imp.click()}))),
+  el('p',{class:'sync'}),
+  el('div',{class:'labs-jump'},el('span',{class:'kicker',text:'Labs'}),...LABS.map(([id,name])=>el('a',{href:'#'+id,text:name}))));
+ top.insertBefore(dash,map);
+ document.body.append(imp,el('div',{id:'toasts','aria-live':'polite'}),el('canvas',{id:'confetti','aria-hidden':'true'}));
+ const mk=(id,title)=>{const d=el('dialog',{id,'aria-label':title},el('div',{class:'dlg'},el('header',{},el('h2',{text:title}),el('button',{class:'btn sm x',text:'Close',onclick:()=>d.close()})),id==='dlg-ex'?el('div',{class:'body2'}):null));document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});return d};
+ mk('dlg-fc','Flashcards');mk('dlg-ex','Exam challenge');
+ $('#go-fc').onclick=flashcards();$('#go-ex').onclick=exam();
+ mountDone();mountLabs();Object.keys(QZ).forEach(mountQuiz);renderAll();}
+
+const LABS=[['lab-search','Search race'],['lab-8p','8-puzzle and A*'],['lab-sa','Simulated annealing'],['lab-ab','α-β pruning'],['lab-logic','Truth tables'],['lab-bayes','Bayes’ rule']];
+let probe;const col=v=>{if(!probe){probe=el('span',{style:'display:none'});document.body.append(probe)}probe.style.color='var('+v+')';return getComputedStyle(probe).color};
+const alpha=(c,a)=>c.replace(/^rgb\(([^)]+)\)$/,'rgba($1, '+a+')');
+const seg=(items,cur,on)=>{const s=el('div',{class:'seg',role:'group'});items.forEach(([v,t])=>s.append(el('button',{type:'button','aria-pressed':v===cur,text:t,onclick:e=>{$$('button',s).forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));on(v)}})));return s};
+const labBox=(id,title,intro)=>el('div',{class:'lab',id},el('span',{class:'kicker',text:'Lab'}),el('h3',{text:title}),el('p',{text:intro}));
+const fitCanvas=(cv,w,h)=>{const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x};
+
+/* ================= Search race ================= */
+function labSearch(){
+ const box=labBox('lab-search','Search race: BFS, DFS, UCS, Greedy, A*','Draw walls and mud (mud costs 5 to enter, normal cells cost 1), pick an algorithm and watch it explore. Then race all five on the same grid.');
+ const C=25,R=15,N=C*R;let grid=new Uint8Array(N),start=2+7*C,goal=22+7*C,alg='astar',tool='wall',run=null,raf=0,spd=3;
+ const NAMES={bfs:'BFS',dfs:'DFS',ucs:'UCS',greedy:'Greedy best-first',astar:'A*'};
+ const cost=v=>grid[v]===2?5:1,H=i=>Math.abs(i%C-goal%C)+Math.abs((i/C|0)-(goal/C|0));
+ const nbr=u=>{const x=u%C,y=u/C|0,r=[];if(y>0)r.push(u-C);if(x<C-1)r.push(u+1);if(y<R-1)r.push(u+C);if(x>0)r.push(u-1);return r.filter(v=>grid[v]!==1)};
+ function make(a){const st={closed:new Uint8Array(N),front:new Uint8Array(N),par:new Int32Array(N).fill(-1),g:new Float64Array(N).fill(Infinity),n:0,done:false,path:null,cost:0};
+  let F,ord=0;const pri=v=>a==='ucs'?[st.g[v],0]:a==='greedy'?[H(v),0]:[st.g[v]+H(v),H(v)];
+  st.g[start]=0;st.front[start]=1;F=a==='bfs'?[start]:a==='dfs'?[[start,-1]]:[[...pri(start),start,ord++]];
+  const fin=u=>{st.done=true;if(u!=null){const p=[];for(let v=u;v>=0;v=st.par[v])p.unshift(v);st.path=p;st.cost=st.g[u]}};
+  st.step=()=>{if(st.done)return;let u;
+   if(a==='bfs'){if(!F.length)return fin(null);u=F.shift()}
+   else if(a==='dfs'){while(F.length){const[v,p]=F.pop();if(st.closed[v])continue;u=v;if(p>=0){st.par[v]=p;st.g[v]=st.g[p]+cost(v)}break}if(u===undefined)return fin(null)}
+   else{while(F.length){let bi=0;for(let i=1;i<F.length;i++){const x=F[i],y=F[bi];if(x[0]<y[0]||x[0]===y[0]&&(x[1]<y[1]||x[1]===y[1]&&x[3]<y[3]))bi=i}const it=F.splice(bi,1)[0];if(st.closed[it[2]])continue;u=it[2];break}if(u===undefined)return fin(null)}
+   st.front[u]=0;st.closed[u]=1;st.n++;if(u===goal)return fin(u);
+   const ns=nbr(u).filter(v=>!st.closed[v]);
+   if(a==='bfs'){for(const v of ns)if(!st.front[v]){st.par[v]=u;st.g[v]=st.g[u]+cost(v);st.front[v]=1;F.push(v)}}
+   else if(a==='dfs'){for(let i=ns.length-1;i>=0;i--){st.front[ns[i]]=1;F.push([ns[i],u])}}
+   else for(const v of ns){const ng=st.g[u]+cost(v);if(ng<st.g[v]){st.g[v]=ng;st.par[v]=u;st.front[v]=1;F.push([...pri(v),v,ord++])}}};
+  return st}
+ const cv=el('canvas',{role:'img','aria-label':'Search grid. Drag to draw walls or mud.'});let ctx,cs=20;
+ function draw(){const w=cv.parentNode?cv.parentNode.clientWidth:0;cs=Math.max(10,Math.floor(w/C));ctx=fitCanvas(cv,cs*C,cs*R);cv.style.width=cs*C+'px';
+  const bg=col('--bg'),ink=col('--ink'),br=col('--brown'),mag=col('--mag'),sea=col('--sea2'),rule=col('--rule');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,cs*C,cs*R);
+  for(let i=0;i<N;i++){const x=i%C*cs,y=(i/C|0)*cs;
+   if(run&&run.closed[i]){ctx.fillStyle=sea;ctx.fillRect(x,y,cs,cs)}else if(run&&run.front[i]){ctx.fillStyle=alpha(mag,.28);ctx.fillRect(x,y,cs,cs)}
+   if(grid[i]===2){ctx.fillStyle=alpha(br,.45);ctx.fillRect(x,y,cs,cs);ctx.fillStyle=br;for(const[dx,dy]of[[.3,.3],[.7,.55],[.35,.75]]){ctx.beginPath();ctx.arc(x+dx*cs,y+dy*cs,cs*.07,0,7);ctx.fill()}}
+   if(grid[i]===1){ctx.fillStyle=ink;ctx.fillRect(x,y,cs,cs)}}
+  ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=C;i++){ctx.moveTo(i*cs+.5,0);ctx.lineTo(i*cs+.5,R*cs)}for(let j=0;j<=R;j++){ctx.moveTo(0,j*cs+.5);ctx.lineTo(C*cs,j*cs+.5)}ctx.stroke();
+  const ctr=i=>[(i%C+.5)*cs,((i/C|0)+.5)*cs];
+  if(run&&run.path){ctx.strokeStyle=mag;ctx.lineWidth=cs*.32;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();run.path.forEach((v,k)=>{const[x,y]=ctr(v);k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+  const mark=(i,t,fill)=>{const[x,y]=ctr(i);ctx.beginPath();ctx.arc(x,y,cs*.44,0,7);ctx.fillStyle=fill?mag:bg;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=fill?mag:ink;ctx.stroke();ctx.fillStyle=fill?'#fff':ink;ctx.font='800 '+Math.round(cs*.5)+'px Overpass,system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y+1)};
+  mark(start,'S',1);mark(goal,'G',0)}
+ const out=el('p',{class:'out',text:'Press Run to start.'});const race=el('div',{class:'scroll'});
+ const report=()=>{if(!run)return;out.innerHTML='<b>'+NAMES[alg]+'</b>: expanded <b>'+run.n+'</b> cells'+(run.done?(run.path?' · path <b>'+(run.path.length-1)+'</b> steps, cost <b>'+run.cost+'</b>':' · no path exists'):'…')};
+ function go(){cancelAnimationFrame(raf);run=make(alg);race.textContent='';const per=[1,2,4,8,20,60][spd];
+  const tick=()=>{for(let i=0;i<per&&!run.done;i++)run.step();draw();report();if(!run.done)raf=requestAnimationFrame(tick)};tick()}
+ function raceAll(){cancelAnimationFrame(raf);const rows=Object.keys(NAMES).map(a=>{const s=make(a);while(!s.done)s.step();return[a,s]});
+  const best=Math.min(...rows.map(([,s])=>s.path?s.cost:Infinity));
+  if(best===Infinity){race.innerHTML='<p class="out">No path exists: open a gap in the walls.</p>';return}
+  race.innerHTML='<table><thead><tr><th>Algorithm</th><th>Cells expanded</th><th>Steps</th><th>Path cost</th><th>Cheapest?</th></tr></thead><tbody>'+rows.map(([a,s])=>'<tr'+(a==='astar'?' class="best"':'')+'><td>'+NAMES[a]+'</td><td>'+s.n+'</td><td>'+(s.path.length-1)+'</td><td>'+s.cost+'</td><td>'+(s.cost===best?'✓ yes':'✗ no')+'</td></tr>').join('')+'</tbody></table><p class="out">UCS and A* always find the cheapest path. A* usually expands far fewer cells, because the Manhattan heuristic is admissible and points toward G. BFS counts steps, not cost, so it walks straight through mud.</p>';
+  run=rows.find(r=>r[0]===alg)[1];draw();report()}
+ function preset(p){cancelAnimationFrame(raf);run=null;grid.fill(0);start=2+7*C;goal=22+7*C;race.textContent='';
+  if(p==='mud'){for(let x=10;x<=14;x++)for(let y=0;y<R-2;y++)grid[x+y*C]=2}
+  else if(p==='trap'){for(let y=3;y<=11;y++)grid[16+y*C]=1;for(let x=9;x<=16;x++){grid[x+3*C]=1;grid[x+11*C]=1}}
+  else if(p==='maze'){for(let t=0;t<40;t++){grid.fill(0);for(let i=0;i<N;i++){const r=Math.random();grid[i]=r<.28?1:r<.36?2:0}grid[start]=grid[goal]=0;const s=make('bfs');while(!s.done)s.step();if(s.path)break}}
+  out.textContent='Press Run to start.';draw()}
+ let paint=null;const cellAt=e=>{const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);return x>=0&&y>=0&&x<C&&y<R?x+y*C:-1};
+ const apply=i=>{if(i<0||i===start||i===goal&&tool!=='start')return;if(tool==='start'){if(grid[i]!==1&&i!==goal)start=i}else if(tool==='goal'){if(grid[i]!==1&&i!==start)goal=i}else grid[i]=paint};
+ cv.addEventListener('pointerdown',e=>{const i=cellAt(e);if(i<0)return;cv.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);run=null;race.textContent='';
+  paint=tool==='wall'?(grid[i]===1?0:1):tool==='mud'?(grid[i]===2?0:2):0;apply(i);draw();out.textContent='Grid edited. Press Run.'});
+ cv.addEventListener('pointermove',e=>{if(paint===null||!e.buttons)return;apply(cellAt(e));draw()});
+ cv.addEventListener('pointerup',()=>paint=null);
+ const sp=el('input',{type:'range',min:0,max:5,value:spd,'aria-label':'Animation speed',oninput:e=>spd=+e.target.value});
+ box.append(
+  el('div',{class:'ctl'},el('span',{class:'kicker',text:'Algorithm'}),seg(Object.entries(NAMES).map(([k,v])=>[k,k==='greedy'?'Greedy':v]),alg,v=>{alg=v;if(run)go()})),
+  el('div',{class:'ctl'},el('span',{class:'kicker',text:'Draw'}),seg([['wall','Wall'],['mud','Mud'],['erase','Erase'],['start','Move S'],['goal','Move G']],tool,v=>tool=v),
+   el('span',{class:'kicker',text:'Grid'}),el('div',{class:'row'},el('button',{class:'chip',text:'Mud wall',onclick:()=>preset('mud')}),el('button',{class:'chip',text:'Greedy trap',onclick:()=>preset('trap')}),el('button',{class:'chip',text:'Random maze',onclick:()=>preset('maze')}),el('button',{class:'chip',text:'Empty',onclick:()=>preset('empty')}))),
+  el('div',{class:'scroll'},cv),
+  el('div',{class:'ctl'},el('button',{class:'btn pri',text:'Run',onclick:go}),el('button',{class:'btn',text:'Race all five',onclick:raceAll}),el('label',{class:'inl'},'Speed',sp)),
+  out,race,
+  el('div',{class:'legend',html:'<span><i class="sw" style="background:var(--sea2)"></i>expanded</span><span><i class="sw" style="background:color-mix(in srgb,var(--mag) 28%,transparent)"></i>frontier</span><span><i class="sw" style="background:color-mix(in srgb,var(--brown) 45%,transparent)"></i>mud (cost 5)</span><span><i class="sw" style="background:var(--mag)"></i>path</span>'}));
+ preset('mud');new ResizeObserver(()=>draw()).observe(box);return box}
+
+/* ================= 8-puzzle ================= */
+class Heap{constructor(lt){this.a=[];this.lt=lt}get size(){return this.a.length}
+ push(x){const a=this.a;a.push(x);let i=a.length-1;while(i){const p=(i-1)>>1;if(!this.lt(a[i],a[p]))break;[a[i],a[p]]=[a[p],a[i]];i=p}}
+ pop(){const a=this.a,top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&this.lt(a[l],a[m]))m=l;if(r<a.length&&this.lt(a[r],a[m]))m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m}}return top}}
+const NB8=[[1,3],[0,2,4],[1,5],[0,4,6],[1,3,5,7],[2,4,8],[3,7],[4,6,8],[5,7]];
+const h8=(s,w)=>{if(!w)return 0;let n=0;for(let i=0;i<9;i++){const v=s.charCodeAt(i)-48;if(!v)continue;if(w===1){if(v!==i+1)n++}else n+=Math.abs((v-1)%3-i%3)+Math.abs(((v-1)/3|0)-(i/3|0))}return n};
+function solve8(start,w){const t0=performance.now(),G='123456780',gb=new Map([[start,0]]),par=new Map([[start,null]]),closed=new Set();
+ const hp=new Heap((x,y)=>x[0]<y[0]||x[0]===y[0]&&x[1]<y[1]);const h0=h8(start,w);hp.push([h0,h0,0,start]);let n=0;
+ while(hp.size){const[,,g,u]=hp.pop();if(closed.has(u))continue;closed.add(u);n++;
+  if(u===G){const p=[];for(let v=u;v!==null;v=par.get(v))p.unshift(v);return{n,len:g,path:p,ms:performance.now()-t0}}
+  const b=u.indexOf('0');for(const j of NB8[b]){const a=u.split('');a[b]=a[j];a[j]='0';const v=a.join(''),ng=g+1;if(ng<(gb.has(v)?gb.get(v):Infinity)){gb.set(v,ng);par.set(v,u);const hv=h8(v,w);hp.push([ng+hv,hv,ng,v])}}}
+ return{n,len:null,ms:performance.now()-t0}}
+function lab8(){
+ const box=labBox('lab-8p','8-puzzle: heuristics head to head','Slide tiles by clicking them. Watch the two classic heuristics change, then let A* solve it with h = 0, misplaced tiles and Manhattan distance, and compare how much work each does.');
+ let s='123456780',sol=null,anim=0,scrambled=false;
+ const board=el('div',{class:'board',role:'group','aria-label':'8-puzzle board'});const cells=[...Array(9)].map((_,i)=>el('button',{class:'tile',onclick:()=>tap(i)}));board.append(...cells);
+ const m=[0,1,2].map(()=>el('div',{class:'stat'},el('b'),el('span')));const par=el('p',{class:'out'});const res=el('div',{class:'scroll'});const say=el('p',{class:'say'});
+ const inv=st=>{const a=[...st].filter(c=>c!=='0').map(Number);let c=0;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[i]>a[j])c++;return c};
+ function render(){[...s].forEach((c,i)=>{const b=cells[i];b.textContent=c==='0'?'':c;b.className='tile'+(c==='0'?' blank':'')+(c!=='0'&&+c===i+1?' home':'');b.setAttribute('aria-label',c==='0'?'blank':'tile '+c);b.tabIndex=c==='0'?-1:0});
+  const v=[[h8(s,1),'h₁: misplaced tiles'],[h8(s,2),'h₂: Manhattan distance'],[inv(s),'inversions']];m.forEach((x,i)=>{x.firstChild.textContent=v[i][0];x.lastChild.textContent=v[i][1]});
+  const ok=inv(s)%2===0;par.innerHTML=ok?'Inversions are <b>even</b>: solvable (for this goal, blank last).':'Inversions are <b>odd</b>: <b>unsolvable</b>. This board lives in the other half of the 9! arrangements, so no sequence of moves reaches the goal.';
+  solveBtn.disabled=!ok||s==='123456780'}
+ function tap(i){if(anim)return;const b=s.indexOf('0');if(!NB8[b].includes(i))return;const a=s.split('');a[b]=a[i];a[i]='0';s=a.join('');res.textContent='';render();
+  if(s==='123456780'&&scrambled){scrambled=false;say.textContent='You solved it by hand!';gain(10,'solved the 8-puzzle')}}
+ function shuffleSolvable(k){let b=8,prev=-1,a='123456780'.split('');for(let t=0;t<k;t++){const opts=NB8[b].filter(j=>j!==prev);const j=opts[Math.random()*opts.length|0];a[b]=a[j];a[j]='0';prev=b;b=j}s=a.join('');scrambled=true;res.textContent='';say.textContent='Scrambled with '+k+' random moves. Can you beat A*?';render()}
+ function randomAny(){s=shuffle([...'012345678']).join('');scrambled=inv(s)%2===0;res.textContent='';say.textContent='A completely random arrangement: a coin flip whether it is solvable. Check the inversion count.';render()}
+ const solveBtn=el('button',{class:'btn pri',text:'Solve with A*',onclick:()=>{if(anim)return;say.textContent='Solving three times…';solveBtn.disabled=true;
+  setTimeout(()=>{const r=[0,1,2].map(w=>solve8(s,w));sol=r[2].path;const nm=['h = 0 (that is UCS)','h₁: misplaced tiles','h₂: Manhattan'];
+   res.innerHTML='<table class="num"><thead><tr><th>Heuristic</th><th>Moves</th><th>Nodes expanded</th></tr></thead><tbody>'+r.map((x,i)=>'<tr'+(i===2?' class="best"':'')+'><td>'+nm[i]+'</td><td>'+x.len+'</td><td>'+x.n.toLocaleString()+'</td></tr>').join('')+'</tbody></table>';
+   say.textContent='All three find a '+r[2].len+'-move solution, because all three are admissible. h₂ dominates h₁ (h₂ ≥ h₁ everywhere), so it expands the fewest nodes: '+(r[0].n/Math.max(1,r[2].n)).toFixed(0)+'× fewer than h = 0.';
+   play.disabled=false;solveBtn.disabled=false},30)}});
+ const play=el('button',{class:'btn',text:'Play solution',disabled:true,onclick:()=>{if(!sol||anim)return;let k=0;play.disabled=true;anim=setInterval(()=>{s=sol[k++];render();if(k>=sol.length){clearInterval(anim);anim=0;scrambled=false}},RM?60:320)}});
+ box.append(el('div',{class:'pz'},board,el('div',{class:'pzinfo'},el('div',{class:'meters'},...m),par)),
+  el('div',{class:'ctl'},el('button',{class:'btn',text:'Scramble (solvable)',onclick:()=>{if(!anim)shuffleSolvable(30)}}),el('button',{class:'btn',text:'Random arrangement',onclick:()=>{if(!anim)randomAny()}}),el('button',{class:'btn',text:'Reset',onclick:()=>{if(anim)return;s='123456780';scrambled=false;res.textContent='';say.textContent='';render()}}),solveBtn,play),
+  res,say);
+ shuffleSolvable(22);return box}
+
+/* ================= Simulated annealing ================= */
+function labSA(){
+ const box=labBox('lab-sa','Simulated annealing vs. hill climbing','Minimize f(x) = x² + 4·sin 3x on [−3, 3], the function from the lecture. Hill climbing from x = 1.5 gets stuck in a local minimum. Annealing sometimes accepts uphill moves and can escape.');
+ const f=x=>x*x+4*Math.sin(3*x),X0=-3,X1=3;let gx=0,gf=Infinity;for(let x=X0;x<=X1;x+=.0005)if(f(x)<gf){gf=f(x);gx=x}
+ let x=1.5,T=0,trail=[],raf=0,mode='',acc=0,steps=0,best=Infinity;
+ const cv=el('canvas',{role:'img','aria-label':'Plot of f(x) with the current search position'});const out=el('p',{class:'out'});
+ const xs=el('input',{type:'range',min:-3,max:3,step:.1,value:1.5,oninput:e=>{stop();x=+e.target.value;trail=[];T=0;mode='';draw();info()},'aria-label':'Start x'});
+ const ts=el('input',{type:'range',min:.5,max:20,step:.5,value:8,'aria-label':'Starting temperature'});const tl=el('b',{text:'8'});ts.oninput=()=>tl.textContent=ts.value;
+ function draw(){const W=Math.max(280,cv.parentNode.clientWidth),Hh=240;const c=fitCanvas(cv,W,Hh);const ink=col('--ink'),soft=col('--soft'),mag=col('--mag'),rule=col('--rule'),br=col('--brown');
+  const lo=-5,hi=11,px=v=>30+(v-X0)/(X1-X0)*(W-44),py=v=>12+(hi-v)/(hi-lo)*(Hh-36);
+  c.strokeStyle=rule;c.lineWidth=1;c.beginPath();c.moveTo(30,py(0));c.lineTo(W-14,py(0));c.stroke();
+  c.fillStyle=soft;c.font='12px Overpass,system-ui';c.textAlign='center';for(let v=-3;v<=3;v++)c.fillText(v,px(v),Hh-6);
+  c.strokeStyle=ink;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=300;i++){const v=X0+i/300*(X1-X0);i?c.lineTo(px(v),py(f(v))):c.moveTo(px(v),py(f(v)))}c.stroke();
+  c.fillStyle=br;c.beginPath();c.arc(px(gx),py(gf),4,0,7);c.fill();c.textAlign='left';c.fillText('global min',px(gx)+8,py(gf)+14);
+  trail.forEach((t,i)=>{c.fillStyle=alpha(mag,(i+1)/trail.length*.35);c.beginPath();c.arc(px(t),py(f(t)),4,0,7);c.fill()});
+  c.fillStyle=mag;c.beginPath();c.arc(px(x),py(f(x)),8,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}
+ const info=()=>{out.innerHTML=(mode?'<b>'+mode+'</b> · ':'')+'x = <b>'+x.toFixed(2)+'</b>, f(x) = <b>'+f(x).toFixed(2)+'</b>'+(mode==='Annealing'?' · T = <b>'+T.toFixed(2)+'</b> · uphill moves accepted: <b>'+acc+'</b>':'')+' · steps: '+steps};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ const finish=()=>{stop();const g=Math.abs(f(x)-gf)<.05;out.innerHTML+='<br>'+(g?'Reached the <b>global minimum</b> (f ≈ '+gf.toFixed(2)+').':'Stuck in a <b>local minimum</b>. The global minimum is f ≈ '+gf.toFixed(2)+' at x ≈ '+gx.toFixed(2)+'.');if(g&&mode==='Annealing'){toast('Escaped the local minimum!')}};
+ function hc(){stop();mode='Hill climbing';x=+xs.value;trail=[];steps=0;const d=.04;const tick=()=>{const a=f(x-d),b=f(x+d),c0=f(x);if(Math.min(a,b)>=c0||x<=X0||x>=X1){draw();info();return finish()}x=Math.min(X1,Math.max(X0,a<b?x-d:x+d));steps++;trail.push(x);if(trail.length>40)trail.shift();draw();info();raf=requestAnimationFrame(tick)};tick()}
+ function sa(){stop();mode='Annealing';x=+xs.value;T=+ts.value;trail=[];acc=0;steps=0;const tick=()=>{for(let k=0;k<3;k++){const nx=Math.min(X1,Math.max(X0,x+(Math.random()*2-1)*.6)),dE=f(nx)-f(x);if(dE<=0||Math.random()<Math.exp(-dE/T)){if(dE>0)acc++;x=nx}T*=.985;steps++}
+   trail.push(x);if(trail.length>40)trail.shift();draw();info();if(T<.03){let d=.01;for(let g=0;g<2000&&(f(x-d)<f(x)||f(x+d)<f(x));g++)x=Math.min(X1,Math.max(X0,f(x-d)<f(x+d)?x-d:x+d));draw();info();return finish()}raf=requestAnimationFrame(tick)};tick()}
+ // acceptance calculator
+ const de=el('input',{type:'range',min:0,max:10,step:.1,value:5.9,'aria-label':'ΔE'}),tt=el('input',{type:'range',min:.1,max:20,step:.1,value:5,'aria-label':'Temperature'});
+ const pout=el('p',{class:'out'}),bar=el('div',{class:'xpbar',style:'max-width:420px'},el('i'));const roll=el('p',{class:'out'});
+ const calc=()=>{const p=Math.exp(-de.value/tt.value);pout.innerHTML='ΔE = <b>'+(+de.value).toFixed(1)+'</b>, T = <b>'+(+tt.value).toFixed(1)+'</b> → p = e<sup>−ΔE/T</sup> = <b>'+p.toFixed(3)+'</b>';$('i',bar).style.width=p*100+'%';roll.textContent='';return p};
+ de.oninput=tt.oninput=calc;
+ box.append(el('div',{class:'ctl'},el('label',{class:'inl'},'Start x',xs),el('label',{class:'inl'},'Starting T',ts,tl)),cv,out,
+  el('div',{class:'ctl'},el('button',{class:'btn',text:'Hill climb',onclick:hc}),el('button',{class:'btn pri',text:'Anneal',onclick:sa}),el('span',{class:'out',style:'margin:0;color:var(--soft)',text:'Annealing is random: run it a few times, and try a low starting T.'})),
+  el('h3',{text:'Should I accept this worse move?'}),
+  el('div',{class:'ctl'},el('label',{class:'inl'},'ΔE (how much worse)',de),el('label',{class:'inl'},'Temperature T',tt),el('button',{class:'chip',text:'Lecture example',onclick:()=>{de.value=5.9;tt.value=5;calc()}})),pout,bar,
+  el('div',{class:'ctl'},el('button',{class:'btn',text:'Roll the dice',onclick:()=>{const p=calc(),r=Math.random();roll.innerHTML='random r = <b>'+r.toFixed(3)+'</b> '+(r<p?'&lt; p, so <b>accept</b> the worse move.':'≥ p, so <b>reject</b> it.')}})),roll);
+ calc();new ResizeObserver(()=>draw()).observe(box);info();return box}
+
+/* ================= alpha-beta ================= */
+function labAB(){
+ const box=labBox('lab-ab','α-β pruning, step by step','A random game tree: ▲ is MAX, ▽ is MIN, squares are leaves. Guess the root’s minimax value first, then step through α-β and watch whole subtrees get cut off.');
+ let b=3,order='gen',base,tree,trace=[],k=0,timer=0,guessed=false;
+ const mk=(d,ix)=>d===3?{d,v:1+Math.random()*15|0}:{d,max:d%2===0,kids:[...Array(b)].map(()=>mk(d+1))};
+ const mm=n=>n.kids?(n.max?Math.max:Math.min)(...n.kids.map(mm)):n.v;
+ const clone=(n,o)=>n.kids?{d:n.d,max:n.max,kids:(o==='gen'?n.kids:n.kids.slice().sort((x,y)=>{const a=mm(x),c=mm(y);return (o==='best')===n.max?c-a:a-c})).map(c=>clone(c,o))}:{d:n.d,v:n.v};
+ function build(){tree=clone(base,order);let id=0,leaf=0;const walk=n=>{n.id=id++;if(!n.kids)n.li=leaf++;else n.kids.forEach(walk)};walk(tree);
+  trace=[];const ab=(n,a,bt)=>{trace.push({t:'visit',n,a,b:bt});if(!n.kids){trace.push({t:'val',n,v:n.v});return n.v}let v=n.max?-Infinity:Infinity;
+   for(let i=0;i<n.kids.length;i++){const cv=ab(n.kids[i],a,bt);if(n.max){v=Math.max(v,cv);a=Math.max(a,v)}else{v=Math.min(v,cv);bt=Math.min(bt,v)}trace.push({t:'ab',n,a,b:bt,v});
+    if(a>=bt&&i<n.kids.length-1){trace.push({t:'prune',n,kids:n.kids.slice(i+1),a,b:bt});break}}
+   trace.push({t:'val',n,v});return v};ab(tree,-Infinity,Infinity);k=0;render()}
+ const svgW=()=>b===3?1000:620;
+ const fmt=v=>v===Infinity?'∞':v===-Infinity?'−∞':v;
+ const svg=el('div',{class:'abwrap'});const say=el('p',{class:'say'});const stat=el('p',{class:'out'});
+ function state(){const S={};const all=[];const walk=n=>{all.push(n);S[n.id]={st:0};n.kids&&n.kids.forEach(walk)};walk(tree);const pe=new Set();let cur=null,last=null;
+  for(let i=0;i<k;i++){const e=trace[i];last=e;cur=e.n;const s=S[e.n.id];
+   if(e.t==='visit'){s.st=1;s.a=e.a;s.b=e.b}else if(e.t==='ab'){s.a=e.a;s.b=e.b;s.v=e.v}else if(e.t==='val'){s.v=e.v;s.st=2}
+   else if(e.t==='prune'){e.kids.forEach(c=>{pe.add(c.id);const w=n=>{S[n.id].st=3;n.kids&&n.kids.forEach(w)};w(c)})}}
+  return{S,all,pe,cur,last}}
+ function render(){const{S,pe,cur,last}=state();const W=svgW(),L=b**3,gap=(W-40)/L,Y=d=>34+d*92,H=Y(3)+40;
+  const pos=n=>n.kids?(pos(n.kids[0])+pos(n.kids[n.kids.length-1]))/2:20+gap*(n.li+.5);
+  let o='';const walkE=n=>{if(!n.kids)return;const x=pos(n);n.kids.forEach(c=>{const pr=pe.has(c.id)||S[c.id].st===3;o+='<line x1="'+x+'" y1="'+Y(n.d)+'" x2="'+pos(c)+'" y2="'+Y(c.d)+'" stroke="'+(pr?'var(--soft)':S[c.id].st?'var(--ink)':'var(--rule)')+'" stroke-width="'+(S[c.id].st&&!pr?2.2:1.5)+'"'+(pr?' stroke-dasharray="4 5" opacity=".55"':'')+'/>';if(pe.has(c.id)){const mx=(x+pos(c))/2,my=(Y(n.d)+Y(c.d))/2;o+='<text x="'+mx+'" y="'+(my+5)+'" text-anchor="middle" font-size="16" fill="var(--mag)">✂</text>'}walkE(c)})};walkE(tree);
+  const walkN=n=>{const s=S[n.id],x=pos(n),y=Y(n.d),isCur=cur===n,op=s.st===3?' opacity=".3"':'';const strk=isCur?'var(--mag)':s.st?'var(--ink)':'var(--soft)',sw=isCur?4:2;
+   const fill=s.st===2?'var(--sea2)':'var(--bg)';
+   if(!n.kids){o+='<g'+op+'><rect x="'+(x-Math.min(15,gap/2-2))+'" y="'+(y-15)+'" width="'+Math.min(30,gap-4)+'" height="30" rx="5" fill="'+fill+'" stroke="'+strk+'" stroke-width="'+sw+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+(s.st?'var(--ink)':'var(--soft)')+'">'+n.v+'</text></g>'}
+   else{const r=21,pts=n.max?[[x,y-r],[x+r*1.05,y+r*.75],[x-r*1.05,y+r*.75]]:[[x,y+r],[x+r*1.05,y-r*.75],[x-r*1.05,y-r*.75]];
+    o+='<g'+op+'><polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+strk+'" stroke-width="'+sw+'" stroke-linejoin="round"/><text x="'+x+'" y="'+(y+(n.max?9:2))+'" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">'+(s.v!==undefined&&Math.abs(s.v)!==Infinity?s.v:'')+'</text>';
+    if(s.st)o+='<text x="'+(x+(n.d===0?30:26))+'" y="'+(y-6)+'" font-size="12" font-weight="700" fill="var(--brown)">α '+fmt(s.a)+'</text><text x="'+(x+(n.d===0?30:26))+'" y="'+(y+9)+'" font-size="12" font-weight="700" fill="var(--brown)">β '+fmt(s.b)+'</text>';o+='</g>'}
+   n.kids&&n.kids.forEach(walkN)};walkN(tree);
+  svg.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Game tree for alpha-beta pruning">'+o+'</svg>';
+  const leaves=trace.slice(0,k).filter(e=>e.t==='val'&&!e.n.kids).length,tot=b**3;
+  stat.innerHTML='Leaves evaluated: <b>'+leaves+'</b> of '+tot+(k>=trace.length?' · root value <b>'+mm(tree)+'</b> · pruned <b>'+(tot-leaves)+'</b> leaves ('+Math.round((tot-leaves)/tot*100)+'%)':'')+' · step '+k+' of '+trace.length;
+  const kind=n=>!n.kids?'leaf':n.max?'MAX node':'MIN node';
+  say.innerHTML=!last?'Press <b>Step</b> to begin at the root with α = −∞, β = +∞.':last.t==='visit'?'Enter '+kind(last.n)+(last.n.kids?' with α = '+fmt(last.a)+', β = '+fmt(last.b)+'.':'.'):last.t==='val'?(last.n.kids?kind(last.n)+' is finished: its value is <b>'+last.v+'</b>, passed up to its parent.':'Leaf value <b>'+last.v+'</b>.'):last.t==='ab'?(last.n.max?'MAX updates α to '+fmt(last.a)+' (best so far: '+fmt(last.v)+').':'MIN updates β to '+fmt(last.b)+' (best so far: '+fmt(last.v)+').'):'<b>Prune!</b> α ('+fmt(last.a)+') ≥ β ('+fmt(last.b)+'), so the '+last.kids.length+' remaining '+(last.kids.length>1?'children are':'child is')+' skipped: '+(last.n.max?'MIN above would never allow this line.':'MAX above already has something better.');
+  back.disabled=k===0;step.disabled=k>=trace.length;playB.textContent=timer?'Pause':'Play'}
+ const back=el('button',{class:'btn',text:'Back',onclick:()=>{pause();if(k>0){k--;render()}}});
+ const step=el('button',{class:'btn pri',text:'Step',onclick:()=>{pause();if(k<trace.length){k++;render()}}});
+ const pause=()=>{clearInterval(timer);timer=0};
+ const playB=el('button',{class:'btn',text:'Play',onclick:()=>{if(timer){pause();render();return}if(k>=trace.length)k=0;timer=setInterval(()=>{k++;render();if(k>=trace.length){pause();render()}},RM?150:450);render()}});
+ const gin=el('input',{type:'number','aria-label':'Your guess for the root value',placeholder:'?'});const gout=el('span',{class:'out',style:'margin:0'});
+ const fresh=()=>{pause();base=mk(0);guessed=false;gout.textContent='';gin.value='';build()};
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Branching'}),seg([[2,'b = 2'],[3,'b = 3']],b,v=>{b=v;fresh()}),el('span',{class:'kicker',text:'Child order'}),seg([['gen','As generated'],['best','Best first'],['worst','Worst first']],order,v=>{order=v;pause();build()}),el('button',{class:'btn sm',text:'New tree',onclick:fresh})),
+  el('div',{class:'ctl'},el('label',{class:'inl'},'Your guess for the root',gin),el('button',{class:'btn sm',text:'Check',onclick:()=>{const g=+gin.value;if(gin.value==='')return;const r=mm(tree);if(g===r){gout.innerHTML='<b>Correct!</b>';if(!guessed){guessed=true;gain(10,'minimax guess')}}else gout.innerHTML='Not '+g+'. Hint: compute bottom-up, max at ▲ and min at ▽.'}}),gout),
+  svg,el('div',{class:'ctl'},back,step,playB),stat,say,
+  el('p',{class:'legend',text:'Try “Best first” vs. “Worst first” on the same tree: with best-first ordering α-β approaches O(b^(d/2)), and with worst-first it prunes nothing.'}));
+ fresh();return box}
+
+/* ================= Truth tables / entailment ================= */
+function parseF(src){const toks=[],re=/\s*(<->|<=>|↔|->|=>|→|[~!¬]|&|∧|\||∨|\(|\)|[A-Za-z][A-Za-z0-9_]*)\s*/y;src=src.trim();let p=0;
+ while(p<src.length){re.lastIndex=p;const m=re.exec(src);if(!m)throw Error('I don’t understand “'+src.slice(p).trim()[0]+'”');toks.push({'<=>':'<->','↔':'<->','=>':'->','→':'->','!':'~','¬':'~','∧':'&','∨':'|'}[m[1]]||m[1]);p=re.lastIndex}
+ if(!toks.length)throw Error('Empty formula');let i=0;const pk=()=>toks[i];
+ const iff=()=>{let a=imp();while(pk()==='<->'){i++;a={op:'iff',a,b:imp()}}return a},imp=()=>{const a=or();if(pk()==='->'){i++;return{op:'imp',a,b:imp()}}return a},
+  or=()=>{let a=and();while(pk()==='|'){i++;a={op:'or',a,b:and()}}return a},and=()=>{let a=not();while(pk()==='&'){i++;a={op:'and',a,b:not()}}return a},
+  not=()=>{if(pk()==='~'){i++;return{op:'not',a:not()}}return atom()},
+  atom=()=>{const t=pk();if(t==='('){i++;const e=iff();if(pk()!==')')throw Error('Missing “)”');i++;return e}if(t&&/^[A-Za-z]/.test(t)){i++;return{op:'var',n:t}}throw Error(t?'Unexpected “'+t+'”':'The formula ends too early')};
+ const e=iff();if(i<toks.length)throw Error('Unexpected “'+toks[i]+'”');return e}
+const evF=(e,v)=>{switch(e.op){case'var':return v[e.n];case'not':return!evF(e.a,v);case'and':return evF(e.a,v)&&evF(e.b,v);case'or':return evF(e.a,v)||evF(e.b,v);case'imp':return!evF(e.a,v)||evF(e.b,v);default:return evF(e.a,v)===evF(e.b,v)}};
+const varsF=(e,s=new Set())=>{if(e.op==='var')s.add(e.n);else{varsF(e.a,s);e.b&&varsF(e.b,s)}return s};
+const showF=(e,top=1)=>{if(e.op==='var')return e.n;if(e.op==='not')return'¬'+showF(e.a,0);const s=showF(e.a,0)+' '+{and:'∧',or:'∨',imp:'→',iff:'↔'}[e.op]+' '+showF(e.b,0);return top?s:'('+s+')'};
+function labLogic(){
+ const box=labBox('lab-logic','Truth tables and entailment','Type a knowledge base (one formula per line) and a query. The lab builds the truth table and checks whether KB ⊨ α, which holds when every row where the KB is true also makes α true. Type ~ & | -> <-> or use the buttons.');
+ box.classList.add('lg');
+ const kb=el('textarea',{rows:4,spellcheck:'false','aria-label':'Knowledge base, one formula per line'}),q=el('input',{type:'text',spellcheck:'false','aria-label':'Query α'});let last=kb;[kb,q].forEach(x=>x.addEventListener('focus',()=>last=x));
+ const outp=el('div');let only=false;
+ const ins=t=>{const a=last.selectionStart,b=last.selectionEnd;last.setRangeText(t,a,b,'end');last.focus()};
+ const P={'Tutorial 5, Q1':['~(A & ~B) | ~(~C & ~D)\n~(D | B)\nE -> (~D -> (~C & A))','~E'],'Wumpus: no pit in [1,2]':['B11 <-> (P12 | P21)\n~B11','~P12'],'Modus ponens':['P -> Q\nP','Q'],'Affirming the consequent (fallacy)':['P -> Q\nQ','P'],'Modus tollens':['P -> Q\n~Q','~P'],'Is P ∨ ¬P valid?':['','P | ~P'],'Resolution step':['A | B\n~B | C','A | C']};
+ function check(){let fs,qa;outp.textContent='';try{fs=kb.value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>[s,parseF(s)]);qa=parseF(q.value)}catch(e){outp.append(el('div',{class:'verdict err',text:e.message+'. Use letters for symbols and ~ & | -> <-> ( ).'}));return}
+  const V=[...new Set([...fs.flatMap(f=>[...varsF(f[1])]),...varsF(qa)])].sort();if(V.length>12){outp.append(el('div',{class:'verdict err',text:'That is '+V.length+' symbols (2^'+V.length+' rows). Keep it to 12 or fewer.'}));return}
+  const rows=[];let kbT=0,cm=null,qt=0;for(let m=0;m<1<<V.length;m++){const env={};V.forEach((x,i)=>env[x]=!!(m>>(V.length-1-i)&1));const fv=fs.map(f=>evF(f[1],env)),kv=fv.every(Boolean),av=evF(qa,env);if(kv)kbT++;if(av)qt++;if(kv&&!av&&cm===null)cm=m;rows.push([env,fv,kv,av])}
+  const n=rows.length;let v;
+  if(!fs.length)v=qt===n?['yes','α is valid: true in all '+n+' rows. A tautology.']:qt?['yes','α is satisfiable (true in '+qt+' of '+n+' rows) but not valid.']:['no','α is unsatisfiable: false in every row.'];
+  else if(!kbT)v=['no','The KB is unsatisfiable (no row makes it true), so it entails everything, vacuously.'];
+  else if(cm===null)v=['yes','KB ⊨ α ✓  In all '+kbT+' rows where the KB is true, α is true as well.'];
+  else{const r=rows[cm][0];v=['no','KB ⊭ α ✗  Counter-model: '+V.map(x=>x+' = '+(r[x]?'T':'F')).join(', ')+' makes the KB true but α false.']}
+  outp.append(el('div',{class:'verdict '+v[0],text:v[1]}));
+  const big=V.length>6,show=rows.filter(r=>!(only||big)||r[2]||!fs.length);
+  const tg=el('label',{class:'inl',style:'margin:4px 0 10px'},el('input',{type:'checkbox',checked:only||big,disabled:big,onchange:e=>{only=e.target.checked;check()}}),'Show only rows where the KB is true'+(big?' (forced: more than 6 symbols)':''));if(fs.length)outp.append(tg);
+  const th=[...V,...fs.map(f=>showF(f[1])),...(fs.length?['KB']:[]),'α: '+showF(qa)];
+  const tb=show.slice(0,512).map(([env,fv,kv,av],i)=>{const cls=fs.length&&kv?(av?'kb':'cm'):'';const c=b=>'<td class="'+(b?'T':'F')+'">'+(b?'T':'F')+'</td>';return'<tr class="'+cls+'">'+V.map(x=>c(env[x])).join('')+fv.map(c).join('')+(fs.length?c(kv):'')+c(av)+'</tr>'}).join('');
+  outp.append(el('div',{class:'ttwrap',html:'<table class="tt"><thead><tr>'+th.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+tb+'</tbody></table>'}));
+  if(fs.length)outp.append(el('p',{class:'legend',html:'<span><i class="sw" style="background:color-mix(in srgb,#1d8a4e 30%,transparent)"></i>KB true and α true</span><span><i class="sw" style="background:color-mix(in srgb,var(--mag) 45%,transparent)"></i>counter-model: KB true, α false</span>'}))}
+ const pre=el('div',{class:'row'});Object.entries(P).forEach(([n,[a,b]])=>pre.append(el('button',{class:'chip',text:n,onclick:()=>{kb.value=a;q.value=b;check()}})));
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Try'}),pre),
+  el('div',{class:'two'},el('div',{},el('label',{text:'Knowledge base (KB)'}),kb),el('div',{},el('label',{text:'Query α'}),q)),
+  el('div',{class:'ctl'},...['¬','∧','∨','→','↔','(',')'].map(t=>el('button',{class:'chip mono',text:t,'aria-label':'Insert '+t,onclick:()=>ins(t)})),el('button',{class:'btn pri',text:'Check',onclick:check})),outp);
+ kb.value=P['Tutorial 5, Q1'][0];q.value='~E';check();return box}
+
+/* ================= Bayes ================= */
+function labBayes(){
+ const box=labBox('lab-bayes','Bayes’ rule with 1,000 people','Move the sliders and watch the dots. Each dot is one person. Filled dots have the evidence (for example a positive test): magenta ones really have H, brown ones are false alarms.');
+ let lab={h:'sick',e:'test positive',pop:'people'};
+ const lo=Math.log10(.001),hi=Math.log10(.9);
+ const ps=el('input',{type:'range',min:0,max:1000,'aria-label':'Prior P(H)'}),ss=el('input',{type:'range',min:0,max:100,step:1,'aria-label':'P(E given H)'}),fs=el('input',{type:'range',min:0,max:100,step:.5,'aria-label':'P(E given not H)'});
+ const pl=el('b'),sl=el('b'),fl=el('b');const dots=el('div',{class:'dots','aria-hidden':'true'});for(let i=0;i<1000;i++)dots.append(el('i'));const out=el('div',{class:'out'});const big=el('p',{class:'bigscore'});
+ const prior=()=>10**(lo+ps.value/1000*(hi-lo)),setPrior=p=>ps.value=Math.round((Math.log10(p)-lo)/(hi-lo)*1000);
+ const pct=x=>x>=.1?(x*100).toFixed(0)+'%':x>=.01?(x*100).toFixed(1)+'%':(x*100).toFixed(2)+'%';
+ function upd(){const p=prior(),s=ss.value/100,f=fs.value/100;pl.textContent=pct(p);sl.textContent=pct(s);fl.textContent=pct(f);
+  const nH=Math.round(1000*p),tp=Math.round(1000*p*s),fn=nH-tp,fp=Math.round(1000*(1-p)*f);
+  [...dots.children].forEach((d,i)=>d.className=i<tp?'tp':i<nH?'fn':i<nH+fp?'fp':'');
+  const pe=s*p+f*(1-p),post=pe?s*p/pe:0;big.textContent=pct(post);
+  out.innerHTML='<p style="margin:0 0 6px"><b>P(H | E)</b>, the chance someone who '+esc(lab.e)+' is really '+esc(lab.h)+'</p>'+
+   '<p class="mono" style="margin:0 0 10px;font-size:14px">= P(E|H)·P(H) / [P(E|H)·P(H) + P(E|¬H)·P(¬H)]<br>= '+s.toFixed(2)+'·'+p.toPrecision(3)+' / ('+s.toFixed(2)+'·'+p.toPrecision(3)+' + '+f.toFixed(3)+'·'+(1-p).toPrecision(3)+') = '+post.toFixed(3)+'</p>'+
+   '<p style="margin:0">Out of 1,000 '+esc(lab.pop)+', about <b>'+(tp+fp)+'</b> '+esc(lab.e)+'. Only <b>'+tp+'</b> of them are really '+esc(lab.h)+(tp+fp?' ('+pct(tp/(tp+fp))+' on the dots).':'.')+'</p>'}
+ [ps,ss,fs].forEach(x=>x.oninput=upd);
+ const setP=(o)=>{lab=o;setPrior(o.p);ss.value=o.s*100;fs.value=o.f*100;$$('[data-l]',box).forEach(e=>e.textContent=o[e.dataset.l]);upd()};
+ const PRE={'Medical test (Q4)':{h:'sick',e:'test positive',pop:'people',p:.001,s:.99,f:.01},'Exam guessing (Q2)':{h:'students who didn’t study',e:'answer correctly',pop:'students',p:.25,s:.25,f:.9},'Rarer disease, better test':{h:'sick',e:'test positive',pop:'people',p:.01,s:.95,f:.02}};
+ const pre=el('div',{class:'row'});Object.entries(PRE).forEach(([n,o])=>pre.append(el('button',{class:'chip',text:n,onclick:()=>setP(o)})));
+ const lbl=(k,t)=>el('span',{},t[0],el('span',{'data-l':k}),t[1]);
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Scenario'}),pre),
+  el('div',{class:'ctl'},el('label',{class:'inl'},'Prior P(H)',ps,pl),el('label',{class:'inl'},'P(E | H)',ss,sl),el('label',{class:'inl'},'P(E | ¬H)',fs,fl)),
+  el('p',{class:'legend',html:'H = <span data-l="h"></span> · E = <span data-l="e"></span>'}),
+  el('div',{class:'pz'},dots,el('div',{class:'pzinfo'},el('span',{class:'kicker',text:'Posterior'}),big,out)),
+  el('p',{class:'legend',html:'<span><i class="sw" style="background:var(--mag)"></i>H and E (true positive)</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--mag)"></i>H, no E (missed)</span><span><i class="sw" style="background:var(--brown)"></i>E without H (false alarm)</span>'}));
+ setP(PRE['Medical test (Q4)']);return box}
+
+function mountLabs(){const put=(sec,node)=>{const b=$('#'+sec+' .body');if(b)b.append(node)};
+ put('l2',labSearch());put('l3',lab8());put('l4',labSA());put('l5',labAB());put('l6',labLogic());put('t7',labBayes())}
+
+mountCore();
+</script>
+</body>
+</html>
