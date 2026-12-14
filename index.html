@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23d6127e%22/%3E%3Cpath%20d%3D%22M8%2050%20C20%2040%2026%2056%2036%2046%20S50%2038%2056%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fbfbf2%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2244%22%20r%3D%225%22%20fill%3D%22%23fbfbf2%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2228%22%20fill%3D%22%23fbfbf2%22%3EAI%3C/text%3E%3C/svg%3E">
 <title>Intro to AI Study Guide</title>
-<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering seven lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, and probability. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and six hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, and a Bayes rule dot grid. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
+<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and eight hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, simulated annealing vs. hill climbing, step-by-step alpha-beta pruning, a truth-table entailment checker, a Bayes rule dot grid, a full-joint inference table and a naive Bayes spam filter. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -246,9 +246,9 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 <body>
 <div class="band top"><div class="wrap">
 <h1>Intro to AI study guide</h1>
-<p class="lede">All seven lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and six labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
-<p class="meta">Follows Russell &amp; Norvig. Tutorials run about a week behind the lectures: Tutorial 4 practises Lecture 5's game trees, and Tutorial 7 (probability) has no lecture yet. Brown boxes mark places where the slides look wrong or where an answer was reconstructed.</p>
-<div class="fig" id="map" role="img" aria-label="Route map of the course: lectures 1 to 4 on search, lecture 5 on games, lectures 6 and 7 on logic and planning, each with its tutorial below"><svg id="ms"></svg></div>
+<p class="lede">All eight lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and eight labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
+<p class="meta">Follows Russell &amp; Norvig. Tutorials run about a week behind the lectures: Tutorial 4 practises Lecture 5's game trees, and Tutorial 7 (probability) comes before Lecture 8 covers it. Brown boxes mark places where the slides look wrong or where an answer was reconstructed.</p>
+<div class="fig" id="map" role="img" aria-label="Route map of the course: lectures 1 to 4 on search, lecture 5 on games, lectures 6 and 7 on logic and planning, lecture 8 on uncertainty, with tutorials below lectures 1 to 7"><svg id="ms"></svg></div>
 </div></div>
 <div class="bar"><div class="wrap">
 <nav class="scroll" id="nav" aria-label="Sections"></nav>
@@ -1369,6 +1369,228 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 <li><strong>x = 0.15, y = 0.45.</strong>
 </li></ul>
 </div></section>
+<section id="l8" class="sec lec"><header class="sh"><span class="badge">L8</span><div><p class="kind">Lecture 8</p><h2>Quantifying uncertainty (R&amp;N ch. 12)</h2></div></header><div class="body">
+<h3>Acting under uncertainty (12.1)</h3>
+<ul>
+<li><strong>Why the world is uncertain:</strong>
+<ul>
+<li>partial observability (noisy sensors, hidden facts)
+</li><li>uncertain outcomes (an action can have several results, other agents can intervene)
+</li><li>incomplete models (you can't list every exception)
+</li></ul>
+</li>
+<li>A sensor reading is <strong>evidence</strong> about the hidden state, not proof of it. Example: a ghost-finding sensor at distance 3 says yellow 50% of the time but green 30% and red 5%.
+</li>
+<li><strong>Logic is too rigid for diagnosis:</strong>
+<ul>
+<li>Toothache ⇒ Cavity fails, because gum disease can also cause pain.
+</li><li>Cavity ⇒ Toothache fails, because some cavities don't hurt.
+</li><li>Probability summarizes this uncertainty instead.
+</li></ul>
+</li>
+<li><strong>Truth describes the world; probability describes what the agent knows.</strong> A proposition is true or false, but the agent can still give it 0.7.
+</li>
+<li><strong>Qualification problem:</strong> a plan like "leave 90 minutes early" works only if there is no breakdown, no accident, no road closure… and you can never list every condition.
+</li>
+<li><strong>Maximum expected utility (MEU):</strong>
+<ul>
+<li><strong>EU(a | e) = Σₛ P(s | a, e)·U(s)</strong>
+</li><li>choose <strong>a* = argmaxₐ EU(a | e)</strong>
+</li><li>The safest plan is not always the best one: utility weighs the value of each outcome too.
+</li></ul>
+</li>
+<li><strong>Taxi example:</strong>
+<ul>
+<li>With a missed-flight penalty of −500, A₉₀ is best: 0.97·100 + 0.03·(−500) = <strong>82</strong>.
+</li><li>With a penalty of −1500, A₁₈₀ wins (67.1 vs. 52).
+</li><li>Changing the utilities, not the probabilities, changed the decision.
+</li></ul>
+</li>
+<li><strong>Decision-theoretic agent:</strong> percept → update belief state → predict outcomes → pick the action with maximum EU → act → repeat.
+</li></ul>
+<h3>Basic probability notation (12.2)</h3>
+<ul>
+<li><strong>Sample space</strong> Ω = all possible worlds (two dice: 36 worlds, each 1/36). 0 ≤ P(ω) ≤ 1 and Σ P(ω) = 1.
+</li>
+<li>An <strong>event</strong> is a set of worlds: P(Total = 11) = P({(5,6), (6,5)}) = <strong>1/18</strong>.
+</li>
+<li><strong>Disjoint vs. independent:</strong>
+<ul>
+<li>Disjoint events can't happen together: P(A ∩ B) = 0.
+</li><li>Independent events: P(A ∩ B) = P(A)·P(B).
+</li><li>Two events with positive probability <strong>cannot be both</strong>.
+</li></ul>
+</li>
+<li>A <strong>partition</strong> is a set of parts that don't overlap and together cover Ω, so their probabilities sum to 1.
+</li>
+<li><strong>Prior vs. posterior:</strong> P(cavity) = 0.2 before the evidence; P(cavity | toothache) = 0.6 after it.
+</li>
+<li><strong>Conditioning = restrict, then renormalize:</strong>
+<ul>
+<li><strong>P(A | B) = P(A ∩ B) / P(B)</strong>, for P(B) &gt; 0.
+</li><li>Dice: P(doubles | Die₁ = 5) = 1/6.
+</li><li>Pets: P(cat | dog) = 2/5, but P(dog | cat) = 2/6. Same overlap, different denominator.
+</li></ul>
+</li>
+<li>Conditioning is <strong>not implication</strong>: new evidence can change a conditional probability completely. P(cavity | toothache ∧ ¬cavity) = 0.
+</li>
+<li><strong>Product rule:</strong> P(A, B) = P(A)·P(B | A).
+</li>
+<li><strong>Chain rule:</strong> P(A, B, C) = P(A)·P(B | A)·P(C | A, B). Neither needs independence.
+</li>
+<li><strong>Notation:</strong>
+<ul>
+<li>Uppercase = a variable; lowercase = a value.
+</li><li><strong>P(Cavity)</strong> (bold) is a whole distribution, e.g. P(Weather) = ⟨0.6, 0.1, 0.29, 0.01⟩.
+</li><li>P(cavity) is a single number.
+</li></ul>
+</li>
+<li><strong>Free parameters:</strong>
+<ul>
+<li>A variable with N values has N − 1 free parameters (normalization fixes the last one).
+</li><li>A full joint over n Boolean variables has <strong>2ⁿ − 1</strong>.
+</li></ul>
+</li>
+<li><strong>Addition rule:</strong>
+<ul>
+<li>in general: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+</li><li>disjoint: just add
+</li><li>independent: subtract P(A)·P(B)
+</li></ul>
+</li>
+<li><strong>Total probability:</strong> P(Y) = Σ_z P(Y | z)·P(z). Dental example: 0.2·0.6 + 0.8·0.1 = 0.2.
+</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Example</th><th>Sums to</th><th>Free parameters (Boolean C, T)</th></tr></thead><tbody><tr><td>Marginal P(C)</td><td>⟨0.2, 0.8⟩</td><td>1</td><td>1</td></tr><tr><td>Conditional (CPT) P(C | T)</td><td>rows ⟨0.6, 0.4⟩ and ⟨0.1, 0.9⟩</td><td>each <strong>row</strong> to 1 (whole table to 2)</td><td>2</td></tr><tr><td>Joint P(C, T)</td><td>0.12, 0.08, 0.08, 0.72</td><td>1</td><td>3</td></tr></tbody></table></div>
+<ul>
+<li><strong>Coherence:</strong> beliefs must obey the axioms.
+<ul>
+<li>Example of an inconsistent agent: P(a) = 0.4, P(b) = 0.3, P(a ∧ b) = 0, P(a ∨ b) = 0.8. The union should be 0.7.
+</li><li><strong>Dutch book:</strong> an opponent can place bets against such an agent that win money whatever happens (here the agent pays $21 and gets back at most $20).
+</li></ul>
+</li>
+<li><strong>Continuous variables</strong> use a density, where probability is the area under the curve. For Uniform(18, 26), P(18 ≤ X ≤ 22) = 0.5, and any single point has probability 0.
+</li></ul>
+<h3>Inference with the full joint distribution (12.3)</h3>
+<p>The dental full joint (Cavity, Toothache, Catch):</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>toothache, catch</th><th>toothache, ¬catch</th><th>¬toothache, catch</th><th>¬toothache, ¬catch</th></tr></thead><tbody><tr><td><strong>cavity</strong></td><td>0.108</td><td>0.012</td><td>0.072</td><td>0.008</td></tr><tr><td><strong>¬cavity</strong></td><td>0.016</td><td>0.064</td><td>0.144</td><td>0.576</td></tr></tbody></table></div>
+<ul>
+<li><strong>Event query:</strong> add up the worlds where it holds. P(cavity ∨ toothache) = <strong>0.28</strong> (6 cells).
+</li>
+<li><strong>Marginalization</strong> (sum out): P(cavity) = 0.108 + 0.012 + 0.072 + 0.008 = <strong>0.2</strong>.
+</li>
+<li><strong>Conditioning:</strong> P(cavity | toothache) = (0.108 + 0.012) / 0.2 = <strong>0.6</strong>.
+</li>
+<li><strong>Normalization trick:</strong> compute the unnormalized weights ⟨0.12, 0.08⟩, then multiply by α = 1/Z = 1/0.2, giving ⟨0.6, 0.4⟩.
+</li>
+<li><strong>General procedure:</strong> P(X | e) = α Σ_y P(X, e, y). Fix the evidence e, sum out the hidden variables y, then normalize.
+</li>
+<li><strong>Exercise:</strong> P(Cavity | catch) = α⟨0.18, 0.16⟩ ≈ <strong>⟨0.529, 0.471⟩</strong>.
+</li>
+<li><strong>It doesn't scale:</strong> n Boolean variables need 2ⁿ worlds (20 variables → about a million).
+</li></ul>
+<h3>Independence (12.4)</h3>
+<ul>
+<li><strong>X and Y are independent if P(x, y) = P(x)·P(y) for every pair of values.</strong> Checking one pair is not enough.
+</li>
+<li>Cavity and Toothache are <strong>dependent</strong>: P(toothache) = 0.2, but P(toothache | cavity) = 0.6.
+</li>
+<li><strong>Factoring:</strong> if Weather is independent of the dental variables, P(D, Weather) = P(D)·P(Weather). That stores 8 + 4 = 12 numbers instead of 32.
+</li>
+<li><strong>n fully independent Boolean variables need only n parameters</strong> (20 instead of 1,048,575).
+</li>
+<li>An irrelevant independent variable cancels out: P(cavity | toothache, cloud) = P(cavity | toothache) = 0.6.
+</li></ul>
+<h3>Bayes' rule and its use (12.5)</h3>
+<ul>
+<li><strong>P(H | E) = P(E | H)·P(H) / P(E)</strong>, i.e. posterior = likelihood × prior / evidence.
+<ul>
+<li>It is derived by writing P(H, E) in two ways.
+</li><li>P(effect | cause) ≠ P(cause | effect).
+</li></ul>
+</li>
+<li><strong>Meningitis:</strong>
+<ul>
+<li>P(S | M) = 0.7, P(M) = 1/50,000, P(S) = 0.01, so <strong>P(M | S) = 0.0014 (0.14%)</strong>.
+</li><li>Out of 500,000 patients, 10 have meningitis and 5,000 have a stiff neck, but only 7 have both.
+</li></ul>
+</li>
+<li><strong>When P(E) is unknown, normalize:</strong> P(H | E) = w₁ / (w₁ + w₂), with w₁ = P(E | H)P(H) and w₂ = P(E | ¬H)P(¬H).
+</li>
+<li><strong>Why model the causal direction:</strong> the likelihood P(S | M) stays fixed, so you can reuse it with a new prior. During an outbreak where P(M) = 1/5,000, P(M | S) ≈ 1.38%.
+</li>
+<li><strong>Three cards (red/red, red/black, black/black):</strong> you see a red face. Then P(hidden face is black) = <strong>1/3</strong>, not ½.
+<ul>
+<li>Weights: red/red 1/3·1 = 1/3, mixed 1/3·½ = 1/6, black/black 0.
+</li><li>P(mixed | red) = (1/6) / (1/2) = 1/3.
+</li></ul>
+</li>
+<li><strong>Monty Hall:</strong> switching wins <strong>2/3</strong> of the time.
+</li>
+<li><strong>Bayes with background evidence:</strong> P(Y | X, e) = P(X | Y, e)·P(Y | e) / P(X | e).
+<ul>
+<li>Dental: cavity goes 20% → 60% (toothache) → <strong>87.1%</strong> (toothache + catch).
+</li><li>The previous posterior becomes the new prior.
+</li></ul>
+</li>
+<li><strong>Conditional independence:</strong>
+<ul>
+<li>Toothache and Catch are dependent on their own: P(catch) = 0.34, but P(catch | toothache) = 0.62.
+</li><li>Given Cavity they become independent: <strong>P(T, K | C) = P(T | C)·P(K | C)</strong>.
+</li><li>So P(C | t, k) = α·P(C)·P(t | C)·P(k | C), with weights cavity 0.2·0.6·0.9 = 0.108 and ¬cavity 0.8·0.1·0.2 = 0.016. That gives <strong>0.871</strong>, the same as the full joint.
+</li></ul>
+</li>
+<li><strong>Model size:</strong> one Boolean cause with n conditionally independent Boolean effects needs <strong>1 + 2n</strong> parameters instead of 2ⁿ⁺¹ − 1 (n = 10: 21 vs. 2,047).
+</li>
+<li><strong>Number game:</strong> a narrower hypothesis that fits the data gets more weight.
+<ul>
+<li>One example, 60: "multiples of 10" gets 5/6 ≈ 83%, against "even numbers".
+</li><li>Examples 10, 30, 60, 80: the likelihood ratio is (50/10)⁴ = 625, so 99.84%.
+</li></ul>
+</li>
+<li><strong>Gaussian update:</strong>
+<ul>
+<li>prior N(20, 2²) + reading 25 with noise σ = 1 → posterior mean = (20/4 + 25/1)/(1/4 + 1) = <strong>24</strong>, σ ≈ 0.89
+</li><li>each value is weighted by its precision (1/variance)
+</li></ul>
+</li></ul>
+<h3>Naive Bayes (12.6)</h3>
+<ul>
+<li><strong>Model:</strong> P(C, X₁, …, Xₘ) = P(C)·∏ᵢ P(Xᵢ | C). "Naive" means it assumes the features are independent <strong>given the class</strong>.
+</li>
+<li><strong>Prediction:</strong> w(c) = P(c)·∏ᵢ P(xᵢ | c), normalize, and pick the largest. It costs O(K·m) for K classes and m features.
+</li>
+<li><strong>Training (MLE):</strong>
+<ul>
+<li>P(c) = N(c) / N
+</li><li>θᵢc = N_ic / N(c), the fraction of class-c documents that contain word i
+</li></ul>
+</li>
+<li><strong>Laplace (add-one) smoothing:</strong> θᵢc = (N_ic + 1) / (N(c) + 2). It stops a single unseen word from making the whole score 0.
+</li>
+<li><strong>Bernoulli text features:</strong> an <strong>absent</strong> word also counts, with factor 1 − θᵢc.
+<ul>
+<li><strong>Missing ≠ false:</strong> an unobserved feature is summed out; an observed absence multiplies in its likelihood.
+</li><li>P(cavity | toothache) = 0.6, but P(cavity | toothache, ¬catch) ≈ 0.158.
+</li></ul>
+</li>
+<li><strong>Spam example</strong> (16 emails, words free / win / meeting, smoothed):
+</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>P(c)</th><th>P(free)</th><th>P(win)</th><th>P(meeting)</th></tr></thead><tbody><tr><td>Spam</td><td>0.5</td><td>0.8</td><td>0.6</td><td>0.2</td></tr><tr><td>Legitimate</td><td>0.5</td><td>0.2</td><td>0.1</td><td>0.8</td></tr></tbody></table></div>
+<ul>
+<li>For "Win a free prize", x = (1, 1, 0):
+<ul>
+<li>Spam: 0.5·0.8·0.6·0.8 = <strong>0.192</strong>
+</li><li>Legitimate: 0.5·0.2·0.1·0.2 = <strong>0.002</strong>
+</li><li>P(spam | x) = 0.192 / 0.194 ≈ <strong>98.97%</strong>
+</li></ul>
+</li>
+<li><strong>Overconfidence:</strong> correlated features get counted twice. A duplicated 0.8-vs-0.2 signal gives 94% instead of the correct 80%.
+<ul>
+<li>Naive Bayes is good at <strong>ranking</strong> (spam filtering, language identification, document classification).
+</li><li>Be careful when the <strong>probabilities themselves</strong> matter (medical, cost-sensitive decisions).
+</li></ul>
+</li></ul>
+</div></section>
 <section id="cheat" class="sec cheat"><header class="sh"><span class="badge">★</span><div><p class="kind">Revision</p><h2>Last-minute cheat sheet</h2></div></header><div class="body">
 <ul>
 <li><strong>BFS</strong> gives the fewest steps, <strong>UCS</strong> the lowest cost, <strong>IDS</strong> BFS results with DFS memory, and <strong>DFS</strong> uses little memory but is neither complete nor optimal.
@@ -1394,39 +1616,47 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 <li><strong>STRIPS:</strong> S′ = (S \ Del) ∪ Add. POP threats are fixed by demotion (before the producer) or promotion (after the consumer).
 </li>
 <li><strong>Bayes:</strong> P(H|E) = P(E|H)P(H) / Σ P(E|Hᵢ)P(Hᵢ).
+</li>
+<li><strong>MEU:</strong> EU(a|e) = Σ P(s|a,e)·U(s); pick the argmax. The safest plan isn't always the best.
+</li>
+<li><strong>Full joint inference:</strong> P(X|e) = α Σ_y P(X,e,y): fix the evidence, sum out the hidden variables, normalize. n Boolean variables → 2ⁿ − 1 parameters.
+</li>
+<li><strong>Conditional independence:</strong> P(T,K|C) = P(T|C)·P(K|C). One cause with n effects → 1 + 2n parameters.
+</li>
+<li><strong>Naive Bayes:</strong> score P(c)·∏ P(xᵢ|c), with absent words as 1 − θ. Laplace: (N_ic + 1)/(N_c + 2). Good at ranking, overconfident on correlated features.
 </li></ul>
 </div></section>
 </main>
 <footer>Made from the course's lecture and tutorial slides. Where it disagrees with the slides or your notes, trust the lecturer.</footer>
 <script>
 {
-const L=[["Intro &","agents"],["Uninformed","search"],["Informed","search"],["Local","search"],["Adversarial","search"],["Propositional","logic"],["FOL &","planning"]];
-const T=[["Formulating","problems"],["Search","strategies"],["Admissible","heuristics"],["Game trees,","hill climbing"],["Propositional","resolution"],["First-order","logic"],["Probability,","Bayes"]];
-const Z=[["Search",0,3],["Games",4,4],["Logic and planning",5,6]];
+const L=[["Intro &","agents"],["Uninformed","search"],["Informed","search"],["Local","search"],["Adversarial","search"],["Propositional","logic"],["FOL &","planning"],["Quantifying","uncertainty"]];
+const T=[["Formulating","problems"],["Search","strategies"],["Admissible","heuristics"],["Game trees,","hill climbing"],["Propositional","resolution"],["First-order","logic"],["Probability,","Bayes"],null];
+const Z=[["Search",0,3],["Games",4,4],["Logic and planning",5,6],["Uncertainty",7,7]];
 const s=document.getElementById('ms');
 const tx=(x,y,lines,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||14}" font-weight="${o.fw||600}" fill="${o.fill||'var(--ink)'}">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?17:0}">${l.replace(/&/g,'&amp;')}</tspan>`).join('')}</text>`;
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
  const vert=W<560;let o='',pts=[];
  if(!vert){
-  const m=Math.max(50,W*.06),step=(W-2*m)/6,y0=Math.min(130,H*.38);
+  const m=Math.max(50,W*.06),step=(W-2*m)/(L.length-1),y0=Math.min(130,H*.38);
   pts=L.map((_,i)=>[m+i*step,y0+(i%2?16:-10)]);
   Z.forEach(([n,a,b],k)=>{const x1=pts[a][0]-step*.46,x2=pts[b][0]+step*.46;o+=`<rect x="${x1}" y="14" width="${x2-x1}" height="${H-28}" rx="14" fill="${k%2?'var(--sea)':'color-mix(in srgb,var(--sea2) 45%,transparent)'}"/>`+tx(x1+12,40,[n],{a:'start',fw:800,fill:'var(--brown)'})});
   let d=`M${pts[0][0]-step*.4},${pts[0][1]+20}`;pts.forEach(([x,y],i)=>{const p=i?pts[i-1]:[x-step*.4,y+20];d+=` C${p[0]+step*.5},${p[1]} ${x-step*.5},${y} ${x},${y}`});
   o+=`<path class="route" d="${d}" fill="none" stroke="var(--mag)" stroke-width="5" stroke-linecap="round"/>`;
   pts.forEach(([x,y],i)=>{const ty=H-78;
-   o+=`<line x1="${x}" y1="${y+60}" x2="${x}" y2="${ty-16}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+ if(T[i])o+=`<line x1="${x}" y1="${y+60}" x2="${x}" y2="${ty-16}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
    o+=`<a href="#l${i+1}" aria-label="Lecture ${i+1}"><circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--mag)" stroke-width="4"/>${tx(x,y+5,[''+(i+1)],{fw:800})}${tx(x,y+38,L[i])}</a>`;
-   o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}"><rect x="${x-15}" y="${ty-16}" width="30" height="26" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${tx(x,ty+2,['T'+(i+1)],{fs:13,fw:800})}${tx(x,ty+30,T[i],{fs:13,fw:400,fill:'var(--soft)'})}</a>`});
+   if(T[i])o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}"><rect x="${x-15}" y="${ty-16}" width="30" height="26" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${tx(x,ty+2,['T'+(i+1)],{fs:13,fw:800})}${tx(x,ty+30,T[i],{fs:13,fw:400,fill:'var(--soft)'})}</a>`});
  }else{
-  const x0=46,top=46,step=(H-top-36)/6;
+  const x0=46,top=46,step=(H-top-36)/(L.length-1);
   pts=L.map((_,i)=>[x0+(i%2?10:0),top+i*step]);
   Z.forEach(([n,a,b],k)=>{const y1=pts[a][1]-step*.45,y2=pts[b][1]+step*.45;o+=`<rect x="6" y="${y1}" width="${W-12}" height="${y2-y1}" rx="12" fill="${k%2?'var(--sea)':'color-mix(in srgb,var(--sea2) 45%,transparent)'}"/>`+tx(W-14,y1+20,[n],{a:'end',fw:800,fill:'var(--brown)'})});
   let d=`M${pts[0][0]},${pts[0][1]-30}`;pts.forEach(([x,y])=>d+=` L${x},${y}`);
   o+=`<path class="route" d="${d}" fill="none" stroke="var(--mag)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
   pts.forEach(([x,y],i)=>{
    o+=`<a href="#l${i+1}" aria-label="Lecture ${i+1}"><circle cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="var(--mag)" stroke-width="4"/>${tx(x,y+5,[''+(i+1)],{fw:800})}${tx(x+28,y+5,[L[i].join(' ')],{a:'start'})}</a>`;
-   o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}">${tx(x+28,y+26,['Tutorial '+(i+1)+': '+T[i].join(' ')],{a:'start',fs:13,fw:400,fill:'var(--soft)'})}</a>`});
+   if(T[i])o+=`<a href="#t${i+1}" aria-label="Tutorial ${i+1}">${tx(x+28,y+26,['Tutorial '+(i+1)+': '+T[i].join(' ')],{a:'start',fs:13,fw:400,fill:'var(--soft)'})}</a>`});
  }
  s.innerHTML=o;dispatchEvent(new Event('mapdrawn'));const r=s.querySelector('.route');if(r)r.style.setProperty('--len',Math.ceil(r.getTotalLength()));
 };
@@ -1537,6 +1767,16 @@ l7:[
 ["Which is NOT a well-formed FOL formula?",["¬Father(John)","Happy(Father(John))","∀x Happy(x)","Father(John) = Bob"],"Father is a function: Father(John) is an object, which can't be negated."],
 ["The frame problem is about…",["Stating everything that does NOT change when you act","Drawing the planning graph","Choosing which action to take first","Finding the most general unifier"],"Successor-state axioms solve the effect part and the frame part in one go."]
 ],
+l8:[
+["Meningitis: P(S|M) = 0.7, P(M) = 1/50,000, P(S) = 0.01. What is P(M|S)?",["0.0014","0.7","0.01","0.014"],"P(M|S) = 0.7 × (1/50,000) / 0.01 = 0.0014. A strong likelihood can't beat a tiny prior."],
+["From the dental full joint, what is P(cavity | toothache)?",["0.6","0.12","0.2","0.108"],"Restrict to toothache (total 0.2) and keep cavity's share: (0.108 + 0.012) / 0.2 = 0.6."],
+["How many free parameters does an unrestricted joint over n Boolean variables have?",["2ⁿ − 1","2ⁿ","n","1 + 2n"],"There are 2ⁿ worlds, and normalization fixes the last one. 1 + 2n is the naive-Bayes count."],
+["Toothache and Catch, once Cavity is known, are…",["Conditionally independent","Still dependent","Disjoint","Independent even without knowing Cavity"],"P(catch) = 0.34 but P(catch | toothache) = 0.62, so they are dependent on their own. Given Cavity, P(T,K|C) = P(T|C)·P(K|C)."],
+["\"win\" appears in 0 of 8 legitimate emails. With add-one smoothing, P(win | legit) = ?",["0.1","0","1/9","0.125"],"(0 + 1) / (8 + 2) = 0.1. Without smoothing a single 0 would wipe out the whole score."],
+["A and B both have positive probability and are disjoint. Then they…",["Cannot be independent","Must be independent","Have P(A ∪ B) = P(A)·P(B)","Form a partition"],"Disjoint means P(A ∩ B) = 0, but independence would need P(A)·P(B) > 0."],
+["A CPT P(Cavity | Toothache) for Boolean variables sums to…",["1 per row (2 in total)","1 over the whole table","4","Depends on the prior"],"Each row is a distribution over Cavity for one value of the evidence."],
+["Why isn't the safest taxi plan (leave 24 h early) the rational choice?",["Maximum expected utility also weighs the cost of each outcome","Its probability of success is too low","Probabilities can't be compared","Because of the qualification problem"],"It succeeds 99.9% of the time, but waiting a day has a huge negative utility."]
+],
 t7:[
 ["Test: sensitivity 0.99, false-positive rate 0.01, prevalence 0.1%. What is P(sick | +)?",["≈ 0.09","≈ 0.99","≈ 0.50","≈ 0.01"],"0.99·0.001 / (0.99·0.001 + 0.01·0.999) ≈ 0.09. The tiny prior dominates."],
 ["Exam: P(S) = 0.75, P(C|S) = 0.9, P(C|¬S) = 0.25. What is P(¬S | C)?",["≈ 0.085","≈ 0.25","≈ 0.92","≈ 0.0625"],"P(C) = 0.7375, so P(¬S|C) = 0.0625 / 0.7375 ≈ 0.085."],
@@ -1600,7 +1840,19 @@ const FC=[
 ["Probability","Bayes' rule","P(H|E) = P(E|H)·P(H) / P(E)"],
 ["Probability","Total probability","P(E) = Σ P(E|Hᵢ)·P(Hᵢ)"],
 ["Probability","Independence","P(A,B) = P(A)·P(B) for every value assignment"],
-["Probability","Base-rate fallacy","A tiny prior can make P(H|+) small even with an accurate test"]
+["Probability","Base-rate fallacy","A tiny prior can make P(H|+) small even with an accurate test"],
+["Uncertainty","Maximum expected utility","EU(a|e) = Σₛ P(s|a,e)·U(s), choose argmaxₐ"],
+["Uncertainty","Qualification problem","You can never list every condition a plan needs in order to succeed"],
+["Uncertainty","Conditional probability","P(A|B) = P(A ∩ B) / P(B): restrict to B, renormalize"],
+["Uncertainty","Chain rule","P(A,B,C) = P(A)·P(B|A)·P(C|A,B). No independence needed"],
+["Uncertainty","Full-joint inference","P(X|e) = α Σ_y P(X,e,y): fix evidence, sum out hidden, normalize"],
+["Uncertainty","Disjoint vs. independent","Disjoint: P(A∩B) = 0. Independent: P(A∩B) = P(A)P(B). With positive probabilities they can't be both"],
+["Uncertainty","Conditional independence","P(X,Y|Z) = P(X|Z)·P(Y|Z). Toothache and Catch given Cavity"],
+["Uncertainty","Naive Bayes score","w(c) = P(c)·∏ P(xᵢ|c), then normalize over classes"],
+["Uncertainty","Laplace (add-one) smoothing","θ = (N_ic + 1) / (N_c + 2): no zero probabilities"],
+["Uncertainty","Missing vs. false feature","Missing: sum it out (skip the factor). Observed false: multiply by 1 − θ"],
+["Uncertainty","Dutch book","Incoherent beliefs let an opponent make bets you lose whatever happens"],
+["Uncertainty","Naive Bayes parameter count","1 + 2n for a Boolean class and n Boolean features, instead of 2ⁿ⁺¹ − 1"]
 ];
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1608,7 +1860,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const el=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k.startsWith('aria-'))e.setAttribute(k,String(v));else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const k of kids.flat())if(k!=null&&k!==false)e.append(k);return e};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const SECS=['l1','t1','l2','t2','l3','t3','l4','t4','l5','t5','l6','t6','l7','t7','cheat'];
+const SECS=['l1','t1','l2','t2','l3','t3','l4','t4','l5','t5','l6','t6','l7','t7','l8','cheat'];
 const NQ=Object.values(QZ).reduce((n,a)=>n+a.length,0);
 
 /* ---------- progress state ---------- */
@@ -1753,7 +2005,7 @@ function mountCore(){
  $('#go-fc').onclick=flashcards();$('#go-ex').onclick=exam();
  mountDone();mountLabs();Object.keys(QZ).forEach(mountQuiz);renderAll();}
 
-const LABS=[['lab-search','Search race'],['lab-8p','8-puzzle and A*'],['lab-sa','Simulated annealing'],['lab-ab','α-β pruning'],['lab-logic','Truth tables'],['lab-bayes','Bayes’ rule']];
+const LABS=[['lab-search','Search race'],['lab-8p','8-puzzle and A*'],['lab-sa','Simulated annealing'],['lab-ab','α-β pruning'],['lab-logic','Truth tables'],['lab-bayes','Bayes’ rule'],['lab-joint','Full-joint inference'],['lab-nb','Naive Bayes spam']];
 let probe;const col=v=>{if(!probe){probe=el('span',{style:'display:none'});document.body.append(probe)}probe.style.color='var('+v+')';return getComputedStyle(probe).color};
 const alpha=(c,a)=>c.replace(/^rgb\(([^)]+)\)$/,'rgba($1, '+a+')');
 const seg=(items,cur,on)=>{const s=el('div',{class:'seg',role:'group'});items.forEach(([v,t])=>s.append(el('button',{type:'button','aria-pressed':v===cur,text:t,onclick:e=>{$$('button',s).forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));on(v)}})));return s};
@@ -2013,7 +2265,48 @@ function labBayes(){
  setP(PRE['Medical test (Q4)']);return box}
 
 function mountLabs(){const put=(sec,node)=>{const b=$('#'+sec+' .body');if(b)b.append(node)};
- put('l2',labSearch());put('l3',lab8());put('l4',labSA());put('l5',labAB());put('l6',labLogic());put('t7',labBayes())}
+ put('l2',labSearch());put('l3',lab8());put('l4',labSA());put('l5',labAB());put('l6',labLogic());put('t7',labBayes());put('l8',labJoint());put('l8',labNB())}
+
+/* ================= Full joint inference (L8) ================= */
+function labJoint(){
+ const box=labBox('lab-joint','Full-joint inference: restrict, sum, normalize','Pick a query variable and set the others to observed or hidden. The lab greys out worlds that contradict the evidence, adds up the rest for each query value, and normalizes.');
+ const V=['Cavity','Toothache','Catch'],P={'111':.108,'110':.012,'101':.072,'100':.008,'011':.016,'010':.064,'001':.144,'000':.576};
+ let q=0,ev=[null,1,null];
+ const tbl=el('div',{class:'scroll'}),out=el('div',{class:'out'}),ctl=el('div');
+ const lo=n=>n.toLowerCase();
+ function controls(){ctl.textContent='';
+  ctl.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Query'}),seg(V.map((v,i)=>[i,v]),q,v=>{q=v;ev[q]=null;controls();render()})));
+  V.forEach((v,i)=>{if(i===q)return;ctl.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:v}),seg([[1,'observed true'],[0,'observed false'],[null,'hidden (sum out)']],ev[i],x=>{ev[i]=x;render()})))})}
+ function render(){const keep=k=>ev.every((x,i)=>x===null||+k[i]===x);
+  const cols=['11','10','01','00'],hd=['toothache, catch','toothache, ¬catch','¬toothache, catch','¬toothache, ¬catch'];
+  let h='<table class="num" style="min-width:560px"><thead><tr><th></th>'+hd.map(x=>'<th style="text-align:right">'+x+'</th>').join('')+'</tr></thead><tbody>';
+  for(const c of['1','0']){h+='<tr><td><b>'+(c==='1'?'cavity':'¬cavity')+'</b></td>';for(const tk of cols){const k=c+tk,on=keep(k),qv=+k[q];h+='<td style="text-align:right;'+(on?'font-weight:800;color:'+(qv?'var(--mag)':'var(--brown)'):'opacity:.3;text-decoration:line-through')+'">'+P[k].toFixed(3)+'</td>'}h+='</tr>'}
+  tbl.innerHTML=h+'</tbody></table>';
+  const w=[1,0].map(v=>Object.keys(P).filter(k=>keep(k)&&+k[q]===v).map(k=>P[k]));const s=w.map(a=>a.reduce((x,y)=>x+y,0)),Z=s[0]+s[1];
+  const evs=V.map((v,i)=>ev[i]===null?null:(ev[i]?'':'¬')+lo(v)).filter(Boolean),hid=V.filter((v,i)=>i!==q&&ev[i]===null);
+  const qn=lo(V[q]);
+  out.innerHTML='<p style="margin:0 0 8px"><b>Query</b> P('+V[q]+(evs.length?' | '+evs.join(', '):'')+') · <b>hidden</b>: '+(hid.length?hid.join(', ')+' (summed out)':'none')+'</p>'+
+   '<p class="mono" style="margin:0 0 4px;font-size:14px"><span style="color:var(--mag)">'+qn+'</span>: '+(w[0].map(x=>x.toFixed(3)).join(' + ')||'0')+' = '+s[0].toFixed(3)+'</p>'+
+   '<p class="mono" style="margin:0 0 4px;font-size:14px"><span style="color:var(--brown)">¬'+qn+'</span>: '+(w[1].map(x=>x.toFixed(3)).join(' + ')||'0')+' = '+s[1].toFixed(3)+'</p>'+
+   '<p class="mono" style="margin:0 0 10px;font-size:14px">Z = '+Z.toFixed(3)+(evs.length?'  ← this is P('+evs.join(', ')+')':'')+',  α = 1/Z</p>'+
+   '<p style="margin:0">Posterior P('+V[q]+(evs.length?' | '+evs.join(', '):'')+') = <b>⟨'+(s[0]/Z).toFixed(3)+', '+(s[1]/Z).toFixed(3)+'⟩</b></p>'}
+ const pre=el('div',{class:'row'});[['P(Cavity | toothache)',0,[null,1,null]],['P(Cavity | catch)',0,[null,null,1]],['P(Cavity | toothache, catch)',0,[null,1,1]],['P(Cavity | toothache, ¬catch)',0,[null,1,0]],['P(Cavity), no evidence',0,[null,null,null]],['P(Catch | toothache)',2,[null,1,null]]].forEach(([n,qq,e])=>pre.append(el('button',{class:'chip',text:n,onclick:()=>{q=qq;ev=e.slice();controls();render()}})));
+ box.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Try'}),pre),ctl,tbl,out,el('p',{class:'legend',html:'<span style="color:var(--mag);font-weight:800">magenta</span>: query true · <span style="color:var(--brown);font-weight:800">brown</span>: query false · crossed out: contradicts the evidence'}));
+ controls();render();return box}
+
+/* ================= Naive Bayes spam (L8) ================= */
+function labNB(){
+ const box=labBox('lab-nb','Naive Bayes spam filter','The lecture’s toy model: 16 training emails, words free / win / meeting. Set each word to present, absent or not observed, and toggle Laplace smoothing to see why zero counts are dangerous.');
+ const W=['free','win','meeting'],N={spam:[7,5,1],legit:[1,0,7]},Nc=8;let x=[1,1,0],smooth=true;
+ const out=el('div',{class:'out'}),ctl=el('div');
+ const th=(c,i)=>smooth?(N[c][i]+1)/(Nc+2):N[c][i]/Nc;
+ W.forEach((w,i)=>ctl.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'“'+w+'”'}),seg([[1,'present'],[0,'absent'],[null,'not observed']],x[i],v=>{x[i]=v;render()}))));
+ ctl.append(el('div',{class:'ctl'},el('span',{class:'kicker',text:'Laplace smoothing'}),seg([[true,'on: (N+1)/(N_c+2)'],[false,'off: N/N_c']],smooth,v=>{smooth=v;render()})));
+ function render(){const rows=['spam','legit'].map(c=>{let s=.5,f=['0.5'];W.forEach((w,i)=>{if(x[i]===null)return;const t=th(c,i),v=x[i]?t:1-t;s*=v;f.push(x[i]?t.toFixed(3).replace(/0+$/,'').replace(/\.$/,''):'(1 − '+t.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+')')});return[c,s,f]});
+  const Z=rows[0][1]+rows[1][1];
+  out.innerHTML='<table class="num"><thead><tr><th>Class</th><th>prior × likelihoods</th><th>Score</th><th>Posterior</th></tr></thead><tbody>'+rows.map(([c,s,f])=>'<tr><td><b>'+(c==='spam'?'Spam':'Legitimate')+'</b></td><td class="mono">'+f.join(' × ')+'</td><td>'+s.toPrecision(3)+'</td><td><b>'+(Z?(s/Z*100).toFixed(2)+'%':'undefined')+'</b></td></tr>').join('')+'</tbody></table>'+
+   '<p style="margin:8px 0 0">'+(Z===0?'Both scores are 0, so the posterior is undefined: a zero count can kill a whole class. Turn smoothing on.':!smooth&&rows.some(r=>r[1]===0)?'One class scores exactly <b>0</b> because a word never appeared in its training emails. Unsmoothed MLE treats “never seen” as “impossible”.':'Prediction: <b>'+(rows[0][1]>=rows[1][1]?'Spam':'Legitimate')+'</b>. '+(x.includes(null)?'Not-observed words are summed out, so they add no factor. That is different from “absent”, which multiplies in 1 − θ.':'Every vocabulary word contributes a factor, including the absent ones.'))+'</p>'}
+ box.append(ctl,out);render();return box}
 
 mountCore();
 </script>
