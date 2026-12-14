@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23d6127e%22/%3E%3Cpath%20d%3D%22M8%2050%20C20%2040%2026%2056%2036%2046%20S50%2038%2056%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fbfbf2%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2244%22%20r%3D%225%22%20fill%3D%22%23fbfbf2%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2228%22%20fill%3D%22%23fbfbf2%22%3EAI%3C/text%3E%3C/svg%3E">
 <title>Intro to AI Study Guide</title>
-<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and fifteen hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, N-queens hill climbing with restarts and min-conflicts, simulated annealing vs. hill climbing, a genetic algorithm, TSP tours with nearest neighbour and 2-opt, tic-tac-toe against minimax, step-by-step alpha-beta pruning, a truth-table entailment checker, forward chaining on Horn clauses, a blocks-world STRIPS planner, a Bayes rule dot grid, a full-joint inference table, a naive Bayes spam filter and a Monty Hall simulator. An exam-preparation section gives the exam format and grading, the official practice set with solutions, the in-scope sample-exam questions, and a 20-question, 75-minute exam simulator. It ends with a revision cheat sheet. Styled like a survey map with sea and land bands.">
+<meta name="claude:search" content="A study guide for an Introduction to Artificial Intelligence course, covering eight lectures and seven tutorials: search, heuristics and A*, local search, game trees and alpha-beta, propositional and first-order logic, planning, probability, Bayes’ rule and naive Bayes. It opens with an XP and rank dashboard and a route map of the course weeks that fills in as sections are marked studied. Every lecture and tutorial ends with a checkpoint quiz, there is a flashcard deck and a timed 10-question exam challenge, and fifteen hands-on labs: a search race on a grid (BFS, DFS, UCS, greedy, A*), an 8-puzzle comparing heuristics, N-queens hill climbing with restarts and min-conflicts, simulated annealing vs. hill climbing, a genetic algorithm, TSP tours with nearest neighbour and 2-opt, tic-tac-toe against minimax, step-by-step alpha-beta pruning, a truth-table entailment checker, forward chaining on Horn clauses, a blocks-world STRIPS planner, a Bayes rule dot grid, a full-joint inference table, a naive Bayes spam filter and a Monty Hall simulator. An exam-preparation section gives the exam format and grading, the official practice set with solutions, the in-scope sample-exam questions, and a 20-question, 75-minute exam simulator. It ends with a revision cheat sheet and an A–Z glossary. For easier studying, every section opens with an “in plain words” summary, has a Listen button that reads it aloud, and includes step-by-step diagrams; underlined terms open a simple explanation, and a Reading & help panel offers larger text, high contrast, an extra-readable font, wider spacing and a reading ruler. Styled like a survey map with sea and land bands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -291,13 +291,92 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 @media (max-width:520px){.ttt{grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,76px)}.door{width:62px;height:92px}}
 .bw.small{min-height:190px}
 .lab input[type=text]{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px 10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+/* ---------- visual help layer ---------- */
+.sh .listen{margin-left:auto;flex:none}
+.plain{display:flex;gap:16px;align-items:flex-start;background:color-mix(in srgb,var(--mag) 7%,var(--bg));border:2px solid color-mix(in srgb,var(--mag) 45%,transparent);border-radius:16px;padding:16px 20px;margin:14px 0 26px}
+.tut .plain{background:var(--bg)}
+.plain .pi{font-size:40px;line-height:1;flex:none}
+.plain h4{margin:2px 0 6px;font-size:20px;line-height:1.25;font-weight:800}
+.plain ul{margin:0;padding-left:1.2em}
+.plain li{margin:6px 0;font-size:17px}
+.dgm{margin:22px 0 26px;padding:16px 18px;border:1.5px solid var(--rule);border-radius:14px;background:var(--bg)}
+.dgm figcaption{font-weight:800;font-size:17px;margin-bottom:10px}
+.dgm .cap{margin:10px 0 0;color:var(--soft);font-size:15px}
+.dgm .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+.dgm .out{font-size:15px;margin:8px 0 0}
+.dgm input[type=range]{accent-color:var(--mag);width:130px}
+.dgm label.inl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.dg{display:block;width:100%;height:auto;max-width:640px;overflow:visible}
+.dg text{font:600 14px Overpass,system-ui,sans-serif;fill:var(--ink)}
+.dg text.sm{font-size:12.5px}.dg text.b{font-weight:800}.dg text.s{fill:var(--soft)}.dg text.m{fill:var(--mag)}.dg text.br{fill:var(--brown)}.dg text.w{fill:#fff;stroke:none}
+.dg .ln{stroke:var(--ink);stroke-width:2;fill:none}.dg .lnf{fill:var(--ink)}
+.dg .lm{stroke:var(--mag);stroke-width:3;fill:none}.dg .lmf{fill:var(--mag)}
+.dg .ls{stroke:var(--soft);stroke-width:2;fill:none;stroke-dasharray:6 5}.dg .lsf{fill:var(--soft)}
+.dg .lb{stroke:var(--brown);stroke-width:2.5;fill:none}.dg .lbf{fill:var(--brown)}
+.dg .box{fill:var(--bg);stroke:var(--ink);stroke-width:2}.dg .sea{fill:var(--sea);stroke:var(--ink);stroke-width:2}.dg .nt{fill:var(--note);stroke:var(--brown);stroke-width:2}
+.dg .mg{fill:var(--mag);stroke:none}.dg .mgl{fill:color-mix(in srgb,var(--mag) 22%,var(--bg));stroke:var(--mag);stroke-width:2}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.stp{border:1.5px solid var(--rule);border-radius:10px;padding:8px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.stp .mono{font-size:16px}
+.stp.fin{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 10%,var(--bg))}
+.steps .arr{padding-left:18px;color:var(--mag);font-weight:800;font-size:18px;line-height:1.1}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rules>div{border:1.5px solid var(--rule);border-radius:12px;padding:10px 14px}
+.rules p{margin:6px 0;font-size:17px}
+.rules small{color:var(--soft)}
+.cl{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95em;background:var(--bg)}
+.cl.new{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--bg));font-weight:800}
+.cl.empty{border-color:var(--mag);background:var(--mag);color:#fff;font-weight:800}
+.cl s{text-decoration:line-through 2px var(--mag)}
+.xo{line-height:2}
+.term{text-decoration:underline dotted 2px color-mix(in srgb,var(--mag) 70%,transparent);text-underline-offset:3px;cursor:help;border-radius:4px}
+.term:hover,.term:focus-visible{background:color-mix(in srgb,var(--mag) 14%,transparent);outline:none}
+.noterms .term{text-decoration:none;cursor:auto;background:none}
+.tip{position:absolute;z-index:60;background:var(--bg);color:var(--ink);border:2px solid var(--mag);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.tip h4{margin:2px 0 6px;font-size:19px;outline:none}
+.tip p{margin:0 0 10px;font-size:16px;line-height:1.5}
+.tipfig{margin:8px 0 10px}
+.tipfig .dg{max-width:100%}
+.speaking{background:color-mix(in srgb,var(--mag) 16%,transparent)!important;outline:3px solid color-mix(in srgb,var(--mag) 60%,transparent);outline-offset:3px;border-radius:6px}
+#player{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:70;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+#player .pt{font-weight:700;font-size:14px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rbtn{position:fixed;right:16px;bottom:16px;z-index:65;box-shadow:0 6px 20px rgba(0,0,0,.2);background:var(--bg)}
+#rbtn span{font-weight:800;font-size:18px}
+#rpanel{position:fixed;right:16px;bottom:76px;z-index:66;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+#rpanel h4{margin:0 0 8px;font-size:18px}
+.ropt{margin:10px 0}.ropt .kicker{display:block;margin-bottom:4px}
+#ruler{position:fixed;left:0;right:0;top:40%;height:44px;z-index:55;pointer-events:none;border-block:2px solid var(--mag);box-shadow:0 0 0 100vmax rgba(0,0,0,.28)}
+#ruler[hidden]{display:none}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.gcard{border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.gcard[hidden]{display:none}
+.gcard b{font-size:17px}.gcard p{margin:4px 0 8px;font-size:15.5px}
+.gcard a.chip{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.gfind{max-width:360px}
+#gloss .sh,#gloss .body{max-width:1240px}
+/* reading settings */
+:root.zz .sec .body :is(p,li,td,th,.note,.cap){font-size:calc(16.5px*var(--z))}
+:root.zz .sec .body h3{font-size:calc(21px*var(--z))}
+:root.zz .plain li{font-size:calc(17px*var(--z))}
+:root.zz .plain h4{font-size:calc(20px*var(--z))}
+:root.zz .tip p{font-size:calc(16px*var(--z))}
+:root.hc{--soft:var(--ink);--rule:light-dark(#4d5d66,#9db3bd);--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--sea:light-dark(#e3f3f9,#0b2630)}
+:root.hc .term{text-decoration-color:var(--mag);text-decoration-style:solid}
+:root.hc .note,:root.hc .dgm,:root.hc .gcard{border-width:2px;border-color:var(--ink)}
+:root.rf body,:root.rf .dg text,:root.rf h1,:root.rf h2,:root.rf h3{font-family:Verdana,"Atkinson Hyperlegible",Tahoma,sans-serif;letter-spacing:.01em;word-spacing:.08em}
+:root.ws .sec .body :is(p,li){line-height:1.95}
+:root.ws .sec .body li{margin:10px 0}
+:root.ws .sec .body p{margin-block:1em}
+@media print{#rbtn,#rpanel,#player,#ruler,.tip,.listen{display:none!important}}
+@media(max-width:600px){#rbtn{right:10px;bottom:10px}.plain{flex-direction:column;gap:6px}.sh .listen{margin-left:0}}
+#player[hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="band top"><div class="wrap">
 <h1>Intro to AI study guide</h1>
-<p class="lede">All eight lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and fifteen labs where you run the algorithms yourself. Earn XP, climb the ranks, and watch the route map fill in.</p>
+<p class="lede">All eight lectures and seven tutorials, condensed, and now playable: a quiz after every section, flashcards, a timed exam challenge, and fifteen labs where you run the algorithms yourself. Plain-words summaries, diagrams, read-aloud and click-to-explain terms make every topic easier. Earn XP, climb the ranks, and watch the route map fill in.</p>
 <p class="meta">Follows Russell &amp; Norvig. Tutorials run about a week behind the lectures: Tutorial 4 practises Lecture 5's game trees, and Tutorial 7 (probability) comes before Lecture 8 covers it. Brown boxes mark places where the slides look wrong or where an answer was reconstructed.</p>
 <div class="fig" id="map" role="img" aria-label="Route map of the course: lectures 1 to 4 on search, lecture 5 on games, lectures 6 and 7 on logic and planning, lecture 8 on uncertainty, with tutorials below lectures 1 to 7"><svg id="ms"></svg></div>
 </div></div>
@@ -2649,7 +2728,334 @@ const _mount1=mountLabs;
 mountLabs=function(){_mount1();const put=(sec,node,before)=>{const b=$('#'+sec+' .body');if(!b)return;const ref=before&&$('#'+before,b);ref?b.insertBefore(node,ref):b.append(node)};
  put('l4',labQueens(),'lab-sa');put('l4',labGA());put('l4',labTSP());put('l5',labTTT(),'lab-ab');put('l6',labFC());put('l7',labPlan());put('l8',labMonty())};
 
-mountCore();
+/* ================= Visual help layer: plain words, diagrams, glossary, read aloud, reading settings ================= */
+
+/* ---------- plain-words summaries ---------- */
+const PLAIN={
+l1:['🤖','What AI is, and what an agent is',['AI builds programs that act intelligently. The textbook’s view: an agent should <b>act rationally</b>, doing the best it can with what it knows.','An <b>agent</b> senses the world (<b>percepts</b>) and changes it (<b>actions</b>). Its program decides what to do.','Environments differ: can the agent see everything? Is the world random? Does it change while the agent thinks? The answers decide which algorithm fits.','Many problems become <b>search problems</b>: states, a start, moves, a goal test and costs.']],
+t1:['🧩','Turning a puzzle into a search problem',['Decide what a <b>state</b> is: one snapshot of the puzzle.','Then write the start, the goal test, the moves (successor function) and the cost of each move.','Count the states (state-space size) and the most moves from one state (branching factor). A smart state description keeps the space small.']],
+l2:['🌳','Searching without hints',['Search grows a <b>tree of possibilities</b> from the start until it reaches a goal.','<b>BFS</b> goes level by level: finds the shallowest goal, but uses a lot of memory.','<b>DFS</b> dives deep first: little memory, but can get lost and is not optimal.','<b>UCS</b> always expands the cheapest path so far. <b>IDS</b> repeats DFS with a growing depth limit: BFS’s guarantees with DFS’s memory.','Learn the table: complete? optimal? time? memory? (in terms of b and d).']],
+t2:['🪣','Choosing a search strategy',['Water jugs: a state is how many litres are in each jug; the moves are fill, empty and pour.','BFS finds the shortest solution. DFS can loop forever unless it remembers where it has been.','Compare how much memory each version needs.']],
+l3:['🧭','Searching with a hint (heuristics)',['A <b>heuristic</b> h(n) guesses how far a state is from the goal.','<b>Greedy</b> search follows only h: fast, but can choose bad paths.','<b>A*</b> uses f = g + h: the cost so far plus the guess of what is left.','If h never overestimates (<b>admissible</b>), A* finds the cheapest solution. A bigger admissible h expands fewer nodes.','You can invent a heuristic by <b>relaxing</b> the problem: remove a rule and solve the easier version.']],
+t3:['👻','Is this heuristic admissible?',['Admissible = <b>never more</b> than the true remaining cost.','Ask: could the real cost ever be smaller than this guess? If yes, it is not admissible.','Adding distances to several targets often overestimates; taking the largest single distance is usually safe.']],
+l4:['⛰️','Local search: improve one solution step by step',['Forget the path: keep <b>one current solution</b> and keep improving it.','<b>Hill climbing</b> always moves to a better neighbour, so it can get stuck on a local maximum, a plateau or a ridge.','Fixes: random restarts, sideways moves, <b>simulated annealing</b> (sometimes accept a worse move, less often as it cools) and <b>genetic algorithms</b> (a population that mixes and mutates).','Min-conflicts and 2-opt are local search for constraint puzzles and for TSP.']],
+t4:['🎲','Game trees, and TSP by hill climbing',['Fill minimax values from the leaves up: <b>MAX takes the largest</b> child, <b>MIN the smallest</b>.','α-β gives the same answer while skipping branches that cannot matter. Good move order prunes more.','If the opponent is random, take the <b>average</b> instead (expectimax).','For TSP, hill climbing swaps parts of the tour while it keeps getting shorter.']],
+l5:['♟️','Playing games against an opponent',['Two players take turns, and you assume the opponent plays its best.','<b>Minimax</b>: choose the move whose worst case is best for you.','Real games are too deep, so search stops at a depth and an <b>evaluation function</b> scores the position.','<b>α-β pruning</b> skips branches that cannot change the decision: same answer, much less work.','With dice or other chance, use <b>expectimax</b>: average over the chance outcomes.']],
+t5:['✅','Proving things in propositional logic',['To prove the KB entails S: add <b>not S</b>, turn everything into CNF clauses, then resolve.','If you reach the <b>empty clause {}</b>, you found a contradiction, so S is proved.','A truth table also works: S must be true in every row where the KB is true.']],
+l6:['🧠','Logic: an agent that reasons',['A <b>knowledge base</b> (KB) stores facts as sentences; the agent asks it questions.','<b>KB ⊨ α</b> (entails) means: in every world where the KB is true, α is true too.','You can check it with a truth table, or with rules such as modus ponens and resolution.','Resolution needs <b>CNF</b> (an AND of ORs). <b>Horn clauses</b> allow fast forward and backward chaining.']],
+t6:['🔣','Translating English into first-order logic',['First-order logic talks about objects, their properties and their relations.','“All X are Y”: <b>∀x (X(x) → Y(x))</b>. Use →.','“Some X is Y”: <b>∃x (X(x) ∧ Y(x))</b>. Use ∧.','Swapping these two is the most common mistake.']],
+l7:['📦','Reasoning about objects, and planning actions',['FOL adds objects, variables and quantifiers (∀, ∃) to logic.','<b>Unification</b> finds a substitution that makes two sentences match, so rules can fire (the Colonel West example).','<b>Planning</b> asks: which sequence of actions makes the goal true?','<b>STRIPS</b> describes an action by Pre (must be true before), Add (becomes true) and Del (stops being true).','Plans come from forward state-space search, or from partial-order planning, which fixes the order only where it must.']],
+t7:['🎯','Probability rules in practice',['<b>Marginalize</b>: add up over the variables you don’t care about.','<b>Conditional</b>: P(A|B) = P(A,B) / P(B). Zoom into the worlds where B is true.','<b>Independent</b> means knowing one tells you nothing about the other. Check every combination.','<b>Bayes’ rule</b> flips the direction: P(H|E) = P(E|H)·P(H) / P(E).']],
+l8:['🌦️','Acting when you are not sure',['The world is uncertain, so the agent uses probabilities and picks the action with the highest <b>expected utility</b>.','A <b>full joint table</b> lists the probability of every possible world; any question is answered by adding the right rows.','<b>Independence</b> makes those tables much smaller.','<b>Bayes’ rule</b> turns “how likely is the symptom, given the disease” into “how likely is the disease, given the symptom”.','<b>Naive Bayes</b> assumes the clues are independent given the class: simple, and it works well (spam filters).']],
+exam:['📝','How the exam works',['<b>20</b> multiple-choice questions, <b>75 minutes</b>, closed book.','Exam 70%, homework 30%. You need at least <b>51</b> on the exam and <b>55</b> overall.','Do the official practice set first, then the full simulator.']],
+cheat:['⚡','The key formulas on one page',['Read this last, right before the exam. Click any underlined term for a simple explanation.']]};
+
+/* ---------- SVG helpers ---------- */
+const SV=(w,h,inner,label)=>`<svg class="dg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+const TX=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const AR=(x1,y1,x2,y2,c='ln')=>{const a=Math.atan2(y2-y1,x2-x1),s=10,p=(d,o)=>[(x2-s*Math.cos(a+o)).toFixed(1),(y2-s*Math.sin(a+o)).toFixed(1)].join(',');return`<line class="${c}" x1="${x1}" y1="${y1}" x2="${(x2-Math.cos(a)*5).toFixed(1)}" y2="${(y2-Math.sin(a)*5).toFixed(1)}"/><polygon class="${c}f" points="${x2},${y2} ${p(0,.42)} ${p(0,-.42)}"/>`};
+const BOX=(x,y,w,h,c='box',r=10)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const BLK=(x,y,t)=>BOX(x,y,34,34,'sea',6)+TX(x+17,y+23,t,'b');
+
+/* tree geometry shared by the search figures */
+const TRW=560,TRN=15,TRL='ABCDEFGHIJKLMNO';
+const trPos=i=>{const l=Math.floor(Math.log2(i+1)),k=i-(2**l-1);return[TRW*(k+.5)/2**l,32+l*60]};
+function treeSVG(st={}){let s='';for(let i=1;i<TRN;i++){const[a,b]=trPos((i-1)>>1),[c,d]=trPos(i);s+=`<line class="${st.edge&&st.edge.has(i)?'lm':'ln'}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`}
+ for(let i=0;i<TRN;i++){const[x,y]=trPos(i),n=st.num?st.num[i]:null,isG=i===5,cls=i===st.cur?'mg':n!=null?'sea':st.front&&st.front.includes(i)?'mgl':'box';
+  s+=`<circle class="${cls}" cx="${x}" cy="${y}" r="17"/>`+(isG?`<circle class="lb" cx="${x}" cy="${y}" r="22"/>`:'')+TX(x,y+5,TRL[i],'b'+(i===st.cur?' w':''));
+  if(n!=null)s+=`<circle class="mg" cx="${x+16}" cy="${y-15}" r="10"/>`+TX(x+16,y-11,n,'sm b w')}
+ return SV(TRW,240,s+TX(TRW-4,14,'brown ring = goal (F)','sm br','end'),st.label||'Search tree with nodes A to O')}
+const BFSO=[0,1,2,3,4,5],DFSO=[0,1,3,7,8,4,9,10,2,5];
+const orderSVG=(o,l)=>{const num={};o.forEach((v,i)=>num[v]=i+1);return treeSVG({num,label:l})};
+
+/* ---------- the figures ---------- */
+const FIG={
+agent:()=>SV(560,200,BOX(10,30,220,140,'sea',14)+TX(120,64,'Agent','b')+TX(120,100,'agent program','s')+TX(120,122,'percepts → action','sm s')+
+ BOX(330,30,220,140,'nt',14)+TX(440,64,'Environment','b')+TX(440,100,'the world it lives in','s')+TX(440,122,'rooms, a board, roads…','sm s')+
+ AR(330,82,232,82,'lm')+TX(281,74,'percepts','sm b m')+TX(281,100,'sensors','sm s')+AR(232,130,330,130,'ln')+TX(281,122,'actions','sm b')+TX(281,150,'actuators','sm s')+TX(280,194,'sense → decide → act → repeat','sm s'),'An agent receives percepts from the environment through sensors and acts on it through actuators'),
+problem:()=>SV(600,210,AR(72,90,198,50)+AR(72,110,198,150)+AR(242,50,368,90)+AR(242,150,368,110)+TX(130,56,'cost 2','sm')+TX(130,152,'cost 4','sm')+TX(310,56,'cost 5','sm')+TX(310,152,'cost 1','sm')+
+ `<circle class="sea" cx="50" cy="100" r="22"/>`+TX(50,105,'S','b')+`<circle class="box" cx="220" cy="45" r="22"/>`+TX(220,50,'A','b')+`<circle class="box" cx="220" cy="155" r="22"/>`+TX(220,160,'B','b')+`<circle class="mg" cx="390" cy="100" r="22"/>`+TX(390,105,'G','b w')+
+ TX(50,140,'initial state','sm s')+TX(390,140,'goal','sm s')+[['● a state = one snapshot',30],['→ an action, with a cost',54],['S = initial state',78],['G passes the goal test',102],['path cost = sum of costs',126],['cheapest: S → B → G = 5',160,'m b']].map(([t,y,c])=>TX(440,y,t,'sm '+(c||''),'start')).join(''),'A small search problem: start S, goal G, actions with costs'),
+tri:()=>SV(560,230,`<polygon class="sea" points="200,22 40,200 360,200"/>`+`<line class="ls" x1="95" y1="140" x2="305" y2="140"/>`+`<polygon class="mg" points="250,128 254,138 265,138 256,145 259,156 250,149 241,156 244,145 235,138 246,138"/>`+
+ AR(200,22,170,62,'lm')+AR(200,22,200,62,'lm')+AR(200,22,230,62,'lm')+TX(380,50,'b = branching factor','sm b','start')+TX(380,68,'(children per node)','sm s','start')+TX(380,140,'d = depth of the','sm b','start')+TX(380,158,'shallowest goal ★','sm b','start')+TX(380,200,'m = maximum depth','sm b','start')+
+ `<line class="ln" x1="40" y1="200" x2="360" y2="200"/>`+TX(200,222,'BFS stores about bᵈ nodes · DFS stores only about b × m','sm s'),'Search tree triangle showing branching factor b, goal depth d and maximum depth m'),
+bfs:()=>orderSVG(BFSO,'BFS expansion order: level by level'),dfs:()=>orderSVG(DFSO,'DFS expansion order: deepest first'),
+fgh:()=>SV(560,180,`<line class="lm" x1="40" y1="60" x2="300" y2="60"/><line class="ls" x1="300" y1="60" x2="520" y2="60"/>`+`<circle class="sea" cx="40" cy="60" r="18"/>`+TX(40,65,'S','b')+`<circle class="box" cx="300" cy="60" r="18"/>`+TX(300,65,'n','b')+`<circle class="mg" cx="520" cy="60" r="18"/>`+TX(520,65,'G','b w')+
+ TX(170,46,'g(n) = cost paid so far','sm b m')+TX(410,46,'h(n) = guess of what’s left','sm b s')+BOX(40,100,260,28,'mg',6)+TX(170,119,'g','b w')+`<rect class="ls" x="300" y="100" width="220" height="28" rx="6"/>`+TX(410,119,'h','b s')+TX(280,160,'f(n) = g(n) + h(n): estimated total cost of the best path through n','sm'),'f equals g plus h: cost so far plus estimated cost to goal'),
+adm:()=>SV(560,230,BOX(40,40,320,30,'sea',4)+BOX(360,40,170,30,'nt',4)+TX(200,61,'admissible: 0 ≤ h(n) ≤ h*(n)','sm b')+TX(445,61,'overestimates ✗','sm b br')+`<line class="ln" x1="40" y1="78" x2="530" y2="78"/>`+TX(40,96,'0','sm')+TX(360,96,'h*(n) = true cost','sm b')+TX(20,24,'Admissible: the guess is never more than the real cost','sm b','start')+
+ TX(20,130,'Consistent: going one step never makes the guess drop by more than the step cost','sm b','start')+`<line class="ln" x1="80" y1="200" x2="240" y2="200"/><line class="ls" x1="80" y1="200" x2="170" y2="150"/><line class="ls" x1="240" y1="200" x2="170" y2="150"/>`+
+ `<circle class="box" cx="80" cy="200" r="15"/>`+TX(80,205,'n','b')+`<circle class="box" cx="240" cy="200" r="15"/>`+TX(240,205,'n′','b')+`<circle class="mg" cx="170" cy="150" r="15"/>`+TX(170,155,'G','b w')+TX(160,222,'c(n, n′)','sm')+TX(100,168,'h(n)','sm s')+TX(240,168,'h(n′)','sm s')+
+ TX(290,182,'h(n) ≤ c(n, n′) + h(n′)','b m','start')+TX(290,204,'consistent ⇒ admissible','sm s','start'),'Admissible heuristics stay below the true cost; consistency is a triangle inequality'),
+land:()=>SV(560,240,`<path class="sea" d="M20,200 C70,190 100,90 140,90 C180,90 180,140 210,140 C235,140 240,120 260,120 L310,120 C340,120 360,40 400,40 C440,40 450,150 475,150 C495,150 495,110 510,110 L545,110 L545,200 Z"/>`+
+ `<circle class="mg" cx="140" cy="82" r="8"/>`+TX(140,70,'local maximum','sm b br')+TX(140,112,'stuck here: every','sm s')+TX(140,128,'neighbour is lower','sm s')+TX(285,112,'shoulder','sm b')+TX(400,26,'global maximum ★','sm b m')+TX(545,98,'flat local max','sm b','end')+
+ `<line class="ln" x1="20" y1="200" x2="545" y2="200"/>`+TX(282,222,'state space →','sm s')+TX(10,110,'value','sm s','start'),'State-space landscape with local maximum, shoulder, global maximum and plateau'),
+mm:(k=4)=>{const L=[[3,12,8],[2,4,6],[14,5,2]],X=[100,280,460],M=L.map(r=>Math.min(...r));let s=TX(14,40,'MAX','sm b m','start')+TX(14,115,'MIN','sm b','start');
+ X.forEach((x,i)=>{s+=`<line class="${k>=4&&i===0?'lm':'ln'}" x1="280" y1="48" x2="${x}" y2="97"/>`;L[i].forEach((v,j)=>{const lx=x+(j-1)*50;s+=`<line class="ln" x1="${x}" y1="126" x2="${lx}" y2="180"/>`+BOX(lx-15,180,30,28,v===M[i]&&k>i?'mgl':'box',6)+TX(lx,199,v,'b')});
+  s+=`<polygon class="${k>i?'sea':'box'}" points="${x-19},${97} ${x+19},${97} ${x},${126}"/>`+(k>i?TX(x+26,118,M[i],'b m','start'):TX(x+26,118,'?','b s','start'))});
+ s+=`<polygon class="${k>=4?'mg':'box'}" points="280,18 260,48 300,48"/>`+TX(308,40,k>=4?'3':'?','b m','start');return SV(560,215,s,'Minimax tree: MIN values 3, 2, 2 and root value 3')},
+expecti:()=>{const side=(x0,chance)=>{let s=`<line class="ln" x1="${x0+100}" y1="60" x2="${x0+40}" y2="130"/><line class="ln" x1="${x0+100}" y1="60" x2="${x0+160}" y2="130"/>`+BOX(x0+25,130,30,28,'box',6)+TX(x0+40,149,'8','b')+BOX(x0+145,130,30,28,'box',6)+TX(x0+160,149,'2','b');
+  s+=chance?`<circle class="sea" cx="${x0+100}" cy="48" r="18"/>`+TX(x0+60,100,'½','sm b')+TX(x0+140,100,'½','sm b')+TX(x0+128,53,'5','b m','start'):`<polygon class="sea" points="${x0+81},32 ${x0+119},32 ${x0+100},62"/>`+TX(x0+128,53,'2','b m','start');return s};
+ return SV(560,210,TX(130,18,'Smart opponent (MIN): take the smallest','sm b')+side(30,false)+TX(410,18,'Random opponent (chance): take the average','sm b')+side(310,true)+TX(130,186,'min(8, 2) = 2','m b')+TX(410,186,'½·8 + ½·2 = 5','m b'),'Minimax takes the minimum, 2; expectimax takes the average, 5')},
+venn:()=>SV(560,220,BOX(10,10,540,200,'box',14)+TX(24,34,'all possible worlds (models)','sm s','start')+`<circle class="sea" cx="240" cy="118" r="84"/>`+TX(240,74,'worlds where α is true','sm b')+`<circle class="mgl" cx="235" cy="138" r="42"/>`+TX(235,136,'KB','b m')+TX(235,154,'true','sm')+
+ TX(360,100,'Every world where the KB','sm','start')+TX(360,118,'is true is inside α’s circle,','sm','start')+TX(360,148,'so KB ⊨ α','b m','start')+TX(360,170,'(the KB entails α)','sm s','start'),'Entailment: the KB circle sits inside the alpha circle'),
+fol:()=>SV(560,215,`<circle class="sea" cx="140" cy="92" r="72"/>`+TX(140,38,'Smart','sm b')+`<circle class="mgl" cx="140" cy="105" r="34"/>`+TX(140,110,'Student','sm b')+TX(140,186,'∀x Student(x) → Smart(x)','b')+TX(140,206,'every student is inside Smart: use →','sm s')+
+ `<circle class="sea" cx="380" cy="92" r="58" style="opacity:.85"/><circle class="mgl" cx="455" cy="92" r="58" style="opacity:.7"/>`+TX(352,96,'Student','sm b')+TX(484,96,'Smart','sm b')+`<circle class="mg" cx="418" cy="92" r="6"/>`+TX(418,120,'x','b m')+TX(418,186,'∃x Student(x) ∧ Smart(x)','b')+TX(418,206,'at least one x in both: use ∧','sm s'),'For all uses implies; there exists uses and'),
+strips:()=>SV(600,210,`<line class="lb" x1="14" y1="170" x2="166" y2="170"/>`+BLK(30,136,'A')+BLK(30,102,'C')+BLK(100,136,'B')+TX(90,196,'before','sm s')+AR(168,105,190,105)+
+ BOX(192,40,218,120,'nt',10)+TX(301,66,'Move(C, A, B)','b')+TX(206,92,'Pre: on(C,A), clear(C), clear(B)','sm','start')+TX(206,116,'Add: on(C,B), clear(A)','sm b m','start')+TX(206,140,'Del: on(C,A), clear(B)','sm b br','start')+AR(412,105,434,105)+
+ `<line class="lb" x1="436" y1="170" x2="590" y2="170"/>`+BLK(452,136,'A')+BLK(522,136,'B')+BLK(522,102,'C')+TX(515,196,'after','sm s'),'STRIPS action Move C from A to B with its precondition, add and delete lists'),
+pop:()=>{const bx=(x,y,t,c='box')=>BOX(x,y,112,30,c,8)+TX(x+56,y+20,t,'sm b');return SV(600,236,TX(8,14,'THE THREAT','sm b br','start')+bx(20,22,'OpenDoor')+bx(300,22,'Move')+AR(132,37,298,37,'lm')+TX(215,30,'DoorOpen','sm b m')+bx(160,64,'CloseDoor','nt')+AR(216,64,240,40,'lb')+TX(290,86,'deletes DoorOpen!','sm b br','start')+
+ TX(8,122,'FIX 1 · DEMOTION: put the threat first','sm b','start')+bx(20,130,'CloseDoor','nt')+AR(132,145,158,145)+bx(160,130,'OpenDoor')+AR(272,145,298,145)+bx(300,130,'Move')+
+ TX(8,184,'FIX 2 · PROMOTION: put the threat last','sm b','start')+bx(20,192,'OpenDoor')+AR(132,207,158,207)+bx(160,192,'Move')+AR(272,207,298,207)+bx(300,192,'CloseDoor','nt')+TX(440,150,'Either order keeps','sm s','start')+TX(440,168,'DoorOpen true when','sm s','start')+TX(440,186,'Move needs it.','sm s','start'),'Partial-order planning threat and its two fixes, demotion and promotion')},
+bayes:()=>SV(560,200,BOX(20,60,150,64,'sea',12)+TX(95,88,'Cause','b')+TX(95,108,'meningitis','sm')+BOX(390,60,150,64,'nt',12)+TX(465,88,'Effect','b')+TX(465,108,'stiff neck','sm')+AR(172,74,388,74,'ln')+TX(280,62,'P(stiff | men.) = 7/10 = 0.7','sm b')+
+ AR(388,112,172,112,'lm')+TX(280,134,'P(men. | stiff) = ?','sm b m')+TX(280,170,'Bayes: 0.7 × (1/50,000) ÷ 0.01 = 0.0014','b m')+TX(280,192,'Out of 5,000 stiff necks, only 7 have meningitis','sm s'),'Bayes rule flips the arrow from P(effect given cause) to P(cause given effect)'),
+jugs:()=>{const S=[[0,0],[4,0],[0,4],[4,4],[0,8]],A=['fill 4L','pour into 13L','fill 4L','pour into 13L'];let s='';
+ S.forEach(([a,b],i)=>{const x=10+i*118,j=(jx,cap,v,w)=>`<rect class="box" x="${jx}" y="${150-cap*8}" width="${w}" height="${cap*8}" rx="4"/>`+(v?`<rect class="${i===4&&cap===13?'mg':'sea'}" x="${jx+2}" y="${150-v*8}" width="${w-4}" height="${v*8-2}" rx="3"/>`:'');
+  s+=j(x,4,a,24)+j(x+32,13,b,30)+TX(x+30,172,'('+a+', '+b+')','sm b');if(i<4){s+=AR(x+68,100,x+112,100)+TX(x+90,90,A[i].split(' ')[0],'sm s')}});
+ return SV(600,190,s+TX(590,188,'goal: 8 litres ★','sm b m','end'),'Water jug solution: 0,0 to 4,0 to 0,4 to 4,4 to 0,8')},
+cond:()=>condSVG(.3,.7,.2,false)};
+
+function condSVG(pb,pab,panb,focus){const W=300,H=220,x0=20,y0=26,bw=pb*W,pa=pab*pb+panb*(1-pb),pba=pa?pab*pb/pa:0;
+ let s=BOX(x0,y0,W,H,'box',4)+`<rect class="mg" x="${x0}" y="${y0}" width="${bw}" height="${pab*H}"/>`+`<rect class="mgl" style="opacity:${focus?.15:.9}" x="${x0+bw}" y="${y0}" width="${W-bw}" height="${panb*H}"/>`+
+  `<rect class="lm" style="fill:none" x="${x0}" y="${y0}" width="${bw}" height="${H}"/>`+(focus?`<rect style="fill:var(--bg);opacity:.75" x="${x0+bw}" y="${y0}" width="${W-bw}" height="${H}"/>`:'')+
+  TX(x0+bw/2,y0-8,'B','b m')+TX(x0+bw+(W-bw)/2,y0-8,'not B','b s')+TX(x0+W+6,y0+14,'pink = A','sm m','start');
+ const R=[['P(B)',pb],['P(A | B): pink part of B',pab],['P(A, B): pink area in B',pab*pb],['P(A): all the pink area',pa],['P(B | A) = P(A,B) ÷ P(A)',pba]];
+ R.forEach(([t,v],i)=>s+=TX(340,y0+40+i*30,t+' = ','sm','start')+TX(596,y0+40+i*30,v.toFixed(3),'b m','end'));
+ s+=TX(340,y0+200,Math.abs(pab-panb)<.005?'Both columns equally pink: A and B are independent':'Columns differ: A and B are dependent','sm b '+(Math.abs(pab-panb)<.005?'m':'s'),'start');
+ return SV(600,260,s,'Area diagram of conditional probability')}
+
+/* ---------- interactive figure builders ---------- */
+function searchStepper(){const w=el('div'),pic=el('div'),fr=el('p',{class:'out'});let alg='bfs',snaps=[],k=0,timer=0;
+ function sim(){snaps=[];let F=[0];const num={};let n=0;snaps.push({num:{},front:[...F],cur:null,done:false});
+  while(F.length){const v=alg==='bfs'?F.shift():F.pop();num[v]=++n;const kids=v<7?[2*v+1,2*v+2]:[];const done=v===5;if(!done)F.push(...(alg==='bfs'?kids:kids.slice().reverse()));snaps.push({num:{...num},front:[...F],cur:v,done});if(done)break}}
+ function show(){const s=snaps[k];pic.innerHTML=treeSVG({num:s.num,front:s.front,cur:s.cur,label:(alg==='bfs'?'BFS':'DFS')+' step '+k});
+  const L=s.front.map(i=>TRL[i]);fr.innerHTML=(alg==='bfs'?'Frontier = <b>queue</b> (first in, first out): ':'Frontier = <b>stack</b> (last in, first out): ')+'<span class="mono">['+L.join(', ')+']</span>'+(s.cur!=null?' · expanding <b>'+TRL[s.cur]+'</b>':'')+(s.done?' · <b>Goal F found after '+k+' expansions</b>'+(alg==='bfs'?': BFS reaches shallow goals fast.':': DFS went deep into the left side first.'):'')}
+ const stop=()=>{clearInterval(timer);timer=0};
+ w.append(el('div',{class:'ctl'},seg([['bfs','BFS'],['dfs','DFS']],'bfs',v=>{alg=v;stop();sim();k=0;show()}),btn('Step',()=>{stop();if(k<snaps.length-1)k++;show()},'btn pri sm'),btn('Play',()=>{stop();timer=setInterval(()=>{if(k>=snaps.length-1)return stop();k++;show()},RM?50:800)},'btn sm'),btn('Reset',()=>{stop();k=0;show()},'btn sm')),pic,fr);
+ sim();show();return w}
+function mmStepper(){const w=el('div'),pic=el('div'),out=el('p',{class:'out'});let k=0;const T=['Start at the bottom: the leaf values are known.','First MIN node takes the smallest of 3, 12, 8 → <b>3</b>.','Second MIN node: smallest of 2, 4, 6 → <b>2</b>.','Third MIN node: smallest of 14, 5, 2 → <b>2</b>.','MAX takes the largest of 3, 2, 2 → <b>3</b>. Best move: the left branch.'];
+ const show=()=>{pic.innerHTML=FIG.mm(k);out.innerHTML='Step '+k+' of 4: '+T[k]};
+ w.append(el('div',{class:'ctl'},btn('Next step',()=>{if(k<4)k++;show()},'btn pri sm'),btn('Reset',()=>{k=0;show()},'btn sm')),pic,out);show();return w}
+function condWidget(){const w=el('div'),pic=el('div');let pb=.3,pab=.7,panb=.2,focus=false;const show=()=>pic.innerHTML=condSVG(pb,pab,panb,focus);
+ const sl=(lab,v,f)=>{const i=el('input',{type:'range',min:0,max:1,step:.01,value:v,'aria-label':lab}),b=el('b',{text:v.toFixed(2)});i.oninput=()=>{f(+i.value);b.textContent=(+i.value).toFixed(2);show()};return el('label',{class:'inl'},lab,i,b)};
+ w.append(pic,el('div',{class:'ctl'},sl('P(B)',pb,v=>pb=v),sl('P(A | B)',pab,v=>pab=v),sl('P(A | not B)',panb,v=>panb=v)),el('div',{class:'ctl'},el('label',{class:'inl'},el('input',{type:'checkbox',onchange:e=>{focus=e.target.checked;show()}}),'Zoom into B (this is what “given B” means)')));show();return w}
+function resStepper(){const w=el('div'),list=el('ol',{class:'fclog'}),out=el('p',{class:'out'});let k=0;
+ const S=[['(4) ¬E∨D∨¬C','(6) E','D∨¬C'],['D∨¬C','(2) ¬D','¬C'],['(5) ¬E∨D∨A','(6) E','D∨A'],['D∨A','(2) ¬D','A'],['(1) ¬A∨B∨C∨D','(2) ¬D','¬A∨B∨C'],['¬A∨B∨C','(3) ¬B','¬A∨C'],['¬A∨C','¬C','¬A'],['A','¬A','{ }']];
+ const show=()=>{list.innerHTML=S.slice(0,k).map(([a,b,c],i)=>'<li><span class="cl">'+a+'</span> + <span class="cl">'+b+'</span> → <span class="cl '+(i===7?'empty':'new')+'">'+c+'</span></li>').join('');
+  out.innerHTML=k===8?'<b>Empty clause reached.</b> Assuming E led to a contradiction, so the KB entails <b>¬E</b>.':'Clauses: (1) ¬A∨B∨C∨D · (2) ¬D · (3) ¬B · (4) ¬E∨D∨¬C · (5) ¬E∨D∨A · (6) <b>E</b> ← the negated goal'};
+ w.append(el('div',{class:'ctl'},btn('Next resolution',()=>{if(k<8)k++;show()},'btn pri sm'),btn('Show all',()=>{k=8;show()},'btn sm'),btn('Reset',()=>{k=0;show()},'btn sm')),out,list);show();return w}
+const cnfHTML=()=>'<div class="steps">'+[['Start','A ⇔ (B ∨ C)'],['1 · Remove ⇔','(A ⇒ (B ∨ C)) ∧ ((B ∨ C) ⇒ A)'],['2 · Remove ⇒  (X ⇒ Y becomes ¬X ∨ Y)','(¬A ∨ B ∨ C) ∧ (¬(B ∨ C) ∨ A)'],['3 · Push ¬ inside (De Morgan)','(¬A ∨ B ∨ C) ∧ ((¬B ∧ ¬C) ∨ A)'],['4 · Distribute ∨ over ∧  → CNF','(¬A ∨ B ∨ C) ∧ (¬B ∨ A) ∧ (¬C ∨ A)']].map(([h,f],i)=>(i?'<div class="arr" aria-hidden="true">↓</div>':'')+'<div class="stp'+(i===4?' fin':'')+'"><span class="kicker">'+h+'</span><span class="mono">'+f+'</span></div>').join('')+'</div>';
+const resHTML=()=>'<div class="rules"><div><span class="kicker">Modus ponens</span><p><span class="cl">P ⇒ Q</span> + <span class="cl">P</span> → <span class="cl new">Q</span></p><small>If P implies Q, and P is true, then Q is true.</small></div><div><span class="kicker">Resolution</span><p><span class="cl">P ∨ <s>Q</s></span> + <span class="cl"><s>¬Q</s> ∨ R</span> → <span class="cl new">P ∨ R</span></p><small>Q and ¬Q cancel out; keep everything else.</small></div></div>';
+const xoHTML=()=>'<p class="mono xo"><span class="kicker">Parents</span><br><span class="ga">3 2 7</span> 5 2 4 1 1 × 2 4 7 <span class="gb">4 8 5 5 2</span><br><span class="kicker">Child (cut after gene 3, one mutation)</span><br><span class="ga">3 2 7</span><span class="gb"> 4 8 <span class="gm">1</span> 5 2</span></p>';
+
+const FIGS=[
+['l1','Agents','agent','The agent loop','An agent keeps repeating: sense the world, decide, act.'],
+['l1','Search problem formulation','problem','Anatomy of a search problem','Every search problem has these five parts.'],
+['t1',null,'problem','Anatomy of a search problem','Every question in this tutorial asks you to fill in these parts.'],
+['l2','General search',searchStepper,'Watch BFS and DFS grow the search tree','Press Step. Numbers show the order in which nodes are expanded; pink outlines are the frontier.'],
+['l2','Complexity notation','tri','What b, d and m mean','These three letters appear in every row of the comparison table.'],
+['t2',null,'jugs','One water-jug solution, drawn','Each arrow is one move; the state is (litres in 4L jug, litres in 13L jug).'],
+['l3','Best-first search','fgh','f = g + h in one picture','Greedy uses only h. UCS uses only g. A* adds them.'],
+['l3','Heuristic properties','adm','Admissible and consistent, drawn',''],
+['t3',null,'adm','What “admissible” means','Check every heuristic in this tutorial against the top line.'],
+['l4','Hill-climbing problems','land','Why hill climbing gets stuck','Hill climbing only goes up, so from the pink ball it can never reach the global maximum.'],
+['l4','Genetic algorithms',()=>el('div',{html:xoHTML()}),'One crossover and one mutation','Pink genes come from parent 1, blue from parent 2; the underlined gene mutated.'],
+['l5','Minimax',mmStepper,'Minimax, one step at a time','The textbook’s tree: MIN nodes take the smallest leaf, MAX takes the largest MIN value.'],
+['l5','Expectimax','expecti','Minimax vs. expectimax','Same tree, different opponent.'],
+['t4',null,'expecti','Minimax vs. expectimax','This is the difference behind Q2’s two answers.'],
+['l6','Logic basics','venn','Entailment as a picture','Entailment means the KB’s worlds are a subset of α’s worlds.'],
+['l6','Inference rules',()=>el('div',{html:resHTML()}),'Two inference rules as pictures',''],
+['l6','CNF conversion',()=>el('div',{html:cnfHTML()}),'CNF conversion, step by step','The textbook example, one rule at a time.'],
+['t5',null,resStepper,'Q1’s resolution proof, one step at a time','Each step cancels a symbol and its negation.'],
+['t6',null,'fol','∀ goes with →, ∃ goes with ∧','Draw the circles whenever you are unsure.'],
+['l7','FOL','fol','∀ goes with →, ∃ goes with ∧',''],
+['l7','Planning: representing change','strips','A STRIPS action, drawn','The lecture’s example: move C from A onto B.'],
+['l7','Planning: finding plans','pop','A threat, and the two ways to fix it',''],
+['t7',null,condWidget,'Conditional probability as areas','Move the sliders. “Given B” means: look only at the B column.'],
+['l8','Basic probability notation',condWidget,'Conditional probability as areas','Move the sliders. “Given B” means: look only at the B column.'],
+['l8','Bayes','bayes','Bayes’ rule flips the arrow','The lecture’s meningitis numbers.']];
+
+/* ---------- glossary ---------- */
+// [term, regex source (prefix ! = case-sensitive), plain definition, figure key, home section, only-in sections]
+const GL=[
+['Agent','agents?','Anything that senses its world and acts on it: a robot, a chess program, a thermostat.','agent','l1'],
+['Percept','percepts?','What the agent senses at one moment, e.g. a camera image, or “this square is dirty”.','agent','l1'],
+['Rational agent','rational agents?|rationality|rationally','An agent that picks the action expected to do best, given what it has sensed and knows. Rational does not mean all-knowing.',null,'l1'],
+['Fully / partially observable','(?:fully|partially) observable','Fully observable: the agent sees the whole state (chess). Partially: some of it is hidden (cards in poker, fog).',null,'l1'],
+['Deterministic / stochastic','deterministic|stochastic','Deterministic: an action always has the same result. Stochastic: the result is random (dice).',null,'l1'],
+['Episodic / sequential','episodic|sequential','Episodic: each decision stands alone. Sequential: today’s move affects tomorrow (chess).',null,'l1'],
+['Static / dynamic','static|dynamic','Static: the world waits while you think. Dynamic: it changes meanwhile (driving).',null,'l1',['l1','t1']],
+['Discrete / continuous','discrete|continuous','Discrete: a countable set of states and moves (chess). Continuous: smooth values (steering angle, speed).',null,'l1'],
+['Turing test','Turing test','A human chats with a hidden partner. If they cannot tell whether it is a person or a machine, the machine passes.',null,'l1'],
+['State space','state[- ]spaces?','All the states you can reach from the start. Its size shows how hard search might be.','problem','l1'],
+['Initial state','initial states?|start states?','Where the search begins.','problem','l1'],
+['Goal test','goal tests?','A check that answers “is this state a goal?”.','problem','l1'],
+['Successor function','successor functions?|successors?','The rule that lists the moves from a state and where each one leads.','problem','l1'],
+['Path cost','path costs?|step costs?','The total cost of a path: the sum of its step costs.','problem','l1'],
+['Branching factor','branching factors?','b: the most children a node can have. With b = 3, depth 4 has up to 3⁴ = 81 nodes.','tri','l2'],
+['Frontier','frontier|fringe|open list','The nodes waiting to be expanded. BFS keeps them in a queue (first in, first out); DFS in a stack (last in, first out).','bfs','l2'],
+['BFS (breadth-first search)','!BFS|breadth-first(?: search)?','Expand every node at depth 1, then depth 2, and so on. Finds the shallowest goal, but stores a lot (about bᵈ nodes).','bfs','l2'],
+['DFS (depth-first search)','!DFS|depth-first(?: search)?','Always expand the deepest node first. Uses little memory (about b·m), but is not optimal and can get lost down an endless branch.','dfs','l2'],
+['UCS (uniform-cost search)','!UCS|uniform[- ]cost(?: search)?','Expand the cheapest path so far (lowest g). Finds the cheapest solution when every step cost is positive.',null,'l2'],
+['IDS (iterative deepening)','!IDS|iterative deepening(?: search)?|!IDDFS','Run DFS with depth limit 0, 1, 2, … until a goal appears. Optimal like BFS, low memory like DFS; repeating the top levels costs little.',null,'l2'],
+['Complete','complete(?:ness)?','An algorithm is complete if it always finds a solution when one exists.',null,'l2',['l2','t2','l3','t3','l4','cheat','exam']],
+['Optimal','optimal(?:ity)?','It finds the best (cheapest) solution, not just any solution.',null,'l2',['l2','t2','l3','t3','l4','cheat','exam']],
+['Heuristic','heuristics?','A rule-of-thumb guess h(n) of the cost from n to the goal, e.g. straight-line distance on a map.','fgh','l3'],
+['Admissible','admissib(?:le|ility)|inadmissible','h never overestimates: h(n) ≤ the true remaining cost h*(n). Then A* returns an optimal solution.','adm','l3'],
+['Consistent (monotone)','consisten(?:t|cy)|monoton(?:e|ic|icity)','For every step: h(n) ≤ cost(n → n′) + h(n′). The guess never drops faster than you pay. Consistent implies admissible.','adm','l3',['l3','t3','cheat','exam']],
+['Dominance','dominat(?:es|e|ing|ion)','h₂ dominates h₁ if h₂(n) ≥ h₁(n) everywhere (both admissible). The dominant one expands fewer nodes.',null,'l3'],
+['Greedy best-first search','greedy(?: best-first)?(?: search)?|!GBFS','Expand the node that looks closest to the goal (lowest h). Fast, but not optimal.','fgh','l3'],
+['A* search','!A\\*','Expand the node with the lowest f = g + h. With an admissible h it finds the cheapest path.','fgh','l3'],
+['Relaxed problem','relax(?:ed|ing|ation)(?: problems?)?','Remove a rule (e.g. let tiles jump anywhere). The exact cost of the easier problem is an admissible heuristic for the real one.',null,'l3'],
+['Local search','local search','Keep one current solution and move to a neighbouring solution; the path does not matter.','land','l4'],
+['Hill climbing','hill[- ]climbing|steepest[- ]ascent','Always move to the best neighbour. Stops when no neighbour is better, which may be only a local maximum.','land','l4'],
+['Local maximum / minimum','local (?:maximum|minimum|maxima|minima|max|min|optim(?:um|a))','A state better than all its neighbours but not the best overall. Hill climbing gets stuck there.','land','l4'],
+['Plateau / shoulder','plateaus?|plateaux|shoulders?','A flat area where all neighbours have the same value, so hill climbing cannot tell which way is up.','land','l4'],
+['Ridge','ridges?','A narrow rising path that no single move can follow, so hill climbing zig-zags or stops.','land','l4'],
+['Random restart','random[- ]restarts?','Run hill climbing many times from random starts and keep the best result.',null,'l4'],
+['Simulated annealing','simulated annealing|annealing','Hill climbing that sometimes accepts a worse move, with probability e^(−ΔE/T). T starts high and cools, so it explores early and settles later.','land','l4'],
+['Temperature (T)','temperatures?','In simulated annealing: how willing the search is to accept worse moves. High T = adventurous, low T = careful.',null,'l4'],
+['Genetic algorithm','genetic algorithms?|!GAs?','A population of solutions. The fittest are picked more often, combined (crossover) and slightly changed (mutation) to make the next generation.',null,'l4'],
+['Crossover','crossover','Make a child by taking the start of one parent and the end of another.',null,'l4'],
+['Mutation','mutations?|mutate[sd]?','Randomly change one gene of a child, to keep the population varied.',null,'l4'],
+['Fitness','fitness(?: functions?)?','How good a solution is, e.g. the number of non-attacking queen pairs.',null,'l4'],
+['Min-conflicts','min-conflicts?','Pick a variable that breaks a rule and move it to the value that breaks the fewest rules. Solves huge N-queens puzzles fast.',null,'l4'],
+['Tabu search','tabu(?: search| list)?','Local search that remembers recent moves and forbids undoing them, so it does not walk in circles.',null,'l4'],
+['Beam search','(?:local )?beam search','Keep the k best states each round instead of just one.',null,'l4'],
+['TSP (travelling salesperson)','!TSP|travell?ing sales(?:man|person)','Visit every city once and return home by the shortest tour. NP-hard.',null,'l4'],
+['NP-hard','NP-hard|NP-complete','No fast (polynomial) algorithm is known; the time grows explosively with problem size.',null,'l1'],
+['Minimax','minimax','Choose the move whose worst case is best: MAX takes the largest child value, MIN the smallest.','mm','l5'],
+['Evaluation function','evaluation functions?|static evaluation','A quick score for a position that is not finished (e.g. material count in chess), used when you cannot search to the end.',null,'l5'],
+['α-β pruning','α-β(?: pruning)?|alpha-beta(?: pruning)?|α–β','Minimax that skips branches that cannot change the decision. α = best value MAX is sure of, β = best value MIN is sure of. Same answer, less work.','mm','l5'],
+['Expectimax','expectimax|chance nodes?','Like minimax, but chance nodes take the probability-weighted average of their children.','expecti','l5'],
+['Zero-sum','zero-sum','One player’s gain is the other’s loss: the scores always add up to the same total.',null,'l5'],
+['Knowledge base (KB)','knowledge bases?|!KB','The agent’s collection of facts and rules, written as logic sentences.','venn','l6'],
+['Entailment (⊨)','entail(?:s|ment|ed)?','KB ⊨ α: in every world where the KB is true, α is true too.','venn','l6'],
+['Model','models?','In logic: one possible world, i.e. a true/false value for every symbol.','venn','l6',['l6','t5']],
+['Satisfiable','(?:un)?satisfiab(?:le|ility)','Satisfiable: true in at least one model. Unsatisfiable: true in none (a contradiction).',null,'l6'],
+['Valid (tautology)','valid(?:ity)?|tautolog(?:y|ies)','True in every model, like A ∨ ¬A.',null,'l6',['l6','t5','cheat']],
+['CNF','!CNF|conjunctive normal form','An AND of ORs, e.g. (A ∨ ¬B) ∧ (C ∨ D). Resolution needs sentences in this form.','cnf','l6'],
+['Resolution','resolution|resolv(?:e|es|ed|ing)','Combine two clauses with opposite literals (Q and ¬Q) and drop them: (P ∨ Q) and (¬Q ∨ R) give (P ∨ R). Reaching the empty clause proves the goal.','res','l6'],
+['Modus ponens','modus ponens','From “P ⇒ Q” and “P”, conclude “Q”.','res','l6'],
+['Horn clause','horn clauses?|definite clauses?','A clause with at most one positive literal, i.e. “(p₁ ∧ … ∧ pₙ) ⇒ q”. Lets forward and backward chaining run fast.',null,'l6'],
+['Forward chaining','forward chaining|PL-FC-Entails','Start from known facts and fire every rule whose premises are all known, until the goal appears or nothing new comes out. Data-driven.',null,'l6'],
+['Backward chaining','backward chaining','Start from the goal and work back to rules that could prove it, then prove their premises. Goal-driven.',null,'l6'],
+['Wumpus world','wumpus(?: world)?','A cave grid with pits and a monster. The agent senses breezes and stenches and must reason about where it is safe to step.',null,'l6'],
+['First-order logic (FOL)','first-order logic|!FOL','Logic with objects, relations, functions and quantifiers (∀, ∃).','fol','l7'],
+['Quantifier','quantifiers?|universal quantifier|existential quantifier','∀ (“for all”) and ∃ (“there exists”). ∀ usually goes with →, ∃ with ∧.','fol','l7'],
+['Unification','unif(?:y|ies|ied|ication|ier)|!MGU','Find a substitution that makes two expressions identical: Knows(John, x) and Knows(y, Mother(y)) unify with {y/John, x/Mother(John)}.',null,'l7'],
+['Skolemization','skolem(?:i[sz]ation|i[sz]e|i[sz]ed)?','Remove ∃ by inventing a name: ∃x Crown(x) becomes Crown(C₁).',null,'l7'],
+['STRIPS','!STRIPS','Describe an action by Pre (what must be true first), Add (what becomes true) and Del (what stops being true).','strips','l7'],
+['Frame problem','frame problem','Most facts do not change when you act, and the logic has to say so somehow.',null,'l7'],
+['Situation calculus','situation calculus','Logic where every fact carries a situation: Holding(Gold, S₂). Actions make new situations: do(Grab, S₁).',null,'l7'],
+['Partial-order planning (POP)','partial-order planning|partial-order plans?|!POP','Build a plan without fixing the order of steps until it must be fixed.','pop','l7'],
+['Threat (planning)','threats?','A step that could undo a condition another step needs. Fix it by moving it earlier (demotion) or later (promotion).','pop','l7',['l7']],
+['PDDL','!PDDL','A standard language for planning problems: a domain file (predicates, actions) and a problem file (objects, start, goal).',null,'l7'],
+['Prior','priors?|prior probabilit(?:y|ies)','What you believe before seeing evidence, e.g. P(disease) in the whole population.','bayes','l8'],
+['Posterior','posteriors?|posterior probabilit(?:y|ies)','What you believe after seeing the evidence: P(hypothesis | evidence).','bayes','l8'],
+['Likelihood','likelihoods?','How probable the evidence is if a hypothesis is true: P(evidence | hypothesis).','bayes','l8'],
+['Conditional probability','conditional probabilit(?:y|ies)','P(A | B) = P(A, B) / P(B): the chance of A when you only look at worlds where B is true.','cond','l8'],
+['Joint distribution','(?:full )?joint(?: probability)? distributions?|full joint','A table giving the probability of every combination of values.','cond','l8'],
+['Marginalization','marginali[sz](?:e|ation|ing|ed)|summing out|sum out','Add up over a variable you don’t care about: P(X) = Σ P(X, y).',null,'l8'],
+['Independence','(?:conditionally )?independen(?:t|ce)','A and B are independent when knowing one does not change the other: P(A | B) = P(A).','cond','l8',['l8','t7','cheat','exam']],
+['Bayes’ rule','bayes[\'’]? ?(?:rule|theorem|formula)','P(H | E) = P(E | H) · P(H) / P(E). It flips the direction of a conditional probability.','bayes','l8'],
+['Naive Bayes','na[iï]ve bayes','Assume the clues are independent given the class, then multiply their probabilities. Used for spam filters.',null,'l8'],
+['Expected utility','(?:maximum )?expected utility|!MEU','Average how good each outcome is, weighted by its probability; pick the action with the highest average.',null,'l8'],
+['Normalization','normali[sz](?:e|ation|ing|ed)','Scale numbers so they add up to 1.',null,'l8'],
+['Laplace smoothing','laplace(?: smoothing)?|add-one smoothing','Add 1 to every count so a word never seen in training does not get probability 0.',null,'l8']];
+const GLX=GL.map(([t,src,d,fig,home,only])=>{const parts=src.split('|');const cs=parts.filter(p=>p[0]==='!').map(p=>p.slice(1)),ci=parts.filter(p=>p[0]!=='!');
+ const B='(?<![\\p{L}\\p{N}_-])',E='(?![\\p{L}\\p{N}_])';return{t,d,fig,home,only,res:[ci.length&&new RegExp(B+'(?:'+ci.join('|')+')'+E,'giu'),cs.length&&new RegExp(B+'(?:'+cs.join('|')+')'+E,'gu')].filter(Boolean)}});
+
+/* ---------- reading settings ---------- */
+const PREF_KEY='aiguide-reading';
+let PREF={size:1,hc:false,font:false,wide:false,ruler:false,terms:true,rate:1};
+try{Object.assign(PREF,JSON.parse(localStorage.getItem(PREF_KEY)||'{}'))}catch{}
+function applyPrefs(){const r=document.documentElement;r.style.setProperty('--z',PREF.size);r.classList.toggle('zz',PREF.size!==1);r.classList.toggle('hc',PREF.hc);r.classList.toggle('rf',PREF.font);r.classList.toggle('ws',PREF.wide);r.classList.toggle('noterms',!PREF.terms);
+ $('#ruler').hidden=!PREF.ruler;try{localStorage.setItem(PREF_KEY,JSON.stringify(PREF))}catch{}}
+
+/* ---------- read aloud ---------- */
+const TTS={q:[],i:0,on:false,paused:false,title:''};
+const speakable=t=>t.replace(/A\*/g,'A star').replace(/α-β|α–β/g,'alpha beta').replace(/α/g,'alpha').replace(/β/g,'beta').replace(/P\(([^()|]+)\|([^()]+)\)/g,'probability of $1 given $2').replace(/P\(([^()]+)\)/g,'probability of $1')
+ .replace(/⇒|→/g,' implies ').replace(/⇔/g,' if and only if ').replace(/∧/g,' and ').replace(/∨/g,' or ').replace(/¬/g,' not ').replace(/⊨/g,' entails ').replace(/⊭/g,' does not entail ').replace(/∀/g,'for all ').replace(/∃/g,'there exists ').replace(/≤/g,' at most ').replace(/≥/g,' at least ').replace(/≠/g,' not equal to ').replace(/Σ/g,'sum of ').replace(/×|·/g,' times ').replace(/÷/g,' divided by ').replace(/≈/g,' about ').replace(/{ ?}/g,' the empty clause ').replace(/([a-z])ᵈ/g,'$1 to the d').replace(/\s+/g,' ').trim();
+function chunks(t){const out=[];(t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]).forEach(s=>{s=s.trim();if(!s)return;while(s.length>220){const k=s.lastIndexOf(' ',220)||220;out.push(s.slice(0,k));s=s.slice(k)}out.push(s)});return out}
+function readItems(sec){const items=[];const add=(node,text)=>{text=(text||node.textContent).replace(/\s+/g,' ').trim();if(text)items.push([node,text])};
+ add($('h2',sec),$('.kind',sec).textContent+'. '+$('h2',sec).textContent);
+ const pl=$('.plain',sec);if(pl){add($('h4',pl),'In plain words: '+$('h4',pl).textContent);$$('li',pl).forEach(li=>add(li))}
+ const walk=n=>{for(const c of n.children){if(c.matches('.plain,.lab,.quiz,script,style,.dgm .ctl'))continue;
+   if(c.matches('figure.dgm')){add(c,'Picture: '+$('figcaption',c).textContent.replace(/^Picture it/,'')+'. '+($('.cap',c)?.textContent||''));continue}
+   if(c.matches('ul,ol')){for(const li of c.children){const sub=[...li.childNodes].filter(x=>!(x.nodeType===1&&x.matches('ul,ol'))).map(x=>x.textContent).join(' ');add(li,sub);$$(':scope>ul,:scope>ol',li).forEach(walk)}continue}
+   if(c.matches('table')){for(const tr of c.rows)add(tr,[...tr.cells].map(td=>td.textContent.trim()).filter(Boolean).join(', '));continue}
+   if(c.matches('div')&&c.children.length){walk(c);continue}
+   if(c.matches('p,h3,h4,li,pre,blockquote,div'))add(c)}};
+ walk($('.body',sec));return items}
+function speakSection(sec){if(!('speechSynthesis' in window)){toast('Read-aloud is not supported in this browser');return}stopSpeak();TTS.q=readItems(sec);TTS.i=0;TTS.on=true;TTS.paused=false;TTS.title=$('h2',sec).textContent;player(true);next()}
+function speakText(t){if(!('speechSynthesis' in window))return;stopSpeak();TTS.q=[[null,t]];TTS.i=0;TTS.on=true;TTS.title='Term';player(true);next()}
+function next(){$$('.speaking').forEach(e=>e.classList.remove('speaking'));if(!TTS.on)return;if(TTS.i>=TTS.q.length){stopSpeak();return}
+ const[node,text]=TTS.q[TTS.i];if(node){node.classList.add('speaking');node.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}
+ const parts=chunks(speakable(text));let j=0;const say=()=>{if(!TTS.on)return;if(j>=parts.length){TTS.i++;next();return}const u=new SpeechSynthesisUtterance(parts[j++]);u.rate=PREF.rate;u.lang='en-US';const v=speechSynthesis.getVoices().find(v=>/^en(-|_)US/.test(v.lang)&&/Samantha|Google US|Natural|Aria|Jenny/.test(v.name))||speechSynthesis.getVoices().find(v=>/^en/.test(v.lang));if(v)u.voice=v;u.onend=say;u.onerror=say;speechSynthesis.speak(u)};
+ say();updPlayer()}
+function stopSpeak(){TTS.on=false;try{speechSynthesis.cancel()}catch{}$$('.speaking').forEach(e=>e.classList.remove('speaking'));player(false)}
+function player(show){$('#player').hidden=!show;updPlayer()}
+function updPlayer(){const p=$('#player');if(!p||p.hidden)return;$('.pt',p).textContent='Reading: '+TTS.title+(TTS.q.length>1?' · '+Math.min(TTS.i+1,TTS.q.length)+' / '+TTS.q.length:'');$('.pp',p).textContent=TTS.paused?'▶ Resume':'❚❚ Pause'}
+
+/* ---------- term popover ---------- */
+let tipFor=null;
+function openTip(span){const g=GLX[+span.dataset.g];const tip=$('#tip');tipFor=span;
+ tip.innerHTML='';tip.append(el('span',{class:'kicker',text:'Term'}),el('h4',{text:g.t}),el('p',{text:g.d}));
+ if(g.fig){const f=g.fig==='cnf'?cnfHTML():g.fig==='res'?resHTML():FIG[g.fig]();tip.append(el('div',{class:'tipfig',html:f}))}
+ const sec=$('#'+g.home);tip.append(el('div',{class:'row'},btn('🔊 Listen',()=>speakText(g.t+'. '+g.d),'btn sm'),sec&&!span.closest('#'+g.home)?el('a',{class:'btn sm',href:'#'+g.home,text:'Go to '+g.home.toUpperCase(),onclick:closeTip}):null,btn('Close',closeTip,'btn sm')));
+ tip.hidden=false;const r=span.getBoundingClientRect(),tw=Math.min(420,innerWidth-24);tip.style.width=tw+'px';let x=r.left+scrollX,y=r.bottom+scrollY+8;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-tw-12));
+ tip.style.left=x+'px';tip.style.top=y+'px';const th=tip.offsetHeight;if(r.bottom+th+16>innerHeight&&r.top>th+16)tip.style.top=(r.top+scrollY-th-8)+'px';$('h4',tip).setAttribute('tabindex','-1');$('h4',tip).focus({preventScroll:true})}
+function closeTip(){const t=$('#tip');if(t.hidden)return;t.hidden=true;if(tipFor)tipFor.focus({preventScroll:true});tipFor=null}
+function wrapTerms(root,secId){const skip='a,button,code,pre,.lab,.quiz,.dgm,.term,h2,h3,h4,svg,script,style,textarea,input,select,label,.kicker,.sh,.qi,.opt';
+ const glx=GLX.map((g,i)=>[g,i]).filter(([g])=>!g.only||g.only.includes(secId));
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest(skip)?1:2});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ const usedBy=new WeakMap();
+ for(const n of nodes){const blk=n.parentElement.closest('p,li,td,th,.note,div')||root;let used=usedBy.get(blk);if(!used){used=new Set;usedBy.set(blk,used)}
+  const txt=n.nodeValue,hits=[];for(const[g,i]of glx){if(used.has(i))continue;for(const re of g.res){re.lastIndex=0;const m=re.exec(txt);if(m){hits.push([m.index,m[0].length,i]);break}}}
+  if(!hits.length)continue;hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);const keep=[];let end=0;for(const h of hits)if(h[0]>=end&&!used.has(h[2])){keep.push(h);end=h[0]+h[1];used.add(h[2])}
+  const frag=document.createDocumentFragment();let p=0;for(const[s,l,i]of keep){frag.append(txt.slice(p,s));frag.append(el('span',{class:'term',role:'button',tabindex:'0','data-g':i,'aria-label':txt.slice(s,s+l)+', explain this term',text:txt.slice(s,s+l)}));p=s+l}frag.append(txt.slice(p));n.replaceWith(frag)}}
+
+/* ---------- mount ---------- */
+function mountHelp(){
+ // plain-words boxes and listen buttons
+ $$('main section.sec').forEach(sec=>{const P=PLAIN[sec.id],b=$('.body',sec);
+  if(P&&b)b.prepend(el('aside',{class:'plain','aria-label':'In plain words'},el('span',{class:'pi','aria-hidden':'true',text:P[0]}),el('div',{},el('span',{class:'kicker',text:'In plain words'}),el('h4',{text:P[1]}),el('ul',{html:P[2].map(x=>'<li>'+x+'</li>').join('')}))));
+  const sh=$('.sh',sec);if(sh)sh.append(el('button',{type:'button',class:'btn sm listen','aria-label':'Read '+$('h2',sec).textContent+' aloud',onclick:()=>speakSection(sec)},'🔊 Listen'))});
+ // figures
+ for(const[sid,h,f,title,cap]of FIGS){const b=$('#'+sid+' .body');if(!b)continue;
+  const fig=el('figure',{class:'dgm'},el('figcaption',{},el('span',{class:'kicker',text:'Picture it'}),' ',title));
+  if(typeof f==='string')fig.append(el('div',{html:FIG[f]()}));else fig.append(f());if(cap)fig.append(el('p',{class:'cap',text:cap}));
+  if(h==null){const pl=$('.plain',b);pl?pl.after(fig):b.prepend(fig);continue}
+  const hh=$$(':scope>h3',b).find(x=>x.textContent.trim().startsWith(h));if(!hh){console.warn('no heading',sid,h);continue}
+  let n=hh.nextElementSibling;while(n&&n.tagName!=='H3'&&!n.matches('.lab,.quiz'))n=n.nextElementSibling;b.insertBefore(fig,n)}
+ // glossary section
+ const gs=el('section',{id:'gloss',class:'sec lec'},el('header',{class:'sh'},el('span',{class:'badge',text:'A–Z'}),el('div',{},el('p',{class:'kind',text:'Every term, explained simply'}),el('h2',{text:'Glossary'}))));
+ const gq=el('input',{type:'search',placeholder:'Filter terms, e.g. heuristic','aria-label':'Filter glossary'}),grid=el('div',{class:'ggrid'});
+ GLX.map((g,i)=>[g,i]).sort((a,b)=>a[0].t.localeCompare(b[0].t)).forEach(([g,i])=>grid.append(el('div',{class:'gcard','data-k':(g.t+' '+g.d).toLowerCase()},el('b',{text:g.t}),el('p',{text:g.d}),
+  el('div',{class:'row'},g.fig?el('button',{type:'button',class:'chip',text:'Show picture',onclick:e=>{const c=e.target.closest('.gcard');let f=$('.tipfig',c);if(f){f.remove();e.target.textContent='Show picture';return}c.append(el('div',{class:'tipfig',html:g.fig==='cnf'?cnfHTML():g.fig==='res'?resHTML():FIG[g.fig]()}));e.target.textContent='Hide picture'}}):null,
+   el('button',{type:'button',class:'chip',text:'🔊 Listen',onclick:()=>speakText(g.t+'. '+g.d)}),el('a',{class:'chip',href:'#'+g.home,text:'In '+g.home.toUpperCase()})))));
+ gq.oninput=()=>{const v=gq.value.trim().toLowerCase();$$('.gcard',grid).forEach(c=>c.hidden=!!v&&!c.dataset.k.includes(v))};
+ gs.append(el('div',{class:'body'},el('p',{text:'Underlined words anywhere in the guide open these explanations when you click them.'}),el('label',{class:'find gfind'},gq),grid));
+ $('main').append(gs);$('#nav').append(el('a',{href:'#gloss',title:'Glossary',text:'Glossary'}));
+ // terms
+ $$('main section.sec').forEach(sec=>{if(sec.id!=='gloss')wrapTerms($('.body',sec),sec.id)});
+ document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t&&!document.documentElement.classList.contains('noterms')){e.preventDefault();tipFor===t?closeTip():openTip(t);return}if(!e.target.closest('#tip'))closeTip()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTip();if($('#rpanel')&&!$('#rpanel').hidden){$('#rpanel').hidden=true;$('#rbtn').focus()}}const t=e.target.closest&&e.target.closest('.term');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTip(t)}});
+ // ruler, tip, player, panel
+ const ruler=el('div',{id:'ruler','aria-hidden':'true',hidden:true});document.addEventListener('pointermove',e=>{if(PREF.ruler)ruler.style.top=(e.clientY-22)+'px'});
+ const tip=el('div',{id:'tip',class:'tip',role:'dialog','aria-label':'Term explanation',hidden:true});
+ const pl=el('div',{id:'player',role:'region','aria-label':'Read-aloud controls',hidden:true},el('span',{class:'pt'}),
+  btn('❚❚ Pause',()=>{if(TTS.paused){speechSynthesis.resume();TTS.paused=false}else{speechSynthesis.pause();TTS.paused=true}updPlayer()},'btn sm pp'),
+  btn('⏭ Skip',()=>{try{speechSynthesis.cancel()}catch{}TTS.i++;setTimeout(next,60)},'btn sm'),btn('■ Stop',stopSpeak,'btn sm'));
+ const opt=(lab,key,items)=>el('div',{class:'ropt'},el('span',{class:'kicker',text:lab}),seg(items,PREF[key],v=>{PREF[key]=v;applyPrefs()}));
+ const panel=el('div',{id:'rpanel',role:'dialog','aria-label':'Reading settings',hidden:true},el('h4',{text:'Reading & help'}),
+  opt('Text size','size',[[1,'A'],[1.15,'A+'],[1.3,'A++'],[1.5,'A+++']]),opt('Contrast','hc',[[false,'Normal'],[true,'High']]),opt('Font','font',[[false,'Default'],[true,'Extra readable']]),
+  opt('Line spacing','wide',[[false,'Normal'],[true,'Wide']]),opt('Reading ruler (follows the mouse)','ruler',[[false,'Off'],[true,'On']]),opt('Click terms for explanations','terms',[[true,'On'],[false,'Off']]),
+  opt('Read-aloud speed','rate',[[.8,'Slow'],[1,'Normal'],[1.2,'Fast']]),el('p',{class:'out',style:'margin:6px 0 0;color:var(--soft);font-size:13.5px',text:'Every section has a 🔊 Listen button next to its title. Settings are saved on this device.'}));
+ const rb=el('button',{type:'button',id:'rbtn',class:'btn','aria-expanded':'false','aria-controls':'rpanel',onclick:()=>{panel.hidden=!panel.hidden;rb.setAttribute('aria-expanded',String(!panel.hidden))}},el('span',{'aria-hidden':'true',text:'Aa'}),' Reading & help');
+ document.body.append(ruler,tip,pl,panel,rb);applyPrefs()}
+
+mountCore();mountHelp();
 </script>
 </body>
 </html>
